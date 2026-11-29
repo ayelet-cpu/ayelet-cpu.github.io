@@ -243,7 +243,8 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
 .depx-t tfoot td{font-weight:700;background:var(--accent-soft);border-top:2px solid var(--line)}.depx-t tfoot tr.ill td{font-weight:600;font-style:italic;background:var(--surface-2)}
 .depx-t td.num{text-align:start;font-variant-numeric:tabular-nums}
 .dal{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 12px;margin:0 0 10px}
-.dal-hd{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}.dal-ok{color:#1F5A41;font-weight:700;margin:0 0 10px}
+.dal-hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;cursor:pointer;list-style:none}.dal-hd::-webkit-details-marker{display:none}.dal[open]>.dal-hd{margin-bottom:6px}.dal-hd .dalg{border:0;padding:0}.dal-tg{margin-inline-start:auto}
+.dale>summary{cursor:pointer}.dale ul{margin:2px 0 4px}.dal-ok{color:#1F5A41;font-weight:700;margin:0 0 10px}
 .dalg{border-top:1px solid var(--line-2);padding:4px 0}.dalg:first-of-type{border-top:0}
 .dalg>summary{cursor:pointer;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;padding:3px 0}
 .dalc{display:inline-flex;min-width:24px;justify-content:center;border-radius:999px;padding:1px 7px;font-size:12.5px;background:var(--accent-soft);color:var(--accent-ink)}
@@ -1597,7 +1598,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261127-2';
+var PK_VER='20261129-2';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2556,8 +2557,8 @@ function frnD(v){ if(!v)return ''; var p=String(v).slice(0,10).split('-'); retur
 function frnDepCell(it){ if(!it)return '<span class="kx">—</span>';
   var z=it.id, L=DEPX().lines.filter(function(l){return l.zar_id===z;});
   if(!L.length){ var tk=DEPX().track.filter(function(t){return t.zar_id===z;})[0], rl=tk&&depRule(tk.track);
-    return rl?'<span class="sub">'+esc(depPayLbl(rl.payee||''))+'<br>'+esc(rl.track==='sri'?'אפשר להפקיד מ-1.1.2027 — לשמור בחיסכון':'עוד אין תלוש')+'</span>':'<span class="sub">אין נתונים</span>'; }
-  var t=depZarSum(z), pay=depPayee(L[0]), who=pay==='פיקדון במזרחי'?'טפחות':(pay==='הפקדה לבנק'?'בנק':pay), last='';
+    return rl?'<span class="sub">'+esc(depPayLbl(rl.payee||'',tk.rest))+'<br>'+esc(rl.track==='sri'?'אפשר להפקיד מ-1.1.2027 — לשמור בחיסכון':'עוד אין תלוש')+'</span>':'<span class="sub">אין נתונים</span>'; }
+  var t=depZarSum(z), pay=depPayee(L[0]), who=pay==='פיקדון במזרחי'?'טפחות':(pay==='הפקדה לבנק'?(DEP_BANK[L[0].rest]?'פועלים':'בנק'):pay), last='';
   DEPX().pay.forEach(function(p){ if((p.state==='paid'||p.state==='confirmed')&&L.some(function(l){return l.id===p.line_id;})&&p.paid_on>last)last=p.paid_on; });
   if(t.need==='check')return '<span class="kw">לבדוק מעמד</span>';
   if(t.need==='notyet'){ var rl2=depRule(L[0].rule_id); return '<span class="sub">'+esc(who)+' · טרם עברו '+((rl2&&rl2.start_month||7)-1)+' חודשים · מ'+esc(depMon(depStartMonth(L)))+'</span>'; }
@@ -3451,7 +3452,7 @@ function depLineById(id){ return DEPX().lines.filter(function(l){return l.id===i
 function depPayDlg(l){
   var c=depCalc(l), d=document.createElement('div'); d.className='depdlg-wrap';
   d.innerHTML='<div class="depdlg" role="dialog" aria-labelledby="ddT"><h3 id="ddT">תשלום — '+esc(depEmpName(l))+' · '+esc(depMon(l.month))+'</h3>'+
-    '<p class="sub">'+esc(l.kind)+' · נדרש '+depN(c.req,1)+' ₪ · שולם '+depN(c.paid,1)+' ₪ · <b>יתרה '+depN(c.bal,1)+' ₪</b>'+(depPayee(l)!=='לבדוק'?'<br>למי: '+esc(depPayee(l)):'')+'</p>'+
+    '<p class="sub">'+esc(l.kind)+' · נדרש '+depN(c.req,1)+' ₪ · שולם '+depN(c.paid,1)+' ₪ · <b>יתרה '+depN(c.bal,1)+' ₪</b>'+(depPayee(l)!=='לבדוק'?'<br>למי: '+esc(depPayTxt(depPayee(l),l.rest)):'')+'</p>'+
     '<label>סכום (₪)<input type="number" step="0.01" min="0.01" id="ddAmt" value="'+(c.bal>0?c.bal:'')+'"></label>'+
     '<label>מצב<select id="ddSt"><option value="paid">שולם</option><option value="entered">הוזן לתשלום — עוד לא שולם</option></select></label>'+
     '<label>תאריך תשלום<input type="date" id="ddDate" value="'+new Date().toISOString().slice(0,10)+'"></label>'+
@@ -3538,7 +3539,7 @@ function depBankDlg(){ var rc=depRestKey(); if(rc==='all')return; var E0=depEmpl
   var q=function(i){return d.querySelector('#'+i);}, close=function(){ d.remove(); }, G=[];
   var draw=function(){ G=depBankRows(rc,q('dbM').value,q('dbP').value);
     q('dbList').innerHTML=G.length?'<table class="dep-t"><thead><tr><th></th><th>עובד</th><th>חודשים</th><th>לא שולם</th></tr></thead><tbody>'+
-      G.map(function(g,i){ return '<tr><td><input type="checkbox" data-dbi="'+i+'" checked aria-label="'+esc(g.nm)+'"></td><td><b>'+esc(g.nm)+'</b><br><span class="sub">'+esc(g.payee)+'</span></td><td>'+esc(depMon(g.from))+(g.to!==g.from?' — '+esc(depMon(g.to)):'')+'<br><span class="sub">'+g.L.length+' חודשים</span></td><td class="num"><b>'+depN(g.bal,1)+' ₪</b><br><span class="sub">במכתב: '+Math.round(g.bal).toLocaleString('he-IL')+' ₪</span></td></tr>'; }).join('')+
+      G.map(function(g,i){ return '<tr><td><input type="checkbox" data-dbi="'+i+'" checked aria-label="'+esc(g.nm)+'"></td><td><b>'+esc(g.nm)+'</b><br><span class="sub">'+esc(depPayTxt(g.payee,g.L[0]&&g.L[0].rest))+'</span></td><td>'+esc(depMon(g.from))+(g.to!==g.from?' — '+esc(depMon(g.to)):'')+'<br><span class="sub">'+g.L.length+' חודשים</span></td><td class="num"><b>'+depN(g.bal,1)+' ₪</b><br><span class="sub">במכתב: '+Math.round(g.bal).toLocaleString('he-IL')+' ₪</span></td></tr>'; }).join('')+
       '</tbody></table>':'<p class="hint">אין חודשים פתוחים עד החודש הזה.</p>'; };
   var sel=function(){ return G.filter(function(g,i){ var c=d.querySelector('[data-dbi="'+i+'"]'); return c&&c.checked; }); };
   var letter=function(){ var S=sel(); if(!S.length){ q('dbMsg').textContent='לא נבחר אף עובד'; return null; } q('dbMsg').textContent='';
@@ -3555,7 +3556,7 @@ function depBankDlg(){ var rc=depRestKey(); if(rc==='all')return; var E0=depEmpl
     PK.depPayBulk(rows).then(function(){ close(); renderDep(); hero(); toast('✓ '+rows.length+' חודשים סומנו כשולם'); },function(e){ b.disabled=false; q('dbMsg').textContent='לא נשמר: '+(e&&e.message||e); }); };
 }
 /* ---------- שלב 4: התראות (23.11.2026) — מחושבות מהנתונים בכל פתיחה, לא נשמרות. 7 סוגים כמו שאיילת ביקשה. ---------- */
-var DEPAL='';
+var DEPAL='', DEPALBOX=false;
 var DEP_AL={late:['תשלום שלא בוצע (עבר המועד)','crit'],soon:['תשלום שמתקרב למועד האחרון','warn'],partial:['תשלום חלקי','warn'],diff:['הפרש בין הנדרש לששולם','warn'],
   gap:['חודש ללא הפרשה','warn'],rate:['שינוי בשיעור ההפרשה','info'],data:['פרטי העסקה לא מספיקים לחישוב','warn'],nodue:['מועד אחרון לתשלום לא נקבע','info']};
 function depMAdd(m,k){ var y=+m.slice(0,4), mo=+m.slice(5,7)+k; while(mo>12){mo-=12;y++;} while(mo<1){mo+=12;y--;} return y+'-'+(mo<10?'0':'')+mo; }
@@ -3592,9 +3593,17 @@ function depAlertsAll(rc){ var L=depLines(rc), out=[], today=depToday(), in7=new
 function depAlertBox(){ var A=depAlertsAll(); if(!A.length)return '<div class="dal-ok">✓ אין התראות</div>';
   var G={}; A.forEach(function(a){ (G[a.t]=G[a.t]||[]).push(a); });
   var order=['late','soon','partial','diff','gap','data','rate','nodue'];
-  return '<div class="dal"><div class="dal-hd"><b>התראות</b><span class="sub">כל החודשים · '+A.length+'</span></div>'+order.filter(function(t){return G[t];}).map(function(t){ var d=DEP_AL[t];
-    return '<details class="dalg sev-'+d[1]+'"'+(DEPAL===t?' open':'')+' data-dalg="'+t+'"><summary><span class="dalc">'+G[t].length+'</span>'+esc(d[0])+'</summary><ul>'+
-      G[t].map(function(a){ return '<li>'+(a.emp?'<b>'+esc(a.emp)+'</b> — ':'')+esc(a.txt)+(a.l&&a.m&&t!=='gap'&&t!=='data'?' <button type="button" class="tlb" data-depgo="'+esc(a.m)+'">לחודש</button>':'')+'</li>'; }).join('')+'</ul></details>'; }).join('')+'</div>'; }
+  /* 29.11.2026 איילת: «שהנתונים יפתחו כשארצה — הם מפריעים · כל עובד את ההתראות שלו ולא מליון שורות» — סגור כברירת מחדל, שורה אחת לעובד */
+  var OT=order.filter(function(t){return G[t];});
+  var li=function(a,t){ return '<li>'+esc(a.txt)+(a.l&&a.m&&t!=='gap'&&t!=='data'?' <button type="button" class="tlb" data-depgo="'+esc(a.m)+'">לחודש</button>':'')+'</li>'; };
+  return '<details class="dal" data-dalbox'+((DEPALBOX||DEPAL)?' open':'')+'><summary class="dal-hd"><b>התראות</b>'+OT.map(function(t){ var d=DEP_AL[t]; return '<span class="dalg sev-'+d[1]+'"><span class="dalc">'+G[t].length+'</span></span><span class="sub">'+esc(d[0].replace(/ \(.*\)$/,''))+'</span>'; }).join('')+'<span class="sub dal-tg">'+((DEPALBOX||DEPAL)?'▴ סגירה':'▾ פתיחה')+'</span></summary>'+
+    OT.map(function(t){ var d=DEP_AL[t], E2={}, eo=[];
+      G[t].forEach(function(a){ var k=a.emp||''; if(!E2[k]){E2[k]=[];eo.push(k);} E2[k].push(a); });
+      return '<details class="dalg sev-'+d[1]+'"'+(DEPAL===t?' open':'')+' data-dalg="'+t+'"><summary><span class="dalc">'+eo.length+'</span>'+esc(d[0])+(eo.length!==G[t].length?' <span class="sub">('+G[t].length+' חודשים)</span>':'')+'</summary><ul>'+
+        eo.map(function(k){ var X=E2[k];
+          if(X.length===1)return '<li>'+(k?'<b>'+esc(k)+'</b> — ':'')+li(X[0],t).slice(4);
+          var bal=0, ms=[]; X.forEach(function(a){ if(a.l){ var c=depCalc(a.l); if(c&&c.bal>0)bal+=c.bal; } if(a.m)ms.push(a.m); }); ms.sort();
+          return '<li><details class="dale"><summary><b>'+esc(k)+'</b> — '+X.length+' חודשים'+(bal>0.005&&(t==='late'||t==='soon'||t==='partial')?' · יתרה '+depN(bal,1)+' ₪':'')+(ms.length?' · '+esc(depMon(ms[0]))+(ms.length>1?' – '+esc(depMon(ms[ms.length-1])):''):'')+'</summary><ul>'+X.map(function(a){return li(a,t);}).join('')+'</ul></details></li>'; }).join('')+'</ul></details>'; }).join('')+'</details>'; }
 
 /* ---------- שלב 5: דוחות (23.11.2026) — 6 דוחות, ייצוא לאקסל (nXlsxBlob, גיליון לכל דוח) ול-PDF (הדפסה). המסעדה הנוכחית. ---------- */
 var DEPREP='all';
@@ -3620,7 +3629,7 @@ function depReport(key){ var L=depLines(), today=depToday(), sure=L.filter(funct
   if(key==='open'||key==='hist'){ var O=sure.filter(function(l){ var c=depCalc(l); return c.bal>0.005&&(key==='open'||l.month<maxM); }).sort(srt);
     var lastZ=''; O.forEach(function(l){ var c=depCalc(l), late=l.due&&l.due<today?Math.round((Date.parse(today)-Date.parse(l.due))/864e5):'';
       if(key==='hist'&&l.zar_id!==lastZ){ var tz=O.filter(function(x){return x.zar_id===l.zar_id;}).reduce(function(s1,x){return s1+depCalc(x).bal;},0); rows.push({group:nm(l)+' · חוב '+depN(tz,1)+' ₪'}); lastZ=l.zar_id; }
-      rows.push([nm(l),depMon(l.month),l.kind,depR2(c.req),depR2(c.paid),depR2(c.bal),l.due?fmtD(l.due):'',late===''?'':String(late),depPayee(l)]); T.a+=c.bal; });
+      rows.push([nm(l),depMon(l.month),l.kind,depR2(c.req),depR2(c.paid),depR2(c.bal),l.due?fmtD(l.due):'',late===''?'':String(late),depPayTxt(depPayee(l),l.rest)]); T.a+=c.bal; });
     rows.push({total:true,text:O.length+' שורות · יתרה '+depN(T.a,1)+' ₪'});
     return {name:key==='open'?'יתרות פתוחות':'חובות היסטוריים',title:key==='open'?'יתרות פתוחות לתשלום':'חובות היסטוריים — מחודשים לפני '+depMon(maxM),
       head:['עובד','חודש','סוג','נדרש','שולם','יתרה','מועד אחרון','ימי איחור','למי משלמים'],widths:[22,13,20,12,12,12,12,9,30],rows:rows}; }
@@ -3658,7 +3667,10 @@ function depPdf(){ var D=depExportData(), num=function(v){ return typeof v==='nu
 var DEPV='emp', DEPOE={}, DEPS={k:'month',d:-1}, DEPFL={emp:'',st:'',from:'',to:'',pay:'',trk:'',need:'',emps:{}}, DEPEMPOPEN=false;   /* need/emps — איילת 26.11.2026 · pay = «למי» (פיקדון במזרחי / הפקדה לבנק) — איילת 25.11.2026 */
 /* 26.11.2026 איילת: «אין פה סינון — מסתננים לטפחות, הפקדה בבנק, וגם אפשרות לבחור את המומחים לחוד» — סינון «למי מפקידים» ו«סוג עובד», תמיד מוצג; משפיע גם על הקוביות ועל אקסל/PDF */
 function depTrkG(l){ var t=l.track||l.rule_id||''; return t==='expert'?'מומחים':t==='tefahot'?'מסתננים':t==='sri'?'סרי לנקה':(t==='foreign125'||t==='foreign125m1')?'עובדים זרים · 12.5%':'לבדוק מעמד'; }
-function depPayLbl(p){ return p==='פיקדון במזרחי'?'פיקדון במזרחי טפחות (מסתננים)':p==='הפקדה לבנק'?'הפקדה בבנק על שם העובד':p; }
+/* 29.11.2026 איילת: «צ'אקולי זה בנק פועלים» — הבנק שבו מפקידים לכל מסעדה */
+var DEP_BANK={chakoli:'בנק הפועלים'};
+function depPayTxt(p,rest){ var b=DEP_BANK[rest||depRestKey()]; return p==='הפקדה לבנק'&&b?'הפקדה ל'+b:p; }
+function depPayLbl(p,rest){ var b=DEP_BANK[rest||depRestKey()]; return p==='פיקדון במזרחי'?'פיקדון במזרחי טפחות (מסתננים)':p==='הפקדה לבנק'?(b?'הפקדה ב'+b+' על שם העובד':'הפקדה בבנק על שם העובד'):p; }
 /* 26.11.2026 איילת: «לסנן לפי עובדים שצריך להפקיד עבורם וכאלה שלא · לבחור עובד או עובדים ספציפיים · במקום "עוד אין הפרשה" — "טרם עברו 6 חודשים — מומחה" · בתחילת ההפרשה — חודש ההתחלה · מי שעבר זמנו — באדום» */
 function depZarSum(z){ var X=DEPX().lines.filter(function(l){return l.zar_id===z;}), t={req:0,paid:0,late:0,check:false,first:''};
   X.forEach(function(l){ if(!t.first||l.month<t.first)t.first=l.month; if(l.state==='check'){t.check=true;return;} if(l.state!=='ok')return; var c=depCalc(l); t.req+=c.req||0; t.paid+=c.paid; if(c.late)t.late++; });
@@ -3703,7 +3715,7 @@ function depNoSlipRows(L){ var rk=depRestKey(), has={}; DEPX().lines.forEach(fun
   var T=DEPX().track.filter(function(t){ return t.zar_id&&!has[t.zar_id]&&(rk==='all'||t.rest===rk)&&!t.valid_to; }), seen={};
   return T.filter(function(t){ if(seen[t.zar_id])return false; seen[t.zar_id]=1; var x={track:t.track,rule_id:t.track}, rl=depRule(t.track); return (!DEPFL.trk||depTrkG(x)===DEPFL.trk)&&(!DEPFL.pay||((rl&&rl.payee)||'')===DEPFL.pay); })
     .sort(function(a,b){ return String(a.emp).localeCompare(String(b.emp)); }).map(function(t){ var rl=depRule(t.track), m=String(t.valid_from||'').slice(0,7);
-      return '<tr class="dep-erow dep-noslip"><td><b>'+esc(t.emp||'')+'</b></td><td>'+esc(rl?rl.label:t.track)+'<br><span class="sub">'+esc((rl&&rl.payee)||'')+'</span></td><td>'+(m?esc(depMon(m)):'—')+'</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>'+
+      return '<tr class="dep-erow dep-noslip"><td><b>'+esc(t.emp||'')+'</b></td><td>'+esc(rl?rl.label:t.track)+'<br><span class="sub">'+esc(depPayTxt((rl&&rl.payee)||'',t.rest))+'</span></td><td>'+(m?esc(depMon(m)):'—')+'</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>'+
         '<td><span class="vpill none">עוד אין תלוש'+(t.track==='sri'?' · להפקיד מ-1.1.2027':'')+'</span></td></tr>'; }).join(''); }
 function depEmpGroups(L){ var G={}, ord=[]; L.forEach(function(l){ if(!G[l.zar_id]){G[l.zar_id]=[];ord.push(l.zar_id);} G[l.zar_id].push(l); });
   return ord.map(function(z){ return {z:z,L:G[z],nm:depEmpName(G[z][0])}; }).sort(function(a,b){return String(a.nm).localeCompare(String(b.nm));}); }
@@ -3749,7 +3761,7 @@ function renderDep2(box){
         var l0=g.L[0], rl=depRule(l0.rule_id), open=!!DEPOE[g.z], bal=t.req-t.paid;
         var stp=t.miss?'<span class="vpill bad">חסר נתון ב-'+t.miss+'</span>':(l0.state==='check'||l0.state==='regular'?'<span class="vpill soon">להמחשה — לבדוק מעמד</span>':(t.late?'<span class="vpill bad">'+t.late+' חודשים באיחור</span>':(bal>0.005?'<span class="vpill info">פתוח</span>':(t.req>0.005?'<span class="vpill ok">שולם</span>':'<span class="vpill none">'+(rl&&rl.start_month>1?'טרם עברו '+(rl.start_month-1)+' חודשים'+(depTrkG(l0)==='מומחים'?' — מומחה':''):'עוד אין הפרשה')+'</span>'))));
         var row='<tr class="dep-erow'+(open?' on':'')+(t.late?' dep-lrow':'')+'" data-depemp="'+esc(g.z)+'"><td><span class="dep-car">'+(open?'▾':'◂')+'</span> <b>'+esc(g.nm)+'</b>'+(l0.eid==null?' <span class="vpill soon">לא מקושר לכרטיס</span>':'')+'</td>'+
-          '<td>'+esc(rl?rl.label:(l0.track||''))+'<br><span class="sub">'+esc(depPayee(l0))+'</span></td><td>'+(st0?esc(depMon(st0)):'—')+'</td><td class="num">'+g.L.length+'</td>'+
+          '<td>'+esc(rl?rl.label:(l0.track||''))+'<br><span class="sub">'+esc(depPayTxt(depPayee(l0),l0.rest))+'</span></td><td>'+(st0?esc(depMon(st0)):'—')+'</td><td class="num">'+g.L.length+'</td>'+
           '<td class="num">'+(l0.state==='check'?'<i>'+depN(t.ill,1)+'</i>':depN(t.req,1))+'</td><td class="num">'+depN(t.paid,1)+'</td><td class="num"><b>'+(l0.state==='check'?'—':depN(bal,1))+'</b></td><td>'+stp+'</td></tr>';
         return row+(open?'<tr class="dep-edet"><td colspan="8">'+depMonthTable(g.L,{acts:true}).html+'</td></tr>':''); }).join('')+depNoSlipRows(L)+'</tbody></table></div>'+
       '<p class="sub dep-help">לחיצה על עובד פותחת את כל החודשים שלו מתחילת ההפרשה. «להמחשה» — המסלול עוד לא ברור, הסכום לא נספר.</p>';
@@ -3771,7 +3783,8 @@ function renderDep2(box){
   }
   box.innerHTML=h+'</section>';
 }
-document.getElementById('depView').addEventListener('toggle',function(ev){ if(ev.target.classList&&ev.target.classList.contains('dep-emps'))DEPEMPOPEN=ev.target.open; var g=ev.target.closest&&ev.target.closest('[data-dalg]'); if(g)DEPAL=g.open?g.dataset.dalg:(DEPAL===g.dataset.dalg?'':DEPAL); },true);
+document.getElementById('depView').addEventListener('toggle',function(ev){ if(ev.target.classList&&ev.target.classList.contains('dep-emps'))DEPEMPOPEN=ev.target.open; if(ev.target.hasAttribute&&ev.target.hasAttribute('data-dalbox')){ DEPALBOX=ev.target.open; if(!ev.target.open)DEPAL=''; var tg=ev.target.querySelector('.dal-tg'); if(tg)tg.textContent=ev.target.open?'▴ סגירה':'▾ פתיחה'; return; }
+  var g=ev.target.closest&&ev.target.closest('[data-dalg]'); if(g)DEPAL=g.open?g.dataset.dalg:(DEPAL===g.dataset.dalg?'':DEPAL); },true);
 document.getElementById('depView').addEventListener('change',function(ev){ var id=ev.target.id;
   if(id==='depMon'){ DEPM=ev.target.value; renderDep(); return; }
   var cb=ev.target.closest('[data-depemps]'); if(cb){ DEPFL.emps=DEPFL.emps||{}; DEPFL.emps[cb.dataset.depemps]=cb.checked; DEPEMPOPEN=true; renderDep(); return; }
