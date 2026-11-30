@@ -1598,7 +1598,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261130-1';
+var PK_VER='20261130-2';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -1923,7 +1923,7 @@ try{ var _som=(window.PK?PK.items():[]).filter(function(x){return x.kind==='slip
 var SLIP=_ym(D.slip_month,'2026-08'), ATT=_ym(D.att_month,'2026-09');
 try{var _sf=document.getElementById('srcFoot');if(_sf)_sf.innerHTML=_sf.innerHTML.replace('8/2026',SLIP.m+'/'+SLIP.y).replace('ספטמבר 2026',HE[ATT.m-1]+' '+ATT.y);}catch(_){}
 var SLIP_N=SLIP.m+'/'+SLIP.y, SLIP_HE=HE[SLIP.m-1], ATT_HE=HE[ATT.m-1], ATT_FULL=HE[ATT.m-1]+' '+ATT.y;
-var DOCTYPES=['טופס 101','טופס קוביות','אישור קרן פנסיה פעילה','תיאום מס','תעודת שחרור',
+var DOCTYPES=['טופס 101','טופס קוביות','אישור קרן פנסיה פעילה','תיאום מס','אישור חשבון בנק','תעודת שחרור',
               'תעודת עולה','אישור ניהול חשבון','תיאום ביטוח','אישור תושבות','אישור מילואים','אישור מחלה'];
 /* מה הצהיר העובד בטופס 101 → אילו מסמכים נדרשים ממנו */
 var DECL=[
@@ -2066,13 +2066,18 @@ function eff(e){
   o.fund_act=(o.pension==='פעילה')||(!knownNo&&pfa==='y');
   /* 30.11.2026 איילת («היא הסתמכה על הבקרה וחשבה שהכל תקין»): קונפורטי דורשים קוביות + אישור קרן מיד בקליטה ממי שיש לו קרן פעילה —
      לא חודשיים לפני מועד הפנסיה */
-  if(o.fund_act&&o.active&&!o.ext&&!o.foreign&&!o.pens_open&&!o.noslip)o.needs_pens_docs=true;
-  if(o.needs_pens_docs&&o.fund_act)PENS_DOCS.forEach(function(t){o.ds[t]='need';o.dsauto[t]=1;});
+  /* 30.11.2026 איילת: «אני רוצה שתבקש אישור פנסיה פעילה כבר מתחילת ההעסקה» — מכל עובד חדש, חוץ ממי שהצהיר שאין לו קרן */
+  o.pens_new=o.newhire&&!knownNo&&pfa!=='n';
+  if((o.fund_act||o.pens_new)&&o.active&&!o.ext&&!o.foreign&&!o.pens_open&&!o.noslip)o.needs_pens_docs=true;
+  if(o.needs_pens_docs&&(o.fund_act||o.pens_new))PENS_DOCS.forEach(function(t){o.ds[t]='need';o.dsauto[t]=1;});
   if(o.s101!=='יש'&&o.active&&!o.ext){o.ds['טופס 101']='need';o.dsauto['טופס 101']=1;}
   /* 30.11.2026: הצהיר/ה ב-101 של השנה הזו על הכנסה נוספת / ביקש/ה תיאום מס → נדרש תיאום מס (קונפורטי לא מתקדמים בלעדיו) */
   (function(){ var b=e.b101; if(!b||!o.active||o.ext)return; var lim=new Date(Date.now()-60*864e5).toISOString().slice(0,10), yr=String(new Date().getFullYear());   /* טופס מ-60 הימים האחרונים — הישנים כבר טופלו מול קונפורטי */
     if((b.extra===1||b.extra===true||b.taxreq===1||b.taxreq===true)&&String(b.d||'')>=lim&&String(b.d||'').slice(0,4)===yr){o.ds['תיאום מס']='need';o.dsauto['תיאום מס']=1;} })();
-  o.dtypes.forEach(function(t){o.ds[t]='got';});           // קובץ בתיקייה / סימון ישן = התקבל
+  /* 30.11.2026: אישור חשבון בנק מכל עובד חדש (קונפורטי: «חסר חשבון בנק») */
+  if(o.newhire&&o.active&&!o.ext){o.ds['אישור חשבון בנק']='need';o.dsauto['אישור חשבון בנק']=1;}
+  o.dtypes.forEach(function(t){o.ds[t]='got';});
+  if(o.ds['אישור חשבון בנק']&&o.dtypes.some(function(t){return /חשבון בנק|ניהול חשבון|בעלות חשבון/.test(t);}))o.ds['אישור חשבון בנק']='got';           // קובץ בתיקייה / סימון ישן = התקבל
   o.dlock={}; e.dtypes.forEach(function(t){o.dlock[t]=1;});
   o.dpath={}; (e.docs||[]).forEach(function(dd){ if(dd&&typeof dd==='object'&&dd.dtype&&dd.path&&!o.dpath[dd.dtype])o.dpath[dd.dtype]={p:dd.path,f:dd.file||'',m:dd.month||''}; });// נמצא כקובץ — נעול
   Object.keys(o.dstate).forEach(function(t){                // הסימון הידני גובר
@@ -2159,7 +2164,9 @@ function mkOpts(cur,dataVal,dataLabel,list){
   return h+list.filter(function(o){return cur||o[0]!==dataVal;}).map(function(o){return '<option value="'+esc(o[0])+'"'+(cur===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join(''); }
 function reasonFor(e,t){
   if(e.dsauto&&e.dsauto[t]){
+    if((t==='טופס קוביות'||t==='אישור קרן פנסיה פעילה')&&(e.fund_act||e.pens_new))return 'נדרש מתחילת ההעסקה — לחשבת השכר (אם אין קרן קודמת: לכתוב לנו)';
     if(t==='טופס קוביות'||t==='אישור קרן פנסיה פעילה')return 'נדרש אוטומטית לפתיחת הפנסיה ב'+(e.pmonth_he||'מועד הפתיחה');
+    if(t==='אישור חשבון בנק')return 'נדרש מכל עובד חדש — לתשלום השכר';
     if(t==='טופס 101')return 'נדרש אוטומטית — אין לו תלוש שכר';
   }
   if(t==='תיאום מס')return 'נדרש כשיש עבודה נוספת';
@@ -2198,8 +2205,19 @@ function askText(e){ return 'היי '+e.name.split(' ')[0]+', כדי להשלי�
   e.missing.map(function(t){var r=reasonFor(e,t);return '• '+t+(r?' — '+r:'');}).join('\n')+'\nאפשר לשלוח בוואטסאפ או במייל. תודה!'; }
 /* הערת פנסיה (לא «טופל») לעובד בחודש השכר הנוכחי */
 function pensNoteOf(e){ return Object.keys(NOTES).some(function(k){var n=NOTES[k]; return n&&n.y===NDEF.y&&n.m===NDEF.m&&(n.status||'open')!=='done'&&+(n.eid||0)===e.id&&/פנסי|קוביות|קרן/.test((n.topic||'')+' '+(n.detail||''));}); }
+/* 30.11.2026 איילת («הכל הכל היה אמור להרשם שם»): כל רשימת חוסרים שקונפורטי שולחים במייל — שורה לכל פריט, עד שמסמנים «טופל» */
+function accItems(){ if(!window.PK)return []; var rc=PK.rc(REST); return PK.items().filter(function(x){ return x.kind==='acc'&&x.rest===rc&&!x.deleted&&x.data&&Array.isArray(x.data.rows); }); }
+function accSec(){ var h=''; accItems().forEach(function(it){ var d=it.data, open=d.rows.map(function(r,i){return {r:r,i:i};}).filter(function(x){return !x.r.done;}); if(!open.length)return;
+  h+='<section class="tlsec sev-crit"><header><span class="tlcnt">'+open.length+'</span><h2>קונפורטי ביקשו — '+esc(d.title||'')+'</h2><span class="pnote">מייל '+esc(fmtD(d.date||''))+(d.rows.length>open.length?' · '+(d.rows.length-open.length)+' כבר טופלו':'')+'</span></header><div class="tlrows">'+
+    open.map(function(x){ return '<div class="tlrow"><div class="tln"><b>'+esc(x.r.emp||'')+'</b></div><div class="tlf"><b>'+esc(x.r.t||'')+'</b>'+(x.r.have?'<span class="dnote">'+esc(x.r.have)+'</span>':'')+'</div>'+
+      '<div class="tla"><button class="tlb done" type="button" data-accdone="'+esc(it.id)+'|'+x.i+'">✓ טופל</button></div></div>'; }).join('')+'</div></section>'; }); return h; }
+document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('button[data-accdone]'); if(!b)return; ev.stopPropagation();
+  var q=b.dataset.accdone.split('|'), it=accItems().filter(function(x){return x.id===q[0];})[0]; if(!it)return; var r=it.data.rows[+q[1]]; if(!r)return;
+  r.done=true; r.done_at=new Date().toISOString().slice(0,10); r.done_by=(PK.me&&PK.me.name)||WHO||'';
+  PK.saveItem({id:it.id,rest:it.rest,kind:'acc',eid:null,emp:it.emp||'קונפורטי',deleted:false,data:it.data}).then(function(){ return PK.reload(); }).then(function(){ render(); toast('✓ סומן טופל'); },function(er){ alert('לא נשמר: '+er.message); }); },true);
 function renderTodo(){
   var A=V().filter(function(e){return !e.foreign;}), box=document.getElementById('todoView'), h='<div class="tl">', any=false;
+  var ac=accSec(); if(ac){ any=true; h+=ac; }
   /* 12.11.2026: פנסיה ומסמכים — רק כמה מחכים, ולחיצה עוברת ללשונית (בלי רשימה כפולה). הפעולות (בקשת מסמכים / הערה לחשבת / טופל) — בשורה של העובד שם */
   function cn(k){ return A.filter(function(e){return e.todo===k;}).length; }
   function gb(view,attr,cls,n,label){ return n?'<button type="button" class="ps '+cls+'" data-goview="'+view+'" '+attr+' title="לפתוח את הרשימה"><b>'+n+'</b>'+esc(label)+'</button>':''; }
