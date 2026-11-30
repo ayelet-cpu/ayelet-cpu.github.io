@@ -1598,7 +1598,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261130-4';
+var PK_VER='20261130-5';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2594,7 +2594,9 @@ function frnTrack(r){ var z=(r.it&&r.it.id)||r.dz; if(!z)return ''; var t=DEPX()
   if(r.it)return ((r.it.data||{}).dep||{}).track||''; var l=DEPX().lines.filter(function(x){return x.zar_id===z;})[0]; return (l&&(l.track||l.rule_id))||''; }
 function frnKind(r){ var t=frnTrack(r); return t==='expert'?'מומחה':t==='tefahot'?'מסתנן':t==='sri'?'סרי לנקה':t?'עובד זר':''; }
 function frnNaMan(r){ return (r.it&&r.it.data&&r.it.data.kit_na)||(r.eid&&(MARKS[r.eid]||{}).kit_na)||{}; }
-function frnNa(r,k){ if(frnNaMan(r)[k])return 'man'; if(k==='permit'&&frnTrack(r)!=='expert')return 'auto'; return ''; }
+function frnNa(r,k){ if(frnNaMan(r)[k])return 'man'; if(k==='permit'&&frnTrack(r)!=='expert')return 'auto';
+  /* 30.11.2026 איילת: «יש או דרכון או אישור שהייה» — למסתנן אין דרכון; רישיון הישיבה 2(א)(5) הוא התעודה והאישור (עמודת «אשרה») */
+  if(k==='pass'&&frnTrack(r)==='tefahot')return 'auto'; return ''; }
 function frnKitCell(r,R,k){ if(!r.it&&!r.eid)return '<td class="kc sub">—</td>'; var c=R[k].cur, na=c?'':frnNa(r,k);
   if(na)return '<td class="kc"><span class="kna">אין צורך</span>'+(na==='man'&&isOwn()?'<br><button type="button" class="kna-x" data-fkna="'+esc(r.key)+'|'+k+'" title="לבטל «אין צורך»">↩</button>':'')+'</td>';
   /* 26.11.2026 איילת: «מספיק רק אין צורך» — בתא חסר רק הכפתור (באדום = חסר) */
