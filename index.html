@@ -1598,7 +1598,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261130-3';
+var PK_VER='20261130-4';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2225,7 +2225,7 @@ function renderTodo(){
   var sp=gb('pens','data-ptf="late"','crit',cn('פנסיה באיחור'),'פנסיה באיחור')+gb('pens','data-ptf="now"','warn',cn('לפתוח פנסיה'),'לפתוח פנסיה החודש')+
          gb('pens','data-ptf="next"','warn',cn('פנסיה בחודש הבא'),'פנסיה בחודש הבא')+gb('pens','data-ptf="all"','idle',MD.filter(function(e){return (e.missing||[]).some(function(t){return PENS_DOCS.indexOf(t)>=0;});}).length,'חסרים מסמכי פנסיה');
   var fm=frnMissCount();
-  var sd=gb('docs','data-psfk="no101"','crit',cn('חסר טופס 101'),'חסר טופס 101')+gb('frn','data-frnv="docs"','crit',fm,'עובדים זרים — חסר 101 / אשרה')+(kitData()?gb('docs','data-psfk="kit"','warn',kitRows().length,'קיט עובד — חסרים טפסים'):'')+gb('docs','data-psfk="other"','idle',mdO,'חסרים מסמכים אחרים');
+  var sd=gb('docs','data-psfk="no101"','crit',cn('חסר טופס 101'),'חסר טופס 101')+gb('frn','data-frnv="docs"','crit',fm,'עובדים זרים — חסר 101 / אשרה / דרכון')+(kitData()?gb('docs','data-psfk="kit"','warn',kitRows().length,'קיט עובד — חסרים טפסים'):'')+gb('docs','data-psfk="other"','idle',mdO,'חסרים מסמכים אחרים');
   if(sp){ any=true; h+='<section class="tlsec tlsum sev-warn"><header><h2>פנסיה</h2><span class="pnote">לחיצה פותחת את הרשימה בלשונית «פנסיה»</span></header><div class="pstrip">'+sp+'</div></section>'; }
   (function(){ if(!depLines().length)return; var DA=depAlertsAll(), c=function(t){return DA.filter(function(a){return a.t===t;}).length;};
     var sx=gb('frn','data-depal="late"','crit',c('late'),'תשלום שלא בוצע')+gb('frn','data-depal="soon"','warn',c('soon'),'מתקרב למועד')+gb('frn','data-depal="partial"','warn',c('partial'),'תשלום חלקי')+
@@ -2609,7 +2609,7 @@ function frnDepTgl(r){ if(!r.dz)return ''; var n=DEPX().lines.filter(function(l)
   return '<br><button type="button" class="tlb" data-fdepx="'+esc(r.key)+'" aria-expanded="'+!!FRN_DEPX[r.key]+'">'+n+' חודשים '+(FRN_DEPX[r.key]?'▴':'▾')+'</button>'; }
 /* 30.11.2026: כמה עובדים זרים בלי 101 או אשרה (מה שקונפורטי דורשים לשכר) — ל«לטיפול» */
 function frnMissCount(){ if(!window.PK)return 0; var n=0; frnRows(V().filter(frnOn)).forEach(function(r){ if(!r.it&&!r.eid)return; var R=frnDocs(r);
-  if(['f101','visa'].some(function(k){ return !R[k].cur&&!frnNa(r,k); }))n++; }); return n; }
+  if(['f101','visa','pass'].some(function(k){ return !R[k].cur&&!frnNa(r,k); }))n++;   /* 30.11 איילת: «דרכונים — לא יצא להם אחרת משכורת» */ }); return n; }
 function frnKitTable(A){ var RS=frnRows(A), wd=FRNV!=='docs', NC=(wd?8:7)+FRN_KIT.length;
   var h='<div class="frn-kitbar"><h3 class="frn-h">'+(wd?'העובדים — מסמכים ופיקדונות':'קיט מסמכים — העובדים')+'</h3><button type="button" class="btn" id="frnKitBtn">📁 כל המסמכים לביקורת — פתיחה / הדפסה / הורדה</button></div>'+
     '<div class="dep-tw"><table class="dep-t frn-kt"><thead><tr><th>עובד</th><th>סוג</th><th>תאריך לידה</th><th>תחילת עבודה</th><th>תוקף אשרה</th>'+(wd?'<th>פיקדון</th>':'')+FRN_KIT.map(function(x){return '<th class="kc">'+esc(x.t)+'</th>';}).join('')+'<th>הערה</th><th></th></tr></thead><tbody>';
