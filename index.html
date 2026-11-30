@@ -1598,7 +1598,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261130-2';
+var PK_VER='20261130-3';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2074,8 +2074,8 @@ function eff(e){
   /* 30.11.2026: הצהיר/ה ב-101 של השנה הזו על הכנסה נוספת / ביקש/ה תיאום מס → נדרש תיאום מס (קונפורטי לא מתקדמים בלעדיו) */
   (function(){ var b=e.b101; if(!b||!o.active||o.ext)return; var lim=new Date(Date.now()-60*864e5).toISOString().slice(0,10), yr=String(new Date().getFullYear());   /* טופס מ-60 הימים האחרונים — הישנים כבר טופלו מול קונפורטי */
     if((b.extra===1||b.extra===true||b.taxreq===1||b.taxreq===true)&&String(b.d||'')>=lim&&String(b.d||'').slice(0,4)===yr){o.ds['תיאום מס']='need';o.dsauto['תיאום מס']=1;} })();
-  /* 30.11.2026: אישור חשבון בנק מכל עובד חדש (קונפורטי: «חסר חשבון בנק») */
-  if(o.newhire&&o.active&&!o.ext){o.ds['אישור חשבון בנק']='need';o.dsauto['אישור חשבון בנק']=1;}
+  /* 30.11.2026: אישור חשבון בנק — לא נדרש אוטומטית: פרטי הבנק עוברים בבטר צ'אנס ישר לקונפורטי, ומה שחסר להם מגיע ברשימה שלהם (pinkas_items acc).
+     אפשר לסמן ידנית «נדרש» בכרטיס, וכשאישור מגיע אלינו הוא נקלט. */
   o.dtypes.forEach(function(t){o.ds[t]='got';});
   if(o.ds['אישור חשבון בנק']&&o.dtypes.some(function(t){return /חשבון בנק|ניהול חשבון|בעלות חשבון/.test(t);}))o.ds['אישור חשבון בנק']='got';           // קובץ בתיקייה / סימון ישן = התקבל
   o.dlock={}; e.dtypes.forEach(function(t){o.dlock[t]=1;});
