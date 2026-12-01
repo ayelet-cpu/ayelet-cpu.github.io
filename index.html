@@ -658,6 +658,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:po
 .ndbox h3{margin:0 0 10px;font-size:16px}.ndbox label{display:block;font-size:13px;font-weight:600;margin:8px 0}
 .ndbox input,.ndbox select{display:block;width:100%;margin-top:4px;padding:7px 9px;border:1px solid #cfd6dd;border-radius:8px;font:inherit;box-sizing:border-box}
 .ndbtns{display:flex;gap:8px;margin-top:12px}
+#pnFrame{width:100%;height:calc(100vh - 170px);min-height:560px;border:0;border-radius:14px;background:transparent;display:block}
+.pnfbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 8px}.pnfbar span{color:var(--mut,#777);font-size:13px}.pnfbar .btn{margin-inline-start:auto}
 </style>
 
 <style id="skin2026">
@@ -1598,7 +1600,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261130-5';
+var PK_VER='20261201-1';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -5047,8 +5049,29 @@ function nEmpOf(n){
   var c=E.filter(function(x){return x.name===nm&&(x.rest===n.rest||x.orig_rest===n.rest);})[0]||E.filter(function(x){return x.name===nm;})[0];
   return c?eff(c):null;
 }
+/* 01.12.2026 (איילת: «להעביר את החלון הזה כמו שהוא לפנקס… עם השדרוגים של הפנקס»): בפאסטל — חלון «הערות שכר לחשבת» של דף הבית
+   (אותם נתונים: mc_pay_notes, אותה בדיקה ✓ נבדק / עם רועי / רק לי / 📌), בתוך הפנקס. 👤 ליד שורה פותח את כרטיס העובד כאן.
+   «הערות הפנקס» = הרשימה הקודמת של הפנקס (pinkas_notes), למי שצריך. */
+var PNOLD=false;
+function pnFrameNames(){ return E.filter(function(e){ return e.rest==='פאסטל'||e.orig_rest==='פאסטל'; }).map(function(e){ return String(e.name||'').trim(); }).filter(Boolean); }
+window.addEventListener('message',function(ev){
+  if(ev.origin!==location.origin||!ev.data)return;
+  var f=document.getElementById('pnFrame'); if(!f||ev.source!==f.contentWindow)return;
+  if(ev.data.t==='pn-ready'){ try{ f.contentWindow.postMessage({t:'pn-emps',names:pnFrameNames()},location.origin); }catch(_){} }
+  else if(ev.data.t==='pn-emp'){ var nm=String(ev.data.name||'').trim(); var c=E.filter(function(e){ return e.name===nm&&(e.rest==='פאסטל'||e.orig_rest==='פאסטל'); })[0]||E.filter(function(e){ return e.name===nm; })[0]; if(c)open(c.id); }
+});
 function renderNotes(){
-  var box=document.getElementById('notesView'), rest=nres(), y=NSEL.y, m=NSEL.m;
+  var box=document.getElementById('notesView');
+  if(nres()==='פאסטל'&&isOwn()&&!PNOLD){
+    if(!document.getElementById('pnFrame')){
+      box.innerHTML='<div class="pnfbar"><b>הערות שכר לחשבת — פאסטל</b><span>אותו חלון כמו בדף הבית · 👤 ליד שורה פותח את כרטיס העובד</span><button type="button" class="btn ghost" id="pnOldBtn">הערות הפנקס</button></div>'+
+        '<iframe id="pnFrame" title="הערות שכר — פאסטל" src="/shontal-main/mission.html?embed=pn&rest='+encodeURIComponent('פאסטל')+'"></iframe>';
+      document.getElementById('pnOldBtn').onclick=function(){ PNOLD=true; box.innerHTML=''; renderNotes(); };
+    }
+    return;
+  }
+  if(document.getElementById('pnFrame'))box.innerHTML='';
+  var rest=nres(), y=NSEL.y, m=NSEL.m;
   var all=nlist(y,m,rest), rows=NALLM?nAllRest(rest):all, ayw=nWaitList(rest);
   if(NTOPIC)rows=rows.filter(function(n){return n.topic===NTOPIC;});
   if(NTOF)rows=rows.filter(function(n){return NTOF==='__priv'?nPriv(n):(!nPriv(n)&&nTo(n)===NTOF);});
@@ -5056,7 +5079,7 @@ function renderNotes(){
   rows=nSortRows(rows);
   window.__NROWS=rows;
   var open=all.filter(function(n){return (n.status||'open')==='open';}).length;
-  var h='<div class="ntop">'+
+  var h=(rest==='פאסטל'&&isOwn()?'<div class="pnfbar"><span>הערות הפנקס (הרשימה הקודמת)</span><button type="button" class="btn ghost" data-pnnew="1">← לחלון הערות השכר</button></div>':'')+'<div class="ntop">'+
     '<span class="nmonth"><button type="button" class="btn ghost" id="nPrev" title="חודש קודם">→ קודם</button>'+
     '<select id="nMonth" aria-label="חודש">'+nMonths().map(function(o){var c=nlist(o.y,o.m,rest).length;return '<option value="'+o.y+'-'+o.m+'"'+((o.y===y&&o.m===m)?' selected':'')+'>'+esc(nlabel(o.y,o.m))+(c?' ('+c+' הערות)':'')+'</option>';}).join('')+'</select>'+
     '<button type="button" class="btn ghost" id="nNext" title="חודש הבא">הבא ←</button>'+
@@ -6034,6 +6057,7 @@ function nWire(rest,y,m){
     var dl=ev.target.closest('button[data-del]');
     if(dl){var nn=NOTES[dl.dataset.del]; if(!nn)return; if(!confirm('למחוק את ההערה של '+(nn.emp||'')+'?'))return;
       delete NOTES[dl.dataset.del];NPEND[dl.dataset.del]=1;nsave();renderNotes();hero();return;}
+    if(ev.target.closest('[data-pnnew]')){ PNOLD=false; document.getElementById('notesView').innerHTML=''; renderNotes(); return; }
     var em=ev.target.closest('a[data-emp]');
     if(em){ev.preventDefault();open(+em.dataset.emp);return;}
     var ned=ev.target.closest('button[data-nedit]');
