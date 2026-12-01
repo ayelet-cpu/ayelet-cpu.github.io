@@ -1601,7 +1601,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261201-5';
+var PK_VER='20261201-6';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -4943,7 +4943,7 @@ function nCorrRest(r){ return r==='אסא'||r==="צ'אקולי"; }
 function nTopics(r){ return nCorrRest(r)?TOPICS.slice(0,1).concat([CORRT],TOPICS.slice(1)):TOPICS; }
 function nIsCorr(n){ return !!n&&n.topic===CORRT; }
 function nCorrFor(n){ return n&&n.fix_for&&n.fix_for.y?nlabel(n.fix_for.y,n.fix_for.m):''; }
-function nCorrList(rest,all){ return Object.keys(NOTES).map(function(k){return NOTES[k];}).filter(function(n){return n&&n.rest===rest&&nIsCorr(n)&&!nPriv(n)&&(all||(n.status||'open')!=='done');})
+function nCorrList(rest,all){ return Object.keys(NOTES).map(function(k){return NOTES[k];}).filter(function(n){return n&&n.rest===rest&&nIsCorr(n)&&!nPrivOnly(n)&&(all||(n.status||'open')!=='done');})
   .sort(function(a,b){ var fa=a.fix_for?a.fix_for.y*12+a.fix_for.m:a.y*12+a.m, fb=b.fix_for?b.fix_for.y*12+b.fix_for.m:b.y*12+b.m;
     return ((a.status==='done')-(b.status==='done'))||(fa-fb)||String(a.emp||'').localeCompare(String(b.emp||''),'he'); }); }
 function nCorrText(rest,L){ var out=['תיקוני שכר — '+rest,'(הופק '+new Date().toLocaleDateString('he-IL')+')',''];
@@ -5033,6 +5033,9 @@ function nWaitList(rest){ return Object.keys(NOTES).map(function(k){return NOTES
 var NTOF='', NALLM=false, NSORT={k:'',d:1};
 /* 29.10.2026 (איילת): הערה «🔒 רק לי» — רק מי שכתבה רואה אותה (גם בענן). לא נשלחת לחשבת השכר. */
 function nPriv(n){ return !!(n&&n.priv); }
+/* 1.12.2026 איילת (הערה של יובל מוריה): «רק אני ומחלקת שכר יכולים לראות, טלי לא» — פרטית בענן (owner), אבל כן נכנסת לרשימה לחשבת (n.acc) */
+function nPrivOnly(n){ return nPriv(n)&&!n.acc; }
+function nPrivTag(n){ return n.acc?'🔒 רק אני + החשבת':'🔒 רק שלי'; }
 function nlist(y,m,rest){
   return Object.keys(NOTES).map(function(k){return NOTES[k];})
     .filter(function(n){return n&&n.y===y&&n.m===m&&n.rest===rest&&!nIsFixed(n);})
@@ -5133,7 +5136,7 @@ function renderNotes(){
          (e&&e.state!=='פעיל'?'<div class="sub">לא פעיל</div>':'')+'</td>'+
       '<td>'+esc(n.dept||(e?e.dept:''))+'</td>'+
       '<td><span class="ntopic">'+esc(n.topic||'כללי')+'</span></td>'+
-      '<td>'+(nPriv(n)?'<span class="aytag priv">🔒 רק שלי</span>':nToAy(n)?(n.ay_ans?'<span class="aytag ok">'+esc(nTo(n))+' ✓ ענתה</span>':'<span class="aytag">📣 '+esc(nTo(n))+'</span>'):'<span class="sub">חשבת השכר</span>')+'</td>'+
+      '<td>'+(nPriv(n)?'<span class="aytag priv">'+nPrivTag(n)+'</span>':nToAy(n)?(n.ay_ans?'<span class="aytag ok">'+esc(nTo(n))+' ✓ ענתה</span>':'<span class="aytag">📣 '+esc(nTo(n))+'</span>'):'<span class="sub">חשבת השכר</span>')+'</td>'+
       '<td class="det">'+(nIsCorr(n)&&nCorrFor(n)?'<span class="ntopic">🔧 תיקון ל'+esc(nCorrFor(n))+'</span> ':'')+esc(n.detail||'')+(n.ay_ans?'<div class="ayans"><b>'+esc(nTo(n))+':</b> '+esc(n.ay_ans)+'</div>':'')+'</td>'+
       '<td class="amt">'+esc(fmtAmt(n.amount))+'</td>'+
       '<td>'+(n.doc?'<a href="'+esc(n.doc)+'" target="_blank" rel="noopener">🔗 קישור</a> ':'')+(window.PK&&PK.byNote(n.id).length?'<button type="button" class="ftag flink" data-nfiles="'+esc(n.id)+'" title="פתיחת הקבצים">📎 '+PK.byNote(n.id).length+'</button>':'')+'</td>'+
@@ -5756,7 +5759,7 @@ function nFixHtml(rest,y,m){
     h+='<tr data-nid="'+esc(n.id)+'" style="cursor:pointer" title="לחצי לעריכה">'+
       '<td class="nm">'+(e?'<a href="#" data-emp="'+e.id+'" style="color:inherit;text-decoration:none">'+esc(n.emp)+'</a>':esc(n.emp||'—'))+(e&&e.state!=='פעיל'?'<div class="sub">לא פעיל</div>':'')+'</td>'+
       '<td>'+esc(n.dept||(e?e.dept:''))+'</td>'+
-      '<td class="det">'+(nPriv(n)?'<span class="aytag priv">🔒 רק שלי</span> ':'')+(n.until?'<span class="sub">עד '+esc(nlabel(n.until.y,n.until.m))+'</span> ':'')+esc(n.detail||'')+(window.PK&&PK.byNote(n.id).length?' <button type="button" class="ftag flink" data-nfiles="'+esc(n.id)+'" title="פתיחת הקבצים">📎 '+PK.byNote(n.id).length+'</button>':'')+'</td>'+
+      '<td class="det">'+(nPriv(n)?'<span class="aytag priv">'+nPrivTag(n)+'</span> ':'')+(n.until?'<span class="sub">עד '+esc(nlabel(n.until.y,n.until.m))+'</span> ':'')+esc(n.detail||'')+(window.PK&&PK.byNote(n.id).length?' <button type="button" class="ftag flink" data-nfiles="'+esc(n.id)+'" title="פתיחת הקבצים">📎 '+PK.byNote(n.id).length+'</button>':'')+'</td>'+
       '<td class="amt">'+esc(fmtAmt(n.amount))+'</td>'+
       '<td class="nmeta">'+esc(nlabel(n.y,n.m))+(isNew?'<span class="new">חדש</span>':'')+'<br>'+esc((n.by||'').replace(/@.*$/,''))+'</td>'+
       '<td class="ops"><button class="fb" type="button" data-fchg="'+esc(n.id)+'" title="הסכום או הפירוט משתנים מהחודש הזה (מה שהיה עד עכשיו נשמר)">שינוי מ'+esc(HE[m-1])+'</button> '+
@@ -5782,6 +5785,7 @@ function nFormHtml(rest,y,m){
     '<label id="fUntilBox"'+(fx?'':' hidden')+'>הערה קבועה — עד חודש (לא חובה)<input type="month" id="fUntil" value="'+(n.until?n.until.y+'-'+(n.until.m<10?'0':'')+n.until.m:'')+'"></label>'+
     '<label class="full">הערה / פירוט<textarea id="fDetail" placeholder="מה לעדכן לחשבת השכר…">'+esc(n.detail||'')+'</textarea></label>'+
     '<label class="chk"><input type="checkbox" id="fPriv"'+(nPriv(n)||(isNew&&NTOF==='__priv')?' checked':'')+'> 🔒 רק אני רואה (פרטי — לא לחשבת השכר)</label>'+
+    '<label class="chk" style="margin-inline-start:22px"><input type="checkbox" id="fAcc"'+(n.acc?' checked':'')+'> וגם החשבת (נכנס לרשימה לחשבת; טלי והמנהלים לא רואים)</label>'+
     '<label>מופנית ל<select id="fTo">'+NTO.map(function(t){return '<option value="'+esc(t)+'"'+(t===toV?' selected':'')+'>'+esc(t)+'</option>';}).join('')+'</select></label>'+
     '<p class="full hint" id="fToHint" style="margin:0"'+(toAy?'':' hidden')+'>📣 הערה שמופנית לאדם לא נשלחת לחשבת השכר עד שהוא עונה. התשובה נכנסת להודעה כ«החלטה».</p>'+
     '<label class="full" id="fAyBox"'+(toAy?'':' hidden')+'><span id="fAyLbl">תשובה ('+esc(toV)+')</span>'+(n.ay_ans&&n.ay_by?' <span class="hint">('+esc(n.ay_by)+(n.ay_at?' · '+esc(n.ay_at):'')+')</span>':'')+
@@ -5813,7 +5817,7 @@ function nPensLine(e){
 /* לחשבת השכר: בלי הפנייה לאיילת, ועם ההחלטה של איילת אם יש */
 function nDetailOut(n){ var d=(nIsCorr(n)&&nCorrFor(n)?'תיקון ל'+nCorrFor(n)+': ':'')+String(n.detail||''); if(nToAy(n))d=d.replace(/^\s*(הערה\s*ל\s*)?(איילת|טלי|יובל|עמית|אשר)\s*[-–:,]\s*/,''); return d+(n.ay_ans?' (החלטה: '+n.ay_ans+')':''); }
 function nSendText(rest,y,m,all){
-  var mgr=all.filter(function(n){return (n.status||'open')!=='done'&&!nAyWait(n)&&!nPriv(n);});
+  var mgr=all.filter(function(n){return (n.status||'open')!=='done'&&!nAyWait(n)&&!nPrivOnly(n);});
   var lines=['הערות שכר '+rest+' — '+nlabel(y,m),'(הופק '+new Date().toLocaleDateString('he-IL')+')',''];
   var byT={},ord=[];
   mgr.forEach(function(n){var t=n.topic||'כללי';if(!byT[t]){byT[t]=[];ord.push(t);}byT[t].push(n);});
@@ -5824,7 +5828,7 @@ function nSendText(rest,y,m,all){
       lines.push('• '+(n.emp||'—')+(n.dept?' ('+n.dept+')':'')+': '+nDetailOut(n)+(n.amount?' — '+fmtAmt(n.amount):'')+(n.doc?' [מסמך: '+n.doc+']':'')+
         (fl.length?' 📎 מצורף: '+fl.map(function(f){return fileLbl(f);}).join(', '):''));});
     lines.push('');});
-  var FX=nFixed(y,m,rest).filter(function(n){return !nPriv(n);});
+  var FX=nFixed(y,m,rest).filter(function(n){return !nPrivOnly(n);});
   if(NOPT.fixed&&FX.length){lines.push('▪ הערות קבועות (כל חודש)');
     FX.forEach(function(n){lines.push('• '+(n.emp||'—')+(n.dept?' ('+n.dept+')':'')+': '+nDetailOut(n)+(n.amount?' — '+fmtAmt(n.amount):'')+((n.y===y&&n.m===m)?' [חדש מהחודש]':''));});
     lines.push('');}
@@ -5832,12 +5836,12 @@ function nSendText(rest,y,m,all){
 }
 function nCsv(rest,y,m,all){
   var rows=[['מסעדה','חודש','מקור','עובד','מחלקה','נושא','הערה / פירוט','סכום','סטטוס','נוסף על ידי','תאריך']];
-  all.filter(function(n){return !nAyWait(n)&&!nPriv(n);}).forEach(function(n){rows.push([rest,nlabel(y,m),'מנהלים',n.emp||'',n.dept||'',n.topic||'',nDetailOut(n),n.amount||'',NST[n.status||'open'],n.by||'',n.at||'']);});
-  if(NOPT.fixed)nFixed(y,m,rest).filter(function(n){return !nPriv(n);}).forEach(function(n){rows.push([rest,nlabel(y,m),'קבועה (מ'+nlabel(n.y,n.m)+')',n.emp||'',n.dept||'',n.topic||'',nDetailOut(n),n.amount||'','',n.by||'',n.at||'']);});
+  all.filter(function(n){return !nAyWait(n)&&!nPrivOnly(n);}).forEach(function(n){rows.push([rest,nlabel(y,m),'מנהלים',n.emp||'',n.dept||'',n.topic||'',nDetailOut(n),n.amount||'',NST[n.status||'open'],n.by||'',n.at||'']);});
+  if(NOPT.fixed)nFixed(y,m,rest).filter(function(n){return !nPrivOnly(n);}).forEach(function(n){rows.push([rest,nlabel(y,m),'קבועה (מ'+nlabel(n.y,n.m)+')',n.emp||'',n.dept||'',n.topic||'',nDetailOut(n),n.amount||'','',n.by||'',n.at||'']);});
   return '﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
 }
 function nSendHtml(rest,y,m,all){
-  var txt=nSendText(rest,y,m,all), open=all.filter(function(n){return (n.status||'open')==='open'&&!nAyWait(n)&&!nPriv(n);}).length, ayn=all.filter(nAyWait).length, prn=all.filter(nPriv).length;
+  var txt=nSendText(rest,y,m,all), open=all.filter(function(n){return (n.status||'open')==='open'&&!nAyWait(n)&&!nPrivOnly(n);}).length, ayn=all.filter(nAyWait).length, prn=all.filter(nPriv).length;
   return '<div class="nsend"><h3>📤 לשליחה לחשבת השכר — '+esc(rest)+' · '+esc(nlabel(y,m))+'</h3>'+
     '<div class="opts"><span>לכלול:</span>'+
     [['fixed','הערות קבועות']].map(function(p){
@@ -6028,6 +6032,7 @@ function nWire(rest,y,m){
       n.to=el('fTo').value; delete n.to_ay;
       if(el('fPriv').checked&&!(n.priv||PK.email())){alert('לא הצלחתי לזהות מי מחוברת — ההערה לא נשמרה. צאי והיכנסי שוב.');return;}
       n.priv=el('fPriv').checked?(n.priv||PK.email()):null; if(!n.priv)delete n.priv;
+      if(n.priv&&el('fAcc')&&el('fAcc').checked)n.acc=true; else delete n.acc;
       var ans=n.to!==NTO0?el('fAyAns').value.trim():(n.ay_ans||'');
       if(ans!==(n.ay_ans||'')){n.ay_ans=ans; n.ay_at=ans?today():''; n.ay_by=ans?(el('fWho').value.trim()||WHO||''):'';}
       if(!n.emp&&!n.detail){alert('צריך לפחות שם עובד או פירוט.');return;}
@@ -6053,7 +6058,7 @@ function nWire(rest,y,m){
         a.download='הערות שכר '+rest+' '+nlabel(y,m)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
         setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}catch(e){alert('ההורדה נכשלה');}});
     var ms=el('nMarkSent'); if(ms)ms.addEventListener('click',function(){
-      nlist(y,m,rest).forEach(function(n){if((n.status||'open')==='open'&&!nAyWait(n)&&!nPriv(n)){n.status='sent';n.upd=today();NPEND[n.id]=1;}});
+      nlist(y,m,rest).forEach(function(n){if((n.status||'open')==='open'&&!nAyWait(n)&&!nPrivOnly(n)){n.status='sent';n.upd=today();NPEND[n.id]=1;}});
       nsave();renderNotes();hero();});
   }
   if(NBOUND)return; NBOUND=true;
