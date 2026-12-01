@@ -1600,7 +1600,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261201-2';
+var PK_VER='20261201-3';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -1656,6 +1656,8 @@ var PK={
     return Promise.all(Object.keys(T).map(function(k){ return json('/rest/v1/'+T[k]+'?select=*&limit=20000').then(function(r){D[k]=Array.isArray(r)?r:[];},function(){D[k]=[];}); }))
       .then(function(){ DEPD=D; }); },
   items:function(){return ITEMS;},
+  /* 01.12.2026: כמה הערות שכר של פאסטל מחכות לבדיקה בחלון (mc_pay_notes) — למונה על הלשונית */
+  pnTodo:function(){return json('/rest/v1/rpc/pinkas_paynotes_todo',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});},
   dep:function(){return DEPD;},
   /* תשלום הפרשה (שלב 3): כל תשלום רשומה נפרדת. רק איילת (הרשאה בענן). אחרי כל שינוי — טעינה מחדש מהענן */
   depPaySave:function(o){ var b={}; ['line_id','rest','amount','paid_on','ref','file_id','state','diff_note'].forEach(function(k){ if(o[k]!==undefined)b[k]=o[k]; });
@@ -3396,7 +3398,11 @@ function hero(){
   document.getElementById('c-docs').textContent=A.filter(function(e){
     return e.active&&!e.ext&&!e.foreign&&(e.missing||[]).some(function(t){return PENS_DOCS.indexOf(t)<0;});}).length;
   document.getElementById('c-off').textContent=A.filter(function(e){return e.state!=='פעיל';}).length;
-  document.getElementById('c-notes').textContent=nOpenCount();
+  /* פאסטל אצל איילת: המונה = הערות שמחכות לבדיקה בחלון הערות השכר (נטען מהענן כל 5 דקות, ומתעדכן מהחלון עצמו) */
+  if(nres()==='פאסטל'&&isOwn()){
+    if(!PNTODO_AT||Date.now()-PNTODO_AT>300000){ PNTODO_AT=Date.now(); try{ PK.pnTodo().then(function(n){ if(typeof n==='number'){ PNTODO=n; hero(); } },function(){}); }catch(_){} }
+    document.getElementById('c-notes').textContent=PNTODO==null?'':PNTODO;
+  } else document.getElementById('c-notes').textContent=nOpenCount();
   document.getElementById('n-asa').textContent=E.filter(function(e){return e.rest==='אסא'&&!eff(e).ext;}).length;
   document.getElementById('n-cha').textContent=E.filter(function(e){return e.rest==="צ'אקולי"&&!eff(e).ext;}).length;
   document.getElementById('n-hel').textContent=E.filter(function(e){return e.rest==='הלנה'&&!eff(e).ext;}).length||'';
@@ -5052,12 +5058,13 @@ function nEmpOf(n){
 /* 01.12.2026 (איילת: «להעביר את החלון הזה כמו שהוא לפנקס… עם השדרוגים של הפנקס»): בפאסטל — חלון «הערות שכר לחשבת» של דף הבית
    (אותם נתונים: mc_pay_notes, אותה בדיקה ✓ נבדק / עם רועי / רק לי / 📌), בתוך הפנקס. 👤 ליד שורה פותח את כרטיס העובד כאן.
    «הערות הפנקס» = הרשימה הקודמת של הפנקס (pinkas_notes), למי שצריך. */
-var PNOLD=false;
+var PNOLD=false, PNTODO=null, PNTODO_AT=0;
 function pnFrameNames(){ return E.filter(function(e){ return e.rest==='פאסטל'||e.orig_rest==='פאסטל'; }).map(function(e){ return String(e.name||'').trim(); }).filter(Boolean); }
 window.addEventListener('message',function(ev){
   if(ev.origin!==location.origin||!ev.data)return;
   var f=document.getElementById('pnFrame'); if(!f||ev.source!==f.contentWindow)return;
   if(ev.data.t==='pn-ready'){ try{ f.contentWindow.postMessage({t:'pn-emps',names:pnFrameNames()},location.origin); }catch(_){} }
+  else if(ev.data.t==='pn-cnt'){ if(typeof ev.data.n==='number'){ PNTODO=ev.data.n; hero(); } }
   else if(ev.data.t==='pn-h'){ var hh=+ev.data.h; if(hh>200&&hh<40000)f.style.height=hh+'px'; }
   else if(ev.data.t==='pn-emp'){ var nm=String(ev.data.name||'').trim(); var c=E.filter(function(e){ return e.name===nm&&(e.rest==='פאסטל'||e.orig_rest==='פאסטל'); })[0]||E.filter(function(e){ return e.name===nm; })[0]; if(c)open(c.id); }
 });
