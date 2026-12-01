@@ -5918,7 +5918,10 @@ function nMissing(rest,y,m){ return nlist(y,m,rest).filter(function(n){ if((n.st
        לפי הנושא בלבד; רק בנושא «מסמכים» קוראים גם את הפירוט. ויש כבר מסמך מאותו סוג לאותו עובד החודש (בהערה אחרת או בכרטיס) — לא חסר. */
     var g=nlGroups(n.topic==='מסמכים'?t:(n.topic||'')); if(n.topic==='פרטי חשבון בנק'||/\d{3,}/.test(n.detail||'')) delete g[6];
     if(!Object.keys(g).length||(window.PK&&PK.byNote(n.id).length)) return false;
-    var e=nEmpOf(n), eid=+(n.eid||(e&&e.id)||0); if(!eid||!window.PK) return true;
+    var e=nEmpOf(n), eid=+(n.eid||(e&&e.id)||0);
+    /* 1.12.2026 איילת («עזבו»): עובד/ת שעזב/ה או לא פעיל/ה — לא מבקשים מסמך */
+    if(e&&e.state!=='פעיל') return false;
+    if(!eid||!window.PK) return true;
     function same(f){ return Object.keys(nlGroups((f.dtype||'')+' '+(f.name||''))).some(function(k){ return g[k]; }); }
     if(nlist(y,m,rest).some(function(o){ return o.id!==n.id&&+(o.eid||0)===eid&&PK.byNote(o.id).some(same); })) return false;
     return !PK.byEmp(eid).some(function(f){ var ym=nlDocYM(f,y); return !f.deleted_at&&ym&&ym.y===y&&ym.m===m&&same(f); }); }); }
