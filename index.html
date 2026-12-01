@@ -1600,7 +1600,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261201-3';
+var PK_VER='20261201-4';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -5716,6 +5716,14 @@ function nfOpen(rest,y,m){
 }
 /* כניסה מקישור (#f=<קובץ> / #n=<הערה>) — פותחים את ההערה, ולקובץ מציגים כפתור פתיחה (דפדפן חוסם פתיחה בלי לחיצה) */
 function nDeep(tries){
+  /* 01.12.2026: #paynotes (מהודעת הוואטסאפ של הבוט) — פאסטל, לשונית «הערות שכר» */
+  if(location.hash==='#paynotes'){
+    var rb=document.querySelector('#restbar button[data-rest="פאסטל"]');
+    if(!rb||!window.PK||!PK.me||!isOwn()){ if((tries||0)<20)setTimeout(function(){nDeep((tries||0)+1);},1000); return; }
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}
+    rb.click(); setTimeout(function(){ var tb=document.querySelector('[data-tab="notes"]'); if(tb)tb.click(); },250);
+    return;
+  }
   var mm=/^#([fn])=([\w-]+)$/.exec(location.hash||''); if(!mm||!window.PK)return;
   var f=null, nid=mm[2];
   if(mm[1]==='f'){ f=PK.files().filter(function(x){return String(x.id)===mm[2];})[0]; if(!f){ if((tries||0)<20)setTimeout(function(){nDeep((tries||0)+1);},1000); return; } nid=f.note_id; }
