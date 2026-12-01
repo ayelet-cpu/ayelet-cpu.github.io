@@ -658,6 +658,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:po
 .ndbox h3{margin:0 0 10px;font-size:16px}.ndbox label{display:block;font-size:13px;font-weight:600;margin:8px 0}
 .ndbox input,.ndbox select{display:block;width:100%;margin-top:4px;padding:7px 9px;border:1px solid #cfd6dd;border-radius:8px;font:inherit;box-sizing:border-box}
 .ndbtns{display:flex;gap:8px;margin-top:12px}
+body.pnf .topstrip{display:none}
 #pnFrame{width:100%;height:calc(100vh - 170px);min-height:400px;border:0;border-radius:14px;background:transparent;display:block}
 .pnfbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 8px}.pnfbar span{color:var(--mut,#777);font-size:13px}.pnfbar .btn{margin-inline-start:auto}
 </style>
@@ -1600,7 +1601,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261201-4';
+var PK_VER='20261201-5';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -3864,6 +3865,8 @@ function render(){
   document.getElementById('milView').hidden=(TAB!=='mil');
   if(TAB!=='frn')FRN_SHOWN=false;
   document.getElementById('notesView').hidden=(TAB!=='notes');
+  /* 01.12.2026 (איילת: «למה זה מופיע בדף הערות השכר?») — בחלון הערות השכר של פאסטל בלי פס הסיכום של הפנקס */
+  try{ document.body.classList.toggle('pnf', TAB==='notes'&&nres()==='פאסטל'&&isOwn()&&!PNOLD); }catch(_){}
   document.getElementById('tableView').hidden=(TAB==='todo'||TAB==='pens'||TAB==='docs'||TAB==='notes'||TAB==='frn'||TAB==='mil'||TAB==='ctr');
   if(TAB==='todo')renderTodo(); else if(TAB==='pens')renderPens(); else if(TAB==='frn')renderFrn(); else if(TAB==='mil')renderMil(); else if(TAB==='ctr')renderCtr();
   else if(TAB==='docs')renderDocs(); else if(TAB==='notes'){ var _nb=document.getElementById('nFormBox'); /* טופס פתוח לא מצויר מחדש ברקע (שלא יימחק מה שמקלידים) */ if(!(NFORM&&_nb&&_nb.__nf===NFORM))renderNotes(); } else renderTable();
@@ -5070,6 +5073,7 @@ window.addEventListener('message',function(ev){
 });
 function renderNotes(){
   var box=document.getElementById('notesView');
+  try{ document.body.classList.toggle('pnf', nres()==='פאסטל'&&isOwn()&&!PNOLD); }catch(_){}
   if(nres()==='פאסטל'&&isOwn()&&!PNOLD){
     if(!document.getElementById('pnFrame')){
       box.innerHTML='<div class="pnfbar"><b>הערות שכר לחשבת — פאסטל</b><span>אותו חלון כמו בדף הבית · 👤 ליד שורה פותח את כרטיס העובד</span><button type="button" class="btn ghost" id="pnOldBtn">הערות הפנקס</button></div>'+
