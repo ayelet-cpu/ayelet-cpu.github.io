@@ -1601,7 +1601,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261202-3';
+var PK_VER='20261202-4';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -5265,9 +5265,11 @@ var NXST={scope:'view',fixed:true,docs:true,cols:NXPRE.pay.slice()};
 try{ var _nx=JSON.parse(localStorage.getItem('pnkas-nx')||'null'); if(_nx&&_nx.cols){ NXST=_nx; if(NXST.docs==null)NXST.docs=true; } }catch(_){}
 function nxSave(){ try{localStorage.setItem('pnkas-nx',JSON.stringify(NXST));}catch(_){} }
 var NXCTX=null;
+/* 2.12.2026 איילת: הערה «🔒 רק שלי» לא נכנסת לייצוא (אקסל/PDF/מסמכים) — רק «רק אני + החשבת» */
 function nxRows(){ var c=NXCTX; if(!c)return [];
-  if(NXST.scope==='view')return (window.__NROWS||[]).slice();
-  var all=nlist(c.y,c.m,c.rest); return NXST.scope==='open'?all.filter(function(n){return (n.status||'open')==='open';}):all; }
+  if(NXST.scope==='view')return (window.__NROWS||[]).filter(function(n){return !nPrivOnly(n);});
+  var all=nlist(c.y,c.m,c.rest).filter(function(n){return !nPrivOnly(n);}); return NXST.scope==='open'?all.filter(function(n){return (n.status||'open')==='open';}):all; }
+function nxFixed(c){ return (NXST.fixed&&!NALLM)?nFixed(c.y,c.m,c.rest).filter(function(n){return !nPrivOnly(n);}):[]; }
 function nxCell(n,k){ var a=+n.amount;
   switch(k){ case 'month':return nlabel(n.y,n.m); case 'emp':return n.emp||''; case 'dept':return n.dept||''; case 'topic':return n.topic||'';
     case 'to':return nPriv(n)?'🔒 פרטי':nTo(n); case 'detail':return (n.until?'עד '+nlabel(n.until.y,n.until.m)+' · ':'')+(n.detail||'');
@@ -5336,7 +5338,7 @@ function nxDoXls(){
   /* 30.10.2026 (איילת: «מעוצב, מחושב, נוח לחשבת השכר» — לעבור עובד-עובד, לראות מסמכים, לראות לפי סוג):
      לשונית 1 «לפי עובד» — לכל עובד פס כותרת, ומתחתיו כל ההערות שלו. לשונית 2 «לפי סוג הערה» — כל סוג בנפרד, ולחיצה על שם העובד
      מעבירה לעובד בלשונית 1. כל מסמך בעמודה משלו, ולחיצה פותחת אותו: קישור מאובטח לענן (30 יום, בלי כניסה), או קובץ בתוך ZIP. */
-  var c=NXCTX, rows=nxRows(), FX=(NXST.fixed&&!NALLM)?nFixed(c.y,c.m,c.rest):[];
+  var c=NXCTX, rows=nxRows(), FX=nxFixed(c);
   FX=FX.filter(function(n){ return rows.indexOf(n)<0; });
   var on={}; nxCols().forEach(function(x){ on[x[0]]=1; });
   var withDocs=!!NXST.docs, zip=withDocs&&!!NXST.zip;
@@ -5436,7 +5438,7 @@ function nxDoXls(){
   }
 }
 function nxDoPdf(){
-  var c=NXCTX, rows=nxRows(), C=nxCols(), FX=(NXST.fixed&&!NALLM)?nFixed(c.y,c.m,c.rest):[];
+  var c=NXCTX, rows=nxRows(), C=nxCols(), FX=nxFixed(c);
   function ec(v){ if(v&&typeof v==='object')v=v.t||'📎'; return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function txt(n,k){ var v=nxCell(n,k); if(k==='docs'){ var L=window.PK?PK.byNote(n.id):[]; return L.length?'📎 '+L.length:(n.doc?'קישור':''); } if(k==='amount'&&v!=='')return Number(v).toLocaleString('he-IL')+' ₪'; return v; }
   function table(list,cols,grp){
@@ -5585,7 +5587,7 @@ function _pdfAppend(P,doc,u8,f,skipped){
   skipped.push(f.name+' (סוג קובץ שלא נכנס ל-PDF — אפשר להוריד אותו בנפרד מ«📎 קבצים»)'); return Promise.resolve(0);
 }
 function nxDoPdfDocs(){
-  var c=NXCTX, rows=nxRows(), C=nxCols(), FX=(NXST.fixed&&!NALLM)?nFixed(c.y,c.m,c.rest):[];
+  var c=NXCTX, rows=nxRows(), C=nxCols(), FX=nxFixed(c);
   if(C.every(function(x){return x[0]!=='docs';}))C=C.concat(NXCOLS.filter(function(x){return x[0]==='docs';}));
   var C2=C.filter(function(x){return x[0]!=='month'&&x[0]!=='status';});
   function srt(a,b){ return String(a.emp||'').localeCompare(String(b.emp||''),'he')||((a.y*12+a.m)-(b.y*12+b.m)); }
