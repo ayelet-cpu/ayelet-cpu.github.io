@@ -1601,7 +1601,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261202-1';
+var PK_VER='20261202-2';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -5029,7 +5029,8 @@ var NTO=['חשבת השכר','איילת','טלי','יובל','עמית','אשר
 function nTo(n){ if(!n)return NTO0; if(n.to)return n.to; if(n.to_ay===true)return 'איילת'; if(n.to_ay===false)return NTO0; return AYRE.test(String(n.detail||''))?'איילת':NTO0; }
 function nToAy(n){ return nTo(n)!==NTO0; }   /* מופנית לאדם (לא לחשבת השכר) */
 function nAyWait(n){ return !nPriv(n)&&nToAy(n)&&!n.ay_ans&&(n.status||'open')!=='done'; }
-function nWaitList(rest){ return Object.keys(NOTES).map(function(k){return NOTES[k];}).filter(function(n){return n&&n.rest===rest&&nAyWait(n);}); }
+/* 2.12.2026 איילת: «אף פעם שלא יעברו הערות מחודש לחודש — רק הערות קבועות, אלא אם רשום במפורש». רק החודש שנבחר. */
+function nWaitList(rest,y,m){ return nlist(y,m,rest).filter(nAyWait); }
 var NTOF='', NALLM=false, NSORT={k:'',d:1};
 /* 29.10.2026 (איילת): הערה «🔒 רק לי» — רק מי שכתבה רואה אותה (גם בענן). לא נשלחת לחשבת השכר. */
 function nPriv(n){ return !!(n&&n.priv); }
@@ -5087,7 +5088,7 @@ function renderNotes(){
   }
   if(document.getElementById('pnFrame'))box.innerHTML='';
   var rest=nres(), y=NSEL.y, m=NSEL.m;
-  var all=nlist(y,m,rest), rows=NALLM?nAllRest(rest):all, ayw=nWaitList(rest);
+  var all=nlist(y,m,rest), rows=NALLM?nAllRest(rest):all, ayw=nWaitList(rest,y,m);
   if(NTOPIC)rows=rows.filter(function(n){return n.topic===NTOPIC;});
   if(NTOF)rows=rows.filter(function(n){return NTOF==='__priv'?nPriv(n):(!nPriv(n)&&nTo(n)===NTOF);});
   if(NQ){var q=NQ.toLowerCase();rows=rows.filter(function(n){return ((n.emp||'')+' '+(n.dept||'')+' '+(n.topic||'')+' '+(n.detail||'')).toLowerCase().indexOf(q)>=0;});}
@@ -5119,7 +5120,7 @@ function renderNotes(){
   if(NCORR&&nCorrRest(rest)){ box.innerHTML=h+nCorrHtml(rest); var _fb0=document.getElementById('nFormBox'); if(_fb0)_fb0.__nf=NFORM; nWire(rest,y,m); return; }
   if(NSHOW)h+=nSendHtml(rest,y,m,all);
   if(ayw.length){ var byTo={}; ayw.forEach(function(n){var t=nTo(n);byTo[t]=(byTo[t]||0)+1;});
-    h+='<div class="aystrip"><b>📣 מחכות לתשובה:</b>'+Object.keys(byTo).map(function(t){return '<button class="btn" type="button" data-wto="'+esc(t)+'" aria-pressed="'+(NTOF===t&&NALLM?'true':'false')+'">'+esc(t)+' — '+byTo[t]+'</button>';}).join('')+
+    h+='<div class="aystrip"><b>📣 מחכות לתשובה:</b>'+Object.keys(byTo).map(function(t){return '<button class="btn" type="button" data-wto="'+esc(t)+'" aria-pressed="'+(NTOF===t?'true':'false')+'">'+esc(t)+' — '+byTo[t]+'</button>';}).join('')+
       '<span>לא נשלחות לחשבת השכר עד שעונים</span>'+((NTOF||NALLM)?'<button class="btn" type="button" id="nClrF">חזרה לחודש</button>':'')+'</div>'; }
   if(!NALLM)h+=nFixHtml(rest,y,m);
   if(!NALLM)h+=nDocsHtml(rest,y,m);
@@ -6069,7 +6070,7 @@ function nWire(rest,y,m){
     var st=ev.target.closest('.pill[data-st]');
     if(st){var n=NOTES[st.dataset.st]; if(!n)return; var s=n.status||'open'; n.status=(s==='open'?'sent':(s==='sent'?'done':'open')); n.upd=today();NPEND[n.id]=1;nsave();renderNotes();hero();return;}
     var wt=ev.target.closest('button[data-wto]');
-    if(wt){ if(NTOF===wt.dataset.wto&&NALLM){NTOF='';NALLM=false;} else {NTOF=wt.dataset.wto;NALLM=true;} NFORM=null; renderNotes(); return; }
+    if(wt){ NTOF=(NTOF===wt.dataset.wto)?'':wt.dataset.wto; NFORM=null; renderNotes(); return; }
     var sk=ev.target.closest('th[data-sk]');
     if(sk){ var k=sk.dataset.sk; if(NSORT.k===k){ if(NSORT.d>0)NSORT.d=-1; else NSORT={k:'',d:1}; } else NSORT={k:k,d:1}; renderNotes(); return; }
     var nfl=ev.target.closest('[data-nfiles]');
