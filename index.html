@@ -1601,7 +1601,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261202-2';
+var PK_VER='20261202-3';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -5382,7 +5382,7 @@ function nxDoXls(){
       /* 2.12.2026 איילת: תעריף לשעה (עובדים חדשים / העלאות שכר / סכום קטן מ-200) לא נכנס לסיכום — מוצג «45 ₪/שעה» */
       function isRate(n){ var v=+n.amount; return !isNaN(v)&&n.amount!==''&&v>0&&(v<200||/עובדים חדשים|העלאות שכר/.test(String(n.topic||''))); }
       groups.forEach(function(g){ var sum=g.list.reduce(function(a,n){ var v=+n.amount; return a+(isNaN(v)||isRate(n)?0:v); },0); tot+=sum;
-        if(g.name!=null){ var gv=[g.name+' ('+g.list.length+')'], gs=[S.sec]; if(hasAmt){ gv[AC]=sum||''; } var r0=push(gv,[S.sec],22,hasAmt?1:true); if(hasAmt) sty[r0]=[S.sec,S.sec,S.sec]; }
+        if(g.name!=null){ var gv=[g.name+' ('+g.list.length+')'], gs=[S.sec]; /* 2.12.2026 איילת: «אין צורך בסה"כ שם» — בלי סכום לפס ובלי סה״כ הכל */ var r0=push(gv,[S.sec],22,hasAmt?1:true); if(hasAmt) sty[r0]=[S.sec,S.sec,S.sec]; }
         g.list.forEach(function(n){ var off=(n.status||'open')!=='open';
           var who=String(n.emp||'').trim()||'כללי', dp=String(n.dept||'').trim(); if(dp) who+='\n'+dp;
           var det=String(nxCell(n,'detail')||'').trim(); if(multiM) det='('+nxCell(n,'month')+') '+det; if(off) det+='\n✓ טופל';
@@ -5392,7 +5392,7 @@ function nxDoXls(){
           var lines=0; det.split('\n').forEach(function(l){ lines+=Math.max(1,Math.ceil(l.length/70)); }); lines=Math.max(lines,who.split('\n').length);
           var r=push(vals,stl,Math.max(20,lines*15+5),false);
           dc.forEach(function(d,j){ if(d&&typeof d==='object'&&d.u) links.push({r:r,c:2+(hasAmt?1:0)+j,u:d.u}); }); }); });
-      if(withTot&&hasAmt&&tot){ var tv=['סה״כ הכל','']; tv[AC]=tot; push(tv,[S.tot],20,false); sty[sty.length-1]=head.map(function(){ return S.tot; }); }
+      if(false&&withTot&&hasAmt&&tot){ var tv=['סה״כ הכל','']; tv[AC]=tot; push(tv,[S.tot],20,false); sty[sty.length-1]=head.map(function(){ return S.tot; }); }
       var ws=X.utils.aoa_to_sheet(aoa);
       aoa.forEach(function(row,ri){ for(var c=0;c<NCOL;c++){ var ad=X.utils.encode_cell({r:ri,c:c}); if(!ws[ad]) ws[ad]={t:'s',v:''}; ws[ad].s=sty[ri][Math.min(c,sty[ri].length-1)]; if(c===AC&&ri>2&&typeof ws[ad].v==='number') ws[ad].z='#,##0 ₪'; } });
       links.forEach(function(L){ var ad=X.utils.encode_cell({r:L.r,c:L.c}); if(ws[ad]) ws[ad].l={Target:L.u}; });
