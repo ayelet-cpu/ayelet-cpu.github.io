@@ -1601,7 +1601,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261202-4';
+var PK_VER='20261214-1';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2101,7 +2101,10 @@ function eff(e){
     if(o.s101!=='יש'&&!done.f101){o.todo='חסר טופס 101';
       o.why='לא התקבל טופס 101';}
     else if(o.noslip){/* בלי תלושים — לא פנסיה ולא «לברר אם עזב» */}
-    else if(!o.slip&&!o.worked_sept&&o.status!=='עזב'&&!done.left&&(function(){var s=String(o.start||'');if(!s)return false;var q=s.split('-');return ((+q[0])*12+(+q[1]))<=Math.min(NOWM-2,SLIP.y*12+SLIP.m);})()){o.todo='לברר אם עזב';o.why='אין תלוש '+SLIP_HE+' ולא עבד ב'+ATT_HE+' — לברר לפני שפותחים פנסיה';}
+    else if(!o.slip&&!o.worked_sept&&o.status!=='עזב'&&!done.left&&(function(){var s=String(o.start||'');if(!s)return false;var q=s.split('-');return ((+q[0])*12+(+q[1]))<=Math.min(NOWM-2,SLIP.y*12+SLIP.m);})()){o.todo='לברר אם עזב';
+      /* 14.12.2026: מי שהתחיל אחרי חודש הנוכחות — «לא עבד בספטמבר» מטעה; כותבים מתי התחיל */
+      var _sq=String(o.start).split('-'), _sm=(+_sq[0])*12+(+_sq[1]);
+      o.why='אין תלוש '+SLIP_HE+(_sm>ATT.y*12+ATT.m?' — התחיל/ה ב'+HE[(+_sq[1])-1]:' ולא עבד ב'+ATT_HE)+' — לברר לפני שפותחים פנסיה';}
     else if(o.foreign&&!o.pens_open){o.todo='';o.why='עובד זר — לא נדרשת פתיחת פנסיה';}
     else if(!o.pens_open&&o.due==='עבר'&&!done.pens){o.todo='פנסיה באיחור';o.why='היה אמור להיפתח ב'+o.pmonth_he;}
     else if(!o.pens_open&&o.due==='עכשיו'&&!done.pens){o.todo='לפתוח פנסיה';o.why='מועד הפתיחה: '+o.pmonth_he;}
