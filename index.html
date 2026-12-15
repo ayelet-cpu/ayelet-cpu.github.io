@@ -1601,7 +1601,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261214-1';
+var PK_VER='20261215-1';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2111,8 +2111,11 @@ function eff(e){
     else if(!o.pens_open&&o.due==='קרוב'&&!done.pens){o.todo='פנסיה בחודש הבא';o.why='ייפתח ב'+o.pmonth_he+' — להשלים אישורים עכשיו';}
     else if(!o.pens_open&&o.age_defer){ /* 12.11.2026 (איילת: «זה היה רק לידיעה. במועד הפנסיה תוסיף אותם לטיפול») — מופיע ב«פנסיה» בלבד */
       o.why='מגיע לגיל '+o.age_thr+' ב-'+o.age_gate+' — הפתיחה נדחתה ל'+o.pmonth_he; }
-    else if(o.missing.filter(function(t){return t!=='טופס 101';}).length&&!done.docs){
-      o.todo='חסרים מסמכים';o.why='חסר: '+o.missing.filter(function(t){return t!=='טופס 101';}).join(' · ');}
+    else if(o.missing.filter(function(t){return t!=='טופס 101'&&!(!o.pens_open&&PENS_DOCS.indexOf(t)>=0);}).length&&!done.docs){
+      /* 15.12.2026 (איילת: «תעשה»): קוביות / אישור קרן לפני שהפנסיה קרובה — לא לטיפול (בלי קרן פעילה = ברירת מחדל מהמשכורת ה-7, לא צריך מסמכים);
+         יופיעו כש«פנסיה בחודש הבא». עדיין מוצגים בכרטיס ובלשונית «פנסיה». */
+      var _md=o.missing.filter(function(t){return t!=='טופס 101'&&!(!o.pens_open&&PENS_DOCS.indexOf(t)>=0);});
+      o.todo='חסרים מסמכים';o.why='חסר: '+_md.join(' · ');}
   } /* 12.11.2026: מי שלא פעיל (אין תלוש ולא החתים) — לא נכנס ל«לטיפול»; הוא בלשונית «לא פעילים» */
   if(/כפילות/.test(String(o.name||''))){o.todo='';o.dup=true;}   /* רשומה כפולה של עובד אחר — לא משימה */
   o.marked=Object.keys(m).some(function(f){
@@ -2215,8 +2218,18 @@ function askText(e){ return 'היי '+e.name.split(' ')[0]+', כדי להשלי�
 function pensNoteOf(e){ return Object.keys(NOTES).some(function(k){var n=NOTES[k]; return n&&n.y===NDEF.y&&n.m===NDEF.m&&(n.status||'open')!=='done'&&+(n.eid||0)===e.id&&/פנסי|קוביות|קרן/.test((n.topic||'')+' '+(n.detail||''));}); }
 /* 30.11.2026 איילת («הכל הכל היה אמור להרשם שם»): כל רשימת חוסרים שקונפורטי שולחים במייל — שורה לכל פריט, עד שמסמנים «טופל» */
 function accItems(){ if(!window.PK)return []; var rc=PK.rc(REST); return PK.items().filter(function(x){ return x.kind==='acc'&&x.rest===rc&&!x.deleted&&x.data&&Array.isArray(x.data.rows); }); }
-function accSec(){ var h=''; accItems().forEach(function(it){ var d=it.data, open=d.rows.map(function(r,i){return {r:r,i:i};}).filter(function(x){return !x.r.done;}); if(!open.length)return;
-  h+='<section class="tlsec sev-crit"><header><span class="tlcnt">'+open.length+'</span><h2>קונפורטי ביקשו — '+esc(d.title||'')+'</h2><span class="pnote">מייל '+esc(fmtD(d.date||''))+(d.rows.length>open.length?' · '+(d.rows.length-open.length)+' כבר טופלו':'')+'</span></header><div class="tlrows">'+
+/* 15.12.2026 (איילת: «תעשה»): בקשה של קונפורטי שהכרטיס כבר מראה שנפתרה (101 / תיאום מס / קוביות התקבלו) — נסגרת לבד בתצוגה.
+   רק התאמת שם מלאה לעובד אחד; בקשה אחרת (בנק, שאלה, «לשלוח מחדש») — נשארת עד «טופל». */
+function accAuto(r){ var nm=String(r.emp||'').replace(/\s+/g,' ').trim(); if(!nm)return '';
+  var es=V().filter(function(e){return String(e.name||'').replace(/\s+/g,' ').trim()===nm;}); if(es.length!==1)return ''; var e=es[0], t=String(r.t||'');
+  function has(d){ return (e.dtypes||[]).indexOf(d)>=0||(e.ds&&e.ds[d]==='got'); }
+  if(/מחדש|לא ברור|האם|\?/.test(t))return '';
+  if(/^חסר 101$/.test(t.trim())&&e.s101==='יש')return 'טופס 101 בפנקס';
+  if(/תיאום מס/.test(t)&&has('תיאום מס'))return 'תיאום מס בפנקס';
+  if(/קוביות/.test(t)&&has('טופס קוביות'))return 'טופס קוביות בפנקס';
+  return ''; }
+function accSec(){ var h=''; accItems().forEach(function(it){ var d=it.data, open=d.rows.map(function(r,i){return {r:r,i:i};}).filter(function(x){return !x.r.done&&!accAuto(x.r);}); if(!open.length)return;
+  h+='<section class="tlsec sev-crit"><header><span class="tlcnt">'+open.length+'</span><h2>'+(/^daily_/.test(it.id)?'':'קונפורטי ביקשו — ')+esc(d.title||'')+'</h2><span class="pnote">'+(/^daily_/.test(it.id)?'עודכן ':'מייל ')+esc(fmtD(d.date||''))+(d.rows.length>open.length?' · '+(d.rows.length-open.length)+' כבר טופלו':'')+'</span></header><div class="tlrows">'+
     open.map(function(x){ return '<div class="tlrow"><div class="tln"><b>'+esc(x.r.emp||'')+'</b></div><div class="tlf"><b>'+esc(x.r.t||'')+'</b>'+(x.r.have?'<span class="dnote">'+esc(x.r.have)+'</span>':'')+'</div>'+
       '<div class="tla"><button class="tlb done" type="button" data-accdone="'+esc(it.id)+'|'+x.i+'">✓ טופל</button></div></div>'; }).join('')+'</div></section>'; }); return h; }
 document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('button[data-accdone]'); if(!b)return; ev.stopPropagation();
@@ -2255,7 +2268,7 @@ function renderTodo(){
       if(pensSec) fact='<b>'+esc(e.pmonth_he||'—')+'</b>'+needDocs(e).map(function(t){var ok=e.dtypes.indexOf(t)>=0;
           return '<span class="dchip '+(ok?'ok':'no')+'">'+(ok?'✓ ':'✗ ')+esc(t==='טופס קוביות'?'קוביות':'אישור קרן')+'</span>';}).join('')+
         ((e.pension==='אין'||e.pension==='אין פנסיה פעילה')?'<span class="dnote">אין פנסיה קודמת — אישור קרן לא נדרש</span>':'');
-      else fact='<b>'+esc(e.why||'')+'</b>'+(a.k==='חסרים מסמכים'?e.missing.filter(function(t){return t!=='טופס 101';}).map(function(t){return '<span class="dchip no">✗ '+esc(t)+'</span>';}).join(''):'');
+      else fact='<b>'+esc(e.why||'')+'</b>'+(a.k==='חסרים מסמכים'?e.missing.filter(function(t){return t!=='טופס 101'&&!(!e.pens_open&&PENS_DOCS.indexOf(t)>=0);}).map(function(t){return '<span class="dchip no">✗ '+esc(t)+'</span>';}).join(''):'');
       var act=a.k==='לברר אם עזב'
         ? '<button class="tlb left" data-setstatus="'+e.id+'" data-val="עזב" type="button">עזב/ה</button>'+
           '<button class="tlb act" data-setstatus="'+e.id+'" data-val="פעיל" type="button">ממשיך/ה לעבוד</button>'
