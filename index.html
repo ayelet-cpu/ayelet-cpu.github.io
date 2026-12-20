@@ -1637,7 +1637,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-3';
+var PK_VER='20261220-4';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2872,7 +2872,7 @@ function pfOf(e){ var d=pfData(); return d?(d.emps[String(e.id)]||null):null; }
 function pfCell(e){ var f=pfOf(e), kitF=!!((kitOf(e)||{}).m&8), noFund=(e.pension==='אין'||e.pension==='אין פנסיה פעילה'), h;
   if(f&&(f.a==='y'||f.a==='n')){
     h='<span class="pfa '+(f.a==='y'?'y':'n')+'">'+(f.a==='y'?'יש קרן פעילה':'אין קרן פעילה')+'</span>'+
-      '<em class="pinfo">מילא/ה '+esc(fmtD(f.d))+(f.a==='y'&&f.fund?' · '+esc(f.fund):'')+(f.a==='y'?(f.files?' · '+f.files+' קבצים צורפו':' · בלי קבצים'):'')+'</em>';
+      '<em class="pinfo">'+(f.src?esc(f.src)+' ':'מילא/ה ')+esc(fmtD(f.d))+(f.a==='y'&&f.fund?' · '+esc(f.fund):'')+(f.a==='y'?(f.files?' · '+f.files+' קבצים צורפו':' · בלי קבצים'):'')+'</em>';
     if(!e.pens_open&&((f.a==='y'&&e.pension!=='פעילה')||(f.a==='n'&&e.pension==='פעילה')))
       h+='<span class="pill p-warn pfdiff" title="מה שהעובד ענה בטופס שונה ממה שרשום בפנקס — לבדוק ולעדכן בכרטיס">בפנקס רשום: '+esc(e.pension==='פעילה'?'קרן פעילה':noFund?'אין קרן':'לא ידוע')+'</span>'; }
   else { var known=e.pension==='פעילה'?'<span class="pfa y">יש קרן פעילה</span>':noFund?'<span class="pfa n">אין קרן פעילה</span>':'<span class="pfa n">אין קרן פעילה</span>';
@@ -4058,7 +4058,7 @@ function open(id){
        '</div>':'')+
      (function(){ var f=(typeof pfOf==='function')?pfOf(e):null; if(!f||(f.a!=='y'&&f.a!=='n'))return '';
        var diff=!e.pens_open&&((f.a==='y'&&e.pension!=='פעילה')||(f.a==='n'&&e.pension==='פעילה'));
-       return '<div class="pfline" style="font-size:12.5px;margin-top:4px">בטופס בבטר צ׳אנס ('+esc(fmtD(f.d))+'): <b>'+(f.a==='y'?'יש קרן פעילה'+(f.fund?' · '+esc(f.fund):''):'אין קרן פעילה')+'</b>'+
+       return '<div class="pfline" style="font-size:12.5px;margin-top:4px">'+(f.src?esc(f.src):'בטופס בבטר צ׳אנס')+' ('+esc(fmtD(f.d))+'): <b>'+(f.a==='y'?'יש קרן פעילה'+(f.fund?' · '+esc(f.fund):''):'אין קרן פעילה')+'</b>'+
          (f.a==='y'?(f.files?' · '+f.files+' קבצים צורפו':' · בלי קבצים'):'')+(diff?' <span class="pill p-warn">שונה ממה שרשום — לעדכן «פנסיה קודמת»</span>':'')+'</div>'; })()+'</div>';
   }
   document.getElementById('dpens').innerHTML=h.slice(_h0); h=h.slice(0,_h0);
