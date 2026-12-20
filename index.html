@@ -1638,7 +1638,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-8';
+var PK_VER='20261220-9';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2096,8 +2096,11 @@ function eff(e){
   } else {o.pmonth='';o.pmonth_he='';o.due='';o.age_gate='';o.age_defer=false;}
   /* state */
   /* 25.10.2026: עובד/ת שהתחיל/ה בחודשיים האחרונים עוד לא מופיע/ה בתלוש או בנוכחות — לא «לא פעיל» */
+  /* 20.12.2026 (בדיקת פאסטל: בר מילר הופיע «לא פעיל» כשהחתים 78 שעות בדצמבר): בדיקת הבוקר כותבת לכרטיס את השעות בשיפט בחודש הנוכחי
+     (now_month / now_hours / now_days / now_last). מי שמחתים החודש — פעיל, גם בלי תלוש בחודש הקודם. נתון ישן מחודשיים ומעלה לא נספר. */
+  o.worked_now=!!(+e.now_hours>0&&/^\d{4}-\d\d$/.test(String(e.now_month||''))&&(function(){var q=String(e.now_month).split('-');return ((+q[0])*12+(+q[1]))>=NOWM-1;})());
   o.newhire=!m.status&&o.status==='פעיל'&&(o.start?(function(){var q=String(o.start).split('-');return ((+q[0])*12+(+q[1]))>=NOWM-2;})():(!o.slip&&!o.worked_sept&&!o.left_last&&!e.salary_no)); /* 20.12.2026: כרטיס חדש בלי תאריך התחלה (נפתח מהודעה/שיפט) — גם חדש */
-  o.active=(m.status==='פעיל')||((o.slip||o.worked_sept||o.global||o.ext||o.newhire||o.manual)&&o.status!=='עזב'&&o.status!=='לא פעיל');
+  o.active=(m.status==='פעיל')||((o.slip||o.worked_sept||o.worked_now||o.global||o.ext||o.newhire||o.manual)&&o.status!=='עזב'&&o.status!=='לא פעיל');
   o.state=o.active?'פעיל':'לא פעיל';
   o.pens_state=o.ext?'—':(o.pens_open?'מופרש':(o.active?'טרם':'—'));
   /* --- מצב כל מסמך: '' לא רלוונטי · 'need' נדרש · 'got' התקבל --- */
@@ -2145,7 +2148,7 @@ function eff(e){
     if(o.s101!=='יש'&&!done.f101){o.todo='חסר טופס 101';
       o.why='לא התקבל טופס 101';}
     else if(o.noslip){/* בלי תלושים — לא פנסיה ולא «לברר אם עזב» */}
-    else if(!o.slip&&!o.worked_sept&&o.status!=='עזב'&&!done.left&&(function(){var s=String(o.start||'');if(!s)return false;var q=s.split('-');return ((+q[0])*12+(+q[1]))<=Math.min(NOWM-2,SLIP.y*12+SLIP.m);})()){o.todo='לברר אם עזב';
+    else if(!o.slip&&!o.worked_sept&&!o.worked_now&&o.status!=='עזב'&&!done.left&&(function(){var s=String(o.start||'');if(!s)return false;var q=s.split('-');return ((+q[0])*12+(+q[1]))<=Math.min(NOWM-2,SLIP.y*12+SLIP.m);})()){o.todo='לברר אם עזב';
       /* 14.12.2026: מי שהתחיל אחרי חודש הנוכחות — «לא עבד בספטמבר» מטעה; כותבים מתי התחיל */
       var _sq=String(o.start).split('-'), _sm=(+_sq[0])*12+(+_sq[1]);
       o.why='אין תלוש '+SLIP_HE+(_sm>ATT.y*12+ATT.m?' — התחיל/ה ב'+HE[(+_sq[1])-1]:' ולא עבד ב'+ATT_HE)+' — לברר לפני שפותחים פנסיה';}
@@ -2355,12 +2358,13 @@ function toast(html,undo){ var t=document.getElementById('pkToast'); if(!t){t=do
 
 /* ---------- PENSION TIMELINE ---------- */
 function pmNum(e){var q=String(e.pmonth).split('-');return (+q[0])*12+(+q[1]);}
+/* 20.12.2026: «שכר 7» הופיע גם למלצרים וברמנים של פאסטל, שאצלם הפנסיה מתחילת ההעסקה (salary_no=1) */
+function pensSalLbl(e){ return e.salary_no===1?'מתחילת ההעסקה':(e.pension==='פעילה'?'שכר 4':'שכר 7'); }
 function pmLabel(n){var y=Math.floor((n-1)/12),m=(n-1)%12+1;return HE[m-1]+' '+y;}
 function pensBasis(e){
   var t,c;
-  if(e.pension==='פעילה'){t='שכר 4 · פנסיה קודמת פעילה';c='p-ok';}
-  else if(e.pension==='אין פנסיה פעילה'||e.pension==='אין'){t='שכר 7 · אין פנסיה קודמת';c='p-idle';}
-  else {t='שכר 7 · אין פנסיה קודמת';c='p-idle';}
+  if(e.pension==='פעילה'){t=pensSalLbl(e)+' · פנסיה קודמת פעילה';c='p-ok';}
+  else {t=pensSalLbl(e)+' · אין פנסיה קודמת';c='p-idle';}
   var s='<span class="pill '+c+'">'+esc(t)+'</span>';
   if(e.age_defer)s+='<span class="pill p-acc">דחייה עד גיל '+e.age_thr+' ('+esc(e.age_gate)+')</span>';
   return s;
@@ -2458,7 +2462,7 @@ function pensTrack(A){
       '<td class="pn"><b>'+esc(e.name)+'</b>'+(e.newhire?' <span class="pill p-acc">חדש/ה</span>':'')+'<em>'+esc(e.dept)+(e.start?' · החל '+esc(fmtD(e.start)):'')+'</em></td>'+
       '<td>'+(e.pens_open?'<span class="pill p-ok">✓ נפתחה '+esc(e.opened_date?fmtD(e.opened_date):(e.opened_month||''))+'</span>':
         (e.pmonth_he?esc(e.pmonth_he):'<span class="pill p-crit">חסר תאריך התחלה</span>')+due+
-        '<em class="pinfo">'+(e.pension==='פעילה'?'שכר 4':'שכר 7')+(e.age_defer?' · נדחה עד גיל '+e.age_thr:'')+'</em>')+'</td>'+
+        '<em class="pinfo">'+pensSalLbl(e)+(e.age_defer?' · נדחה עד גיל '+e.age_thr:'')+(pk&&!e.birth&&!e.pens_open?' · אין תאריך לידה — לוודא גיל':'')+'</em>')+'</td>'+
       '<td class="pdocs">'+docs+(e.pform&&!e.pens_open?'<em class="pinfo" title="מה שהעובד מילא בטופס פרטי פנסיה">טופס: '+esc(pformLine(e.pform))+(mt.form_date||mt.date?' · '+esc(mt.form_date||mt.date):'')+'</em>':'')+'</td>'+
       '<td class="ptedit wrap">'+pfCell(e)+
         '<details class="ptmore"'+(((MARKS[e.id]||{}).pstage||e.talked_note)?' open':'')+'><summary>✎ הערה שלי</summary><div class="pted">'+pstageSel(e)+
@@ -2621,7 +2625,8 @@ function frnDocKinds(f){ var s=String(f.dtype||'')+' '+String(f.name||''), out=[
   if(/101/.test(s))out.push('f101');
   if(/הסכם עבודה|חוזה \/ הסכם|חוזה עבודה/.test(s))out.push('contract');
   if(/אשר|ויזה|visa|רישיון שהייה|רישיון ישיבה|רישיון עבודה/i.test(s))out.push('visa');
-  if(/דרכון|passport/i.test(s)&&out.indexOf('visa')<0)out.push('pass');
+  /* 20.12.2026: קובץ אחד שסוגו «ויזה ודרכון» (שני המסמכים יחד) נספר גם כדרכון — הוצג «חסר» למרות שהדרכון בפנים */
+  if(/דרכון|passport/i.test(s)&&(out.indexOf('visa')<0||/(ויזה|אשרה) ודרכון|דרכון ו(ויזה|אשרה)/.test(String(f.dtype||''))))out.push('pass');
   return out; }
 /* 26.11.2026 איילת: «המלל מיותר — שהכל יירשם בשורה עצמה; לא מעניין אותי מי אמר מה» — בלי «פרטים»; מהכרטיס רק דרכון ותאריך לידה */
 function frnBirth(r){ var d=(r.it&&r.it.data)||{}, dp=d.dep||{}, b=d.birth||dp.birth||(r.e&&r.e.birth)||''; return /^\d{4}-\d\d-\d\d/.test(b)?frnD(b):b; }
@@ -2640,7 +2645,8 @@ function frnRows(A){ var rc=window.PK?PK.rc(REST):'', R=A.map(function(e){ retur
 function frnDocs(r){ var F=(r.eid?(window.PK?PK.byEmp(r.eid):[]):[]).concat(r.it?itemFiles(r.it):[]), seen={}, R={};
   F=F.filter(function(f){ if(seen[f.id])return false; seen[f.id]=1; return true; }).sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
   FRN_KIT.forEach(function(x){ R[x.k]={cur:null,old:[]}; });
-  F.forEach(function(f){ frnDocKinds(f).forEach(function(k){ if(!R[k].cur)R[k].cur=f; else R[k].old.push(f); }); });
+  /* 20.12.2026: בביטוח — הפוליסה קודמת לטופס ההצעה (הוצגה ההצעה כמסמך הביטוח) */
+  F.forEach(function(f){ frnDocKinds(f).forEach(function(k){ var c=R[k].cur; if(!c)R[k].cur=f; else if(k==='ins'&&/הצעה/.test(String(c.dtype||''))&&!/הצעה/.test(String(f.dtype||''))){ R[k].old.push(c); R[k].cur=f; } else R[k].old.push(f); }); });
   frnGenFiles().filter(function(f){ return /היתר/.test(String(f.dtype||''))&&frnNameHit(f.name,r.name); }).forEach(function(f){ if(!R.permit.cur)R.permit.cur=f; else R.permit.old.push(f); });
   return R; }
 function frnD(v){ if(!v)return ''; var p=String(v).slice(0,10).split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0].slice(2):v; }
@@ -2818,6 +2824,7 @@ function renderMil(){
   var byM={}; L.forEach(function(x){ var sl=(x.data||{}).slips||{}; Object.keys(sl).forEach(function(m){ (byM[m]=byM[m]||{s:0,b:0}).s+=+sl[m]||0; }); });
   BTL.forEach(function(x){ (x.data.btl||[]).forEach(function(t){ var m=String(t.d||'').slice(0,7); if(m)(byM[m]=byM[m]||{s:0,b:0}).b+=+t.amount||0; }); });
   var fmtN=function(n){ return n?Math.round(n).toLocaleString('he-IL')+' ₪':'—'; }, mk=Object.keys(byM).sort().reverse();
+  var slTo=(function(){ var q='2026-10'; L.forEach(function(x){ var t=String((x.data||{}).slips_to||''); if(t>q)q=t; }); mk.forEach(function(m){ if(byM[m].s&&m>q)q=m; }); return (+q.slice(5,7))+'/'+q.slice(0,4); })();
   L.forEach(function(x){ var k=x.eid?('e'+x.eid):('n'+(x.emp||'?')); (G[k]=G[k]||[]).push(x); itemFiles(x).forEach(function(f){used[f.id]=1;}); });
   /* מסמכי מילואים שאין להם רשומה — גם הם מוצגים (שלא יתפספס אף מסמך) */
   var loose=(window.PK?PK.files():[]).filter(function(f){ return f.rest===rc&&!used[f.id]&&MIL_RX.test(String(f.dtype||'')+' '+String(f.name||'')); });
@@ -2828,7 +2835,7 @@ function renderMil(){
     '<p class="pnote">כל אישור מילואים (טופס 3010, אישור שירות בזמן חירום, מכתב מביטוח לאומי) — מהמייל, מהוואטסאפ ומבקרת השכר. '+open+' עוד לא סומנו «טופל». המסמכים נפתחים בלחיצה.</p></header>'+
     (mk.length?'<div class="zarbox" style="margin:10px 14px"><b>לפי חודש — מה שולם לעובדים בתלושים ומה נכנס לבנק מביטוח לאומי</b>'+
       '<table><tr><th>חודש</th><th>שולם בתלושים (מילואים)</th><th>נכנס לבנק מביטוח לאומי</th></tr>'+mk.map(function(m){ return '<tr><td>'+esc(fmtM(m))+'</td><td>'+fmtN(byM[m].s)+'</td><td>'+fmtN(byM[m].b)+'</td></tr>'; }).join('')+'</table>'+
-      '<div class="sub">ביטוח לאומי — סכום כללי לחשבון החברה, לא לפי עובד (ויכול לכלול גם תשלומים אחרים של ביטוח לאומי). התלושים — 1/2025 עד 10/2026 (אסא מ-9/2025, צ׳אקולי מ-10/2025 — מה שיש במחשב). הבנק — כל מה שיש בשונטל (אסא מ-1/2026, שאר המסעדות מ-8/2026).</div>'+
+      '<div class="sub">ביטוח לאומי — סכום כללי לחשבון החברה, לא לפי עובד (ויכול לכלול גם תשלומים אחרים של ביטוח לאומי). התלושים — 1/2025 עד '+slTo+' (אסא מ-9/2025, צ׳אקולי מ-10/2025 — מה שיש במחשב). הבנק — כל מה שיש בשונטל (אסא מ-1/2026, שאר המסעדות מ-8/2026).</div>'+
       (BTL.length?'<details><summary>כל הכניסות מביטוח לאומי</summary>'+BTL.map(function(x){ return (x.data.btl||[]).map(function(t){ return esc(fmtD(t.d))+' — '+fmtN(t.amount); }).join('<br>'); }).join('<br>')+'</details>':'')+
     '</div>':'')+'<div class="plist">';
   if(!keys.length)h+='<div class="frow"><span class="hint">אין רשומות מילואים ב'+esc(REST)+'.</span></div>';
@@ -3093,7 +3100,7 @@ function ctrSlipNow(e){ var s=ctrSrc(PK.rc(e.orig_rest||e.rest)), L=s&&s.data&&s
   var a=ctrNk(String(e.name||'').replace(/\([^)]*\)/g,'')).split(' ').filter(Boolean); if(a.length<2)return null;
   return L.some(function(n){ var b=ctrNk(String(n).replace(/\([^)]*\)/g,'')).split(' ').filter(Boolean); if(b.length<2)return false;
     var x=a.length<=b.length?a:b, y=a.length<=b.length?b:a; return x.every(function(w){return y.indexOf(w)>=0;}); }); }
-function ctrWorking(e){ if(e.ghost)return true; var m=MARKS[e.id]||{}; return !!(e.worked_sept||e.global||e.newhire||e.manual||m.status==='פעיל'||m.shift==='none'||ctrSlipNow(e)===true); }
+function ctrWorking(e){ if(e.ghost)return true; var m=MARKS[e.id]||{}; return !!(e.worked_sept||e.worked_now||e.global||e.newhire||e.manual||m.status==='פעיל'||m.shift==='none'||ctrSlipNow(e)===true); }
 /* תלוש בלי שיפט — לא בטוח (אשר עובד ולא מחתים; בן לזר עזב וקיבל תלוש אחרון): רשימה נפרדת עם «עובד/ת», לא בלטיפול */
 function ctrMissing(){ return ctrPool().filter(function(e){return ctrOf(e).st==='no'&&ctrWorking(e);}).concat(ctrGhosts()); }
 /* טלי 11.11.2026: «המערכת פספסה בצאקולי זואי פרקש, מלי בלי — הן לא חתומות על חוזה». הן עוד לא בפנקס (טופס 101 עוד לא נקלט),
@@ -4037,6 +4044,7 @@ function open(id){
     (e.todo?'<span class="pill p-warn" title="'+esc(e.why||'')+'">לטיפול: '+esc(e.todo)+'</span><button class="pill" id="btnCardOk" type="button" data-kind="'+esc(e.todo)+'" style="cursor:pointer;border:1px solid var(--ok,#2e7d32);background:#fff;color:var(--ok,#2e7d32);font-weight:700">✓ תקין — לסמן טופל</button>':'')+
     (e.ext?'':'<span class="pill '+(e.s101==='יש'?'p-ok':'p-crit')+'">טופס 101 '+(e.s101==='יש'?'✓':'חסר')+'</span>')+
     (function(){ var t=['שיפט — '+ATT_HE+':', e.worked_sept?(e.sept_days+' ימים'+(e.sept_hours?' · '+e.sept_hours+' שעות':'')):(e.global?'גלובלי — לא מחתים':'לא החתים')];
+      if(e.worked_now){ var nq=String(e.now_month).split('-'); t.push('· '+HE[(+nq[1])-1]+(e.now_last?' (עד '+fmtD(e.now_last)+')':'')+': '+(e.now_days?e.now_days+' ימים · ':'')+e.now_hours+' שעות'); }
       if(e.sept_roles&&e.sept_roles.length)t.push('לפי תפקיד: '+e.sept_roles.map(function(r){return r.role+' '+r.days+' ימים';}).join(' · '));
       var sp=e.shiftp, pop='';
       if(sp&&sp.c){ var C=sp.c, isum=C.indexOf('סיכום');
@@ -5881,7 +5889,7 @@ function nFormHtml(rest,y,m){
    במקום זה — בלשונית «לטיפול», בשורות הפנסיה: «📝 הערה לחשבת» — הערה נוצרת רק בלחיצה (nPensLine = הנוסח). */
 function nPensLine(e){
   function ok(t){return e.dtypes.indexOf(t)>=0?'✓':'✗';}
-  var basis=e.pension==='פעילה'?'פנסיה קודמת פעילה (שכר 4)':((e.pension==='אין פנסיה פעילה'||e.pension==='אין')?'אין פנסיה קודמת (שכר 7)':'אין פנסיה קודמת (שכר 7)');
+  var basis=(e.pension==='פעילה'?'פנסיה קודמת פעילה':'אין פנסיה קודמת')+' ('+pensSalLbl(e)+')';
   return 'לפתוח פנסיה — תחילת עבודה '+(e.start?e.start.split('-').reverse().join('.'):'?')+' · '+basis+(e.pmonth_he?' · מועד הפתיחה '+e.pmonth_he:'')+
     ' · טופס קוביות '+ok('טופס קוביות')+(e.pension==='פעילה'?' · אישור קרן '+ok('אישור קרן פנסיה פעילה'):'');
 }
