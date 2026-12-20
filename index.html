@@ -1267,8 +1267,9 @@ nav.tabs button:hover{background:var(--accent-soft)!important}
   header.top .topin{padding:16px 12px 8px!important;max-width:none}
   header.top .brand{flex-direction:column;align-items:flex-start;gap:4px;border-bottom:1px solid var(--sbline);padding-bottom:10px}
   header.top .themebtn{margin-inline-start:0;margin-top:4px}
-  .restbar{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;width:auto!important;gap:5px;margin-top:10px!important;padding:0!important}
-  .restbar button{padding:4px 10px!important;font-size:13.5px!important;border-radius:999px!important}
+  body{padding-top:58px}
+  .restbar{position:fixed!important;top:0;right:var(--sbw);left:0;z-index:30;height:58px;box-sizing:border-box;display:flex!important;flex-wrap:nowrap!important;align-items:center;overflow-x:auto!important;width:auto!important;gap:8px;margin:0!important;padding:0 22px!important;background:var(--sbbg);border-bottom:1px solid var(--sbline)}
+  .restbar button{padding:7px 16px!important;font-size:14.5px!important;border-radius:999px!important;white-space:nowrap}
   .tabsbar{padding:0 10px 16px}
   .tabsbar{display:flex!important;flex-direction:column!important;align-items:stretch!important}
   .tabsbar .jump{width:100%;margin:6px 0 10px!important;padding:0!important;max-width:none}
@@ -1637,7 +1638,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-4';
+var PK_VER='20261220-5';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
