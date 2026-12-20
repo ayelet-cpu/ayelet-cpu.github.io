@@ -1556,6 +1556,7 @@ details.docmore .docgrid{margin-top:6px}
 .dchip.ok{background:var(--ok-bg);color:var(--ok)}
 .tali{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,2fr) auto;gap:6px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line-2)}.tali:last-child{border-bottom:0}.tali .tq{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--warn)}.tali input{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:76px}.tali input.wide{width:min(260px,100%)}.tali .tf{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}.tali .tf label{display:flex;gap:5px;align-items:center;white-space:nowrap}@media (max-width:760px){.tali{grid-template-columns:1fr}}.slippv{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}.slippv[hidden]{display:none}.slippvh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:13px}.slippvh button{font:inherit;border:0;background:none;cursor:pointer;color:var(--muted);font-size:15px}.slippv iframe{flex:1;border:0;width:100%;background:#fff}.cmp{margin:0 0 14px}.cmpbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.cmpsp{flex:1}.cmptali{margin:0 0 8px;padding:9px 12px;border-radius:10px;background:var(--warn-bg,#FFF4E0);border:1px solid var(--line);font-size:14px;line-height:1.5}.cmpdepts{margin:8px 0 10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface)}.cmpdepts summary{cursor:pointer;font-weight:700}.cmpdepts .cmptab td{vertical-align:top}
 .cmp tr.cmpo{cursor:pointer}
+.shiftsel{font:inherit;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%}
 .cmpchip{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}.cmpchip b{margin-inline-start:4px}.cmpchip.on{background:var(--accent);border-color:var(--accent);color:#fff}.cmpq,.cmpd{font:inherit;font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}.cmpq{width:150px}.cmpsrc{margin:0 2px 8px;font-size:13px;color:var(--muted)}.cmpwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}.cmptab{width:100%;border-collapse:collapse;font-size:13.5px}.cmptab th{position:sticky;top:0;background:var(--surface-2);text-align:start;padding:9px 8px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}.cmptab th[data-cs]{cursor:pointer}.cmptab th[data-cs]:hover{color:var(--accent-ink)}.cmptab td{padding:8px;border-bottom:1px solid var(--line-2);vertical-align:top}.cmptab tr:hover td{background:var(--accent-soft)}.cmpn a{font-weight:700;color:var(--ink);text-decoration:none}.cmpn a:hover{text-decoration:underline}.cmps{display:block;font-size:12px;color:var(--muted);margin-top:2px}.cmps.ok{color:var(--ok)}.cmps.bad{color:var(--crit);font-weight:700}.cmps.ex{color:var(--accent-ink)}.cmpt{font-weight:700}.cmpv{font:inherit;font-weight:700;background:none;border:1px dashed var(--line);border-radius:7px;padding:1px 6px;cursor:pointer;color:var(--ink)}.cmpv:hover{border-color:var(--accent)}.cmpx{font:inherit;font-size:11.5px;background:none;border:0;padding:0;margin-top:3px;color:var(--accent);cursor:pointer}.cmpdep{font:inherit;font-size:13px;padding:3px 5px;border:1px dashed var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}.cmpdep.man{border-style:solid;border-color:var(--accent)}.cmpa{white-space:nowrap}.cmpa .tlb{margin:0 0 4px 4px;padding:4px 9px;font-size:12px}.cmptag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--surface-2);margin:0 0 4px 4px}.cmptag.warn{background:var(--warn-bg);color:var(--warn)}.cmptag.ok{background:var(--ok-bg);color:var(--ok)}.dchip.warn{background:var(--warn-bg);color:var(--warn)}.cmpempty{text-align:center;color:var(--muted);padding:18px}.cmpold{margin-top:14px}.cmprb{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.cmprb .tlb{padding:3px 8px;font-size:11.5px}.cmpform{max-width:190px;line-height:1.35}.ctrsrc{margin:4px 2px 12px;font-size:14px} .ctrmore>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--accent)}.dchip.no{background:var(--crit-bg);color:var(--crit)}
 .dnote{font-size:12.5px;color:var(--muted)}
 .tla{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
@@ -1639,7 +1640,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-11';
+var PK_VER='20261220-12';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2137,6 +2138,7 @@ function eff(e){
   o.dpath={}; (e.docs||[]).forEach(function(dd){ if(dd&&typeof dd==='object'&&dd.dtype&&dd.path&&!o.dpath[dd.dtype])o.dpath[dd.dtype]={p:dd.path,f:dd.file||'',m:dd.month||''}; });// נמצא כקובץ — נעול
   Object.keys(o.dstate).forEach(function(t){                // הסימון הידני גובר
     if(o.dlock[t])return;
+    if(o.dstate[t]==='need'&&o.dtypes.indexOf(t)>=0)return;   /* 20.12.2026: יש קובץ מהסוג הזה בכרטיס — סימון ידני «נדרש» לא גובר עליו */
     if(o.dstate[t]) o.ds[t]=o.dstate[t]; else delete o.ds[t];
     delete o.dsauto[t];
   });
@@ -4007,7 +4009,7 @@ function docsBox(e,bare){
         return '<li data-fid="'+esc(f.id)+'" title="'+esc(tip)+'"><span class="fn"><b>'+esc(fileLbl(f))+'</b>'+(when?' <em>'+esc(when)+'</em>':'')+'</span>'+
           '<button type="button" data-fopen="'+esc(f.id)+'">פתיחה</button><button type="button" data-fdl="'+esc(f.id)+'" aria-label="הורדה" title="הורדה">⬇</button>'+
           (f.source==='העלאה'?'<button type="button" class="fdel" data-fdel="'+esc(f.id)+'" title="הסרת הקובץ">✕</button>':'')+'</li>';};
-      var B=L.filter(function(f){return FROM_EMP_RE.test(String(f.dtype||f.name||''));}), A=L.filter(function(f){return B.indexOf(f)<0;});
+      var B=L.filter(function(f){var q=String(f.dtype||f.name||''); return FROM_EMP_RE.test(q)&&!/ביטוח|פוליס/.test(q);}), A=L.filter(function(f){return B.indexOf(f)<0;});   /* 20.12.2026: ביטוח רפואי של עובד זר = מסמך העסקה */
       var grp=function(t,X){return X.length?'<h4 class="fgrp">'+t+' ('+X.length+')</h4><ul class="flist fcomp">'+X.map(row).join('')+'</ul>':'';};
       return '<div id="cfList">'+(bare?grp('🗂 מסמכי העובד/ת',A)+grp('🩺 אישורים שהעובד/ת העביר/ה (מחלה, מילואים…)',B):'<ul class="flist fcomp">'+L.map(row).join('')+'</ul>')+'</div>'; })()
       :'<p class="hint">אין עדיין מסמכים בענן לעובד/ת הזה/ו.</p>')+
@@ -4016,6 +4018,19 @@ function docsBox(e,bare){
       '<select id="cfType" aria-label="סוג המסמך">'+opts.map(function(t){return '<option>'+esc(t)+'</option>';}).join('')+'</select>'+
       '<button class="fbtn" id="cfAdd" type="button">➕ העלאת מסמך</button><input type="file" id="cfIn" multiple hidden><span class="fstat" id="cfStat"></span></div></div>';
 }
+/* 20.12.2026 (איילת: «רק עדכן- בגיל פנסיה או לא»): שורה אחת בריבוע הפנסיה — לפי תאריך הלידה והמין מה-101 (נקבה 20, זכר 21) */
+function pensAgeTxt(e){ var bp=String(e.birth||'').split('-'), by=+bp[0], bm=+bp[1];
+  if(!(by>1900&&bm>=1&&bm<=12))return 'גיל פנסיה — לא ידוע';
+  var g=(e.gender==='F'||e.gender==='M')?e.gender:'', a20=(by+20)*12+bm, a21=(by+21)*12+bm;
+  if((g==='F'?a20:a21)<=NOWM)return '<b>בגיל פנסיה</b>';                       /* גם בלי מין: עבר/ה את 21 */
+  if(!g&&a20<=NOWM)return 'גיל פנסיה — לא ידוע (נקבה מגיל 20, זכר מגיל 21)';
+  var thr=(g==='F')?20:21;
+  return '<b>עוד לא בגיל פנסיה</b> — גיל '+(g?thr:'20/21')+' ב-'+bm+'/'+(by+thr); }
+/* 20.12.2026: אצל איילת אין קיפול «פנסיה» — שתי האזהרות של טופס פרטי הפנסיה מוצגות בריבוע שבכותרת, לקריאה בלבד (אותו נוסח) */
+function pformWarnTxt(e){ var pf=e.pform, mt=pf&&pf.meta||{}; if(!pf)return '';
+  if(mt.active==='כן'&&e.pension!=='פעילה')return 'בטופס סומן «יש פנסיה פעילה», אבל בפנקס זה עוד לא מאומת — '+(mt.images>4?'בטופס יש קבצים מצורפים, כדאי לפתוח ולבדוק את האישור.':'לא צורף אישור קרן — לבקש אישור (סטטוס מבוטח והפקדה אחרונה).');
+  if(mt.active==='לא'&&e.pension==='פעילה')return 'בטופס סומן «אין פנסיה פעילה», אבל בפנקס רשום «פעילה» — כדאי לבדוק.';
+  return ''; }
 function pformBox(e){
   var pf=e.pform;
   if(!pf)return ''; /* 26.10.2026: בלי טופס — לא מציגים כלום בכרטיס (הרשימה: סינון «בלי טופס פרטי פנסיה» בלשונית פנסיה) */
@@ -4037,6 +4052,10 @@ function pformBox(e){
 function open(id){
   var raw=E.filter(function(x){return x.id===id;})[0]; if(!raw)return;
   var e=eff(raw), m=MARKS[id]||{};
+  /* 20.12.2026 (איילת: «בכל המסעדות אני לעולם לא אמלא כלום מפה… אל תתן לי למלא לבד», «כשפותחים אותו הוא סתם עמוס במידע מבולבל ומיותר»):
+     אצל איילת הכרטיס בלי שדות למילוי — פנסיה בריבוע שבכותרת (כולל «בגיל פנסיה» או לא), מסמכים = רשימה + העלאה, «מחתים/ה בשיפט» בשורת המצב למעלה,
+     בלי «היסטוריית הפרשות» ובלי «סימונים והגדרות». אצל שאר המשתמשים (טלי, מנהלים) הכרטיס כמו שהיה. */
+  var OWN=isOwn();
   document.getElementById('dname').textContent=e.name;
   document.getElementById('dsub').innerHTML='<b class="dsw">'+esc([e.role&&e.role!==e.dept?e.role:'',e.dept].filter(Boolean).join(' · '))+
     (e.start?' · התחיל/ה '+esc(fmtD(e.start))+(e.months!=null?' · ותק '+e.months+' ח׳':''):' · <span style="color:var(--crit)">חסר תאריך התחלה</span>')+'</b>'+
@@ -4054,6 +4073,7 @@ function open(id){
     /* 18.11.2026 (איילת: «איך מעדכנים שהעובדת הזאת תקינה למרות שיש חוסרים») — «✓ תקין» גם בכרטיס, לא רק ברשימת «לטיפול» */
     (e.todo?'<span class="pill p-warn" title="'+esc(e.why||'')+'">לטיפול: '+esc(e.todo)+'</span><button class="pill" id="btnCardOk" type="button" data-kind="'+esc(e.todo)+'" style="cursor:pointer;border:1px solid var(--ok,#2e7d32);background:#fff;color:var(--ok,#2e7d32);font-weight:700">✓ תקין — לסמן טופל</button>':'')+
     (e.ext?'':'<span class="pill '+(e.s101==='יש'?'p-ok':'p-crit')+'">טופס 101 '+(e.s101==='יש'?'✓':'חסר')+'</span>')+
+    (OWN&&!e.ext?'<select id="mShift" class="shiftsel" aria-label="שיפט">'+['','none'].concat(m.shift==='missing'?['missing']:[]).map(function(v){return '<option value="'+v+'"'+((m.shift||'')===v?' selected':'')+'>'+(v===''?'מחתים/ה בשיפט':(v==='none'?'לא מחתים/ה בשיפט':SHIFT_HE[v]))+'</option>';}).join('')+'</select>':'')+
     (function(){ var t=['שיפט — '+ATT_HE+':', e.worked_sept?(e.sept_days+' ימים'+(e.sept_hours?' · '+e.sept_hours+' שעות':'')):(e.global?'גלובלי — לא מחתים':'לא החתים')];
       if(e.worked_now){ var nq=String(e.now_month).split('-'); t.push('· '+HE[(+nq[1])-1]+(e.now_last?' (עד '+fmtD(e.now_last)+')':'')+': '+(e.now_days?e.now_days+' ימים · ':'')+e.now_hours+' שעות'); }
       if(e.sept_roles&&e.sept_roles.length)t.push('לפי תפקיד: '+e.sept_roles.map(function(r){return r.role+' '+r.days+' ימים';}).join(' · '));
@@ -4077,19 +4097,22 @@ function open(id){
     /* 20.12.2026 (איילת: «ולעובד זה אין פנסיה- יש פקדון»): עובד זר — לא «חודש פתיחת פנסיה» ולא «הפנסיה נפתחה»; ההפרשה שלו היא פיקדון בבנק */
     var _dh=(window.PK&&typeof depHistBox==='function')?depHistBox(e):null;
     h+='<div class="callout calm"><span class="cap">עובד זר — אין פנסיה</span><span class="big">פיקדון</span>'+
-       '<div style="font-size:12.5px;margin-top:4px">'+(_dh?esc(_dh.hint):'ההפרשה מופקדת בפיקדון בבנק, לא בקרן פנסיה')+'</div></div>';
+       '<div style="font-size:12.5px;margin-top:4px">'+(_dh&&/[1-9]/.test(_dh.hint)?esc(_dh.hint):'ההפרשה מופקדת בפיקדון בבנק, לא בקרן פנסיה')+'</div></div>';
   } else {
   var cl=e.todo?(e.todo==='לפתוח פנסיה'?'warn':'crit'):(e.pens_open?'calm':'idle');
   h+='<div class="callout '+cl+'"><span class="cap">'+(e.pens_open?'הפנסיה נפתחה':'חודש פתיחת פנסיה')+'</span>'+
      '<span class="big">'+esc(e.pens_open?(e.opened_date?fmtD(e.opened_date):(e.opened_month||'מופרש')):(e.pmonth_he||'חסר תאריך תחילת עבודה'))+'</span>'+
      (e.start?'<div style="font-size:12.5px;margin-top:4px">'+
-       (e.pens_open?'הפרשה לקופ״ג בתלוש '+SLIP_N+(e.pens_ytd?' · '+(e.pens_ytd||0).toLocaleString('he-IL')+' ₪':''):'<b>'+esc(e.wait)+'</b> מתחילת העבודה · '+
+       (e.pens_open?'הפרשה לקופ״ג בתלוש '+SLIP_N+(e.pens_ytd?' · '+(e.pens_ytd||0).toLocaleString('he-IL')+' ₪':''):'<b>'+esc(e.wait)+'</b>'+(/^מתחילת/.test(String(e.wait||''))?'':' מתחילת העבודה')+' · '+
         (e.foreign?'עובד זר — פתיחה אחרי חצי שנה':(e.pension==='פעילה'?'יש פנסיה קודמת פעילה':((e.pension==='אין פנסיה פעילה'||e.pension==='אין')?'אין פנסיה קודמת — לא צריך מסמכים':'אין פנסיה קודמת — לא צריך מסמכים'))))+
        '</div>':'')+
      (function(){ var f=(typeof pfOf==='function')?pfOf(e):null; if(!f||(f.a!=='y'&&f.a!=='n'))return '';
        var diff=!e.pens_open&&((f.a==='y'&&e.pension!=='פעילה')||(f.a==='n'&&e.pension==='פעילה'));
        return '<div class="pfline" style="font-size:12.5px;margin-top:4px">'+(f.src?esc(f.src):(noBC(e.orig_rest||e.rest)?'לפי העובד/ת':'בטופס בבטר צ׳אנס'))+' ('+esc(fmtD(f.d))+'): <b>'+(f.a==='y'?'יש קרן פעילה'+(f.fund?' · '+esc(f.fund):''):'אין קרן פעילה')+'</b>'+
-         (f.a==='y'?(f.files?' · '+f.files+' קבצים צורפו':' · בלי קבצים'):'')+(diff?' <span class="pill p-warn">שונה ממה שרשום — לעדכן «פנסיה קודמת»</span>':'')+'</div>'; })()+'</div>';
+         (f.a==='y'?(f.files?' · '+f.files+' קבצים צורפו':' · בלי קבצים'):'')+(diff&&!OWN?' <span class="pill p-warn">שונה ממה שרשום — לעדכן «פנסיה קודמת»</span>':'')+'</div>'; })()+
+     (OWN&&!e.pens_open?'<div class="pfline" style="font-size:12.5px;margin-top:4px">'+pensAgeTxt(e)+'</div>':'')+
+     (OWN&&pformWarnTxt(e)?'<div class="pfline" style="font-size:12.5px;margin-top:4px">'+esc(pformWarnTxt(e))+'</div>':'')+
+     (OWN&&(m.talked||m.talked_note)?'<div class="pfline" style="font-size:12.5px;margin-top:4px">שיחה עם העובד/ת'+(m.talked_at?' ('+esc(fmtD(m.talked_at))+')':'')+(m.talked_note?': '+esc(m.talked_note):'')+'</div>':'')+'</div>';
   }
   document.getElementById('dpens').innerHTML=h.slice(_h0); h=h.slice(0,_h0);
   var FA=[], PA=[];
@@ -4195,14 +4218,14 @@ function open(id){
         }
         return out+(e.missing.length?'<div class="mkfoot"><button class="btn" id="mAsk" type="button">בקשת מסמכים</button></div>':'');
       })());
-  var hs='<div class="mkpanel">'+
-    (function(){ var by=m.by||{}, rows=[];
+  var mkOver=(function(){ var by=m.by||{}, rows=[];
       function who(k){ var b=by[k]; return b?' <span class="mkby">'+esc(b.who||'')+(b.at?' · '+esc(fmtD(b.at)):'')+'</span>':''; }
       if(m.status)rows.push('<div class="mkrow"><span>סטטוס: <b>'+esc(m.status)+'</b>'+who('status')+'</span><button class="btn ghost" type="button" data-mkundo="status">↩ לתקן — לפי הנתונים</button></div>');
       if(m.contract)rows.push('<div class="mkrow"><span>חוזה: <b>'+(m.contract==='yes'?'יש חוזה':'לא צריך חוזה'+(m.contract_why?' — '+esc(m.contract_why):''))+'</b>'+who('contract')+'</span><button class="btn ghost" type="button" data-mkundo="contract">↩ לתקן — לפי הנתונים</button></div>');
       Object.keys(m.done||{}).forEach(function(k){ if(m.done[k])rows.push('<div class="mkrow"><span>טופל: <b>'+esc(DONE_HE[k]||k)+'</b>'+who('done_'+k)+'</span><button class="btn ghost" type="button" data-mkundo="done_'+esc(k)+'">↩ לבטל «טופל»</button></div>'); });
       /* 14.11.2026 (איילת: «למה זה מעניין את המנהלים?»): רק לאיילת ולטלי, ומקופל */
-      return rows.length&&cmpCanReady()?'<details class="mkfold"><summary>סימונים ידניים שגוברים על הנתונים ('+rows.length+')</summary><div class="mkbox">'+rows.join('')+'</div></details>':''; })()+
+      return rows.length&&cmpCanReady()?'<details class="mkfold"><summary>סימונים ידניים שגוברים על הנתונים ('+rows.length+')</summary><div class="mkbox">'+rows.join('')+'</div></details>':''; })();
+  var hs='<div class="mkpanel">'+mkOver+
     '<div class="fieldrow wide"><label for="mShift">שיפט</label><select id="mShift">'+
       ['','none','missing'].map(function(v){return '<option value="'+v+'"'+((m.shift||'')===v?' selected':'')+'>'+SHIFT_HE[v]+'</option>';}).join('')+'</select>'+
       (m.shift==='none'?'<input type="text" id="mShiftWhy" placeholder="למה? (בעלים, עובד חוץ…)" value="'+esc(m.shift_why||'')+'" aria-label="סיבה">':'')+
@@ -4226,12 +4249,13 @@ function open(id){
   function fold(k,t,hint,body){return '<details class="cfold cardsec" data-fk="'+k+'"><summary><h3>'+t+'</h3>'+(hint?'<span class="cfhint">'+hint+'</span>':'')+'</summary>'+body+'</details>';}
   var f101s=(e.f101||[]).length?'<div class="sec"><h3>מקור טופס 101</h3><ul class="list">'+
      e.f101.map(function(f){return '<li><span class="m">'+esc(f.src)+' · '+esc(f.month)+'</span><br>'+esc(f.text)+'</li>';}).join('')+'</ul></div>':'';
-  h+=fold('pens','🏦 פנסיה',esc(e.ext?'אין פנסיה':(e.foreign?'אין פנסיה — יש פיקדון':(e.todo||(e.pens_open?'נפתחה':'')))),hm+(e.ext?'':pformBox(e)));
-  h+=fold('docs','📁 מסמכים',esc((function(){var X=_fl.filter(function(f){return f.dtype!=='תלוש שכר';}), b=X.filter(function(f){return FROM_EMP_RE.test(String(f.dtype||f.name||''));}).length;
-    return (X.length-b)+' מסמכים'+(b?' · '+b+' אישורים':'');})()+(e.missing.length?' · חסר: '+e.missing.join(', '):'')),(hd?'<div class="mkpanel">'+hd+'</div>':'')+docsBox(e,true)+f101s);
-  (function(){ var dh=depHistBox(e); if(dh)h+=fold('dep','📊 היסטוריית הפרשות',esc(dh.hint),dh.body); })();
+  if(!OWN)h+=fold('pens','🏦 פנסיה',esc(e.ext?'אין פנסיה':(e.foreign?'אין פנסיה — יש פיקדון':(e.todo||(e.pens_open?'נפתחה':'')))),hm+(e.ext?'':pformBox(e)));
+  h+=fold('docs','📁 מסמכים',esc((function(){var X=_fl.filter(function(f){return f.dtype!=='תלוש שכר';}), b=X.filter(function(f){var q=String(f.dtype||f.name||''); return FROM_EMP_RE.test(q)&&!/ביטוח|פוליס/.test(q);}).length;
+    return (X.length-b)+' מסמכים'+(b?' · '+b+' אישורים':'');})()+(e.missing.length?' · חסר: '+e.missing.join(', '):'')),OWN?docsBox(e,true):((hd?'<div class="mkpanel">'+hd+'</div>':'')+docsBox(e,true)+f101s));
+  if(!OWN)(function(){ var dh=depHistBox(e); if(dh)h+=fold('dep','📊 היסטוריית הפרשות',esc(dh.hint),dh.body); })();
   h+='<div class="cardsec">'+notesByMonth(e)+'</div>';
-  h+=fold('set','⚙️ סימונים והגדרות',esc([m.note?'יש הערה':'',m.shift?SHIFT_HE[m.shift]:''].filter(Boolean).join(' · ')),hs);
+  if(OWN){ if(mkOver||m.note)h+='<div class="cardsec ownmk">'+mkOver+(m.note?'<p class="hint" style="margin:6px 2px 0">הערה: '+esc(m.note)+'</p>':'')+'</div>'; }
+  else h+=fold('set','⚙️ סימונים והגדרות',esc([m.note?'יש הערה':'',m.shift?SHIFT_HE[m.shift]:''].filter(Boolean).join(' · ')),hs);
   if(CARDF_ID!==id){CARDF={};CARDF_ID=id;}
   document.getElementById('dbody').innerHTML='<div class="dcol">'+h+'</div>';
   document.querySelectorAll('#dbody details[data-fk]').forEach(function(d){ if(CARDF[d.dataset.fk])d.open=true;
@@ -4322,7 +4346,8 @@ function wire(id){
   on('btnToggleActive','click',function(){var off=isOffById(id); if(!confirm(off?'להחזיר לעבודה (פעיל)?':'לסמן כלא פעיל?'))return; apply(function(m){m.status=off?'פעיל':'לא פעיל'; stamp(m,'status');});});
   on('mDept','change',function(){apply(function(m){m.dept=el('mDept').value;});});
   on('mShift','change',function(){var v=el('mShift').value, cur=(MARKS[id]||{}).shift||'', why='';
-    if(v==='none'){ why=prompt('למה הוא/היא לא אמור/ה להחתים בשיפט? (למשל: בעלים, עובד חוץ, גלובלי)',(MARKS[id]||{}).shift_why||''); if(why==null||!why.trim()){ el('mShift').value=cur; if(why!=null)alert('צריך לכתוב סיבה קצרה'); return; } }
+    if(v==='none'&&isOwn()){ if(!confirm('לסמן: לא מחתים/ה בשיפט?')){ el('mShift').value=cur; return; } why=(MARKS[id]||{}).shift_why||'לא מחתים/ה בשיפט'; }   /* 20.12.2026: אצל איילת בלי שאלת «למה» */
+    else if(v==='none'){ why=prompt('למה הוא/היא לא אמור/ה להחתים בשיפט? (למשל: בעלים, עובד חוץ, גלובלי)',(MARKS[id]||{}).shift_why||''); if(why==null||!why.trim()){ el('mShift').value=cur; if(why!=null)alert('צריך לכתוב סיבה קצרה'); return; } }
     else if(!confirm('לסמן: '+SHIFT_HE[v]+'?')){ el('mShift').value=cur; return; }
     apply(function(m){m.shift=v; m.shift_why=v==='none'?why.trim():''; stamp(m,'shift');});});
   on('mShiftWhy','change',function(){var v=el('mShiftWhy').value.trim(); if(!v){ alert('צריך לכתוב סיבה קצרה'); el('mShiftWhy').value=(MARKS[id]||{}).shift_why||''; return; } apply(function(m){m.shift_why=v; stamp(m,'shift');});});
