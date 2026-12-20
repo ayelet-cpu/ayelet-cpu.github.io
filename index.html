@@ -1601,7 +1601,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261215-1';
+var PK_VER='20261220-1';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2030,6 +2030,10 @@ function eff(e){
   /* pension month */
   var off=(o.pension==='פעילה')?3:6;
   o.salary_no=off+1; o.wait=(off===3)?'אחרי שלושה חודשים':'אחרי חצי שנה';
+  /* 20.12.2026 (איילת: «בפאסטל מלצרים וברמנים — פותחים לכולם פנסיה בתחילת ההעסקה ברירת מחדל, אלא אם ביקשו אחרת ואלא אם קטנים מ-20 או 21»):
+     מהחודש הראשון; כלל הגיל שלמטה עדיין חל. ביקש אחרת = «✓ טופל» על הפנסיה בכרטיס. */
+  if((o.orig_rest||o.rest)==='פאסטל'&&/מלצר|(^|[\s\/·-])בר|ברמן/.test(String(o.dept||''))&&!/מטבח/.test(String(o.dept||''))){
+    off=0; o.salary_no=1; o.wait='מתחילת ההעסקה (פאסטל — מלצרים וברמנים)'; }
   if(o.start){
     var p=o.start.split('-'),t=(+p[0])*12+(+p[1])-1+off,y=Math.floor(t/12),mo=t%12+1;
     var tt=y*12+mo;
