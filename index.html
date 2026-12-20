@@ -1555,6 +1555,7 @@ details.docmore .docgrid{margin-top:6px}
 .dchip{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px}
 .dchip.ok{background:var(--ok-bg);color:var(--ok)}
 .tali{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,2fr) auto;gap:6px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line-2)}.tali:last-child{border-bottom:0}.tali .tq{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--warn)}.tali input{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:76px}.tali input.wide{width:min(260px,100%)}.tali .tf{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}.tali .tf label{display:flex;gap:5px;align-items:center;white-space:nowrap}@media (max-width:760px){.tali{grid-template-columns:1fr}}.slippv{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}.slippv[hidden]{display:none}.slippvh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:13px}.slippvh button{font:inherit;border:0;background:none;cursor:pointer;color:var(--muted);font-size:15px}.slippv iframe{flex:1;border:0;width:100%;background:#fff}.cmp{margin:0 0 14px}.cmpbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.cmpsp{flex:1}.cmptali{margin:0 0 8px;padding:9px 12px;border-radius:10px;background:var(--warn-bg,#FFF4E0);border:1px solid var(--line);font-size:14px;line-height:1.5}.cmpdepts{margin:8px 0 10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface)}.cmpdepts summary{cursor:pointer;font-weight:700}.cmpdepts .cmptab td{vertical-align:top}
+.cmp tr.cmpo{cursor:pointer}
 .cmpchip{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}.cmpchip b{margin-inline-start:4px}.cmpchip.on{background:var(--accent);border-color:var(--accent);color:#fff}.cmpq,.cmpd{font:inherit;font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}.cmpq{width:150px}.cmpsrc{margin:0 2px 8px;font-size:13px;color:var(--muted)}.cmpwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}.cmptab{width:100%;border-collapse:collapse;font-size:13.5px}.cmptab th{position:sticky;top:0;background:var(--surface-2);text-align:start;padding:9px 8px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}.cmptab th[data-cs]{cursor:pointer}.cmptab th[data-cs]:hover{color:var(--accent-ink)}.cmptab td{padding:8px;border-bottom:1px solid var(--line-2);vertical-align:top}.cmptab tr:hover td{background:var(--accent-soft)}.cmpn a{font-weight:700;color:var(--ink);text-decoration:none}.cmpn a:hover{text-decoration:underline}.cmps{display:block;font-size:12px;color:var(--muted);margin-top:2px}.cmps.ok{color:var(--ok)}.cmps.bad{color:var(--crit);font-weight:700}.cmps.ex{color:var(--accent-ink)}.cmpt{font-weight:700}.cmpv{font:inherit;font-weight:700;background:none;border:1px dashed var(--line);border-radius:7px;padding:1px 6px;cursor:pointer;color:var(--ink)}.cmpv:hover{border-color:var(--accent)}.cmpx{font:inherit;font-size:11.5px;background:none;border:0;padding:0;margin-top:3px;color:var(--accent);cursor:pointer}.cmpdep{font:inherit;font-size:13px;padding:3px 5px;border:1px dashed var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}.cmpdep.man{border-style:solid;border-color:var(--accent)}.cmpa{white-space:nowrap}.cmpa .tlb{margin:0 0 4px 4px;padding:4px 9px;font-size:12px}.cmptag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--surface-2);margin:0 0 4px 4px}.cmptag.warn{background:var(--warn-bg);color:var(--warn)}.cmptag.ok{background:var(--ok-bg);color:var(--ok)}.dchip.warn{background:var(--warn-bg);color:var(--warn)}.cmpempty{text-align:center;color:var(--muted);padding:18px}.cmpold{margin-top:14px}.cmprb{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.cmprb .tlb{padding:3px 8px;font-size:11.5px}.cmpform{max-width:190px;line-height:1.35}.ctrsrc{margin:4px 2px 12px;font-size:14px} .ctrmore>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--accent)}.dchip.no{background:var(--crit-bg);color:var(--crit)}
 .dnote{font-size:12.5px;color:var(--muted)}
 .tla{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
@@ -1638,7 +1639,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-10';
+var PK_VER='20261220-11';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2008,7 +2009,9 @@ var SHIFT_HE={'':'מחתים/ה בשיפט',none:'לא אמור/ה להחתים 
 /* 26.10.2026: הכפתור «סמן/בטל לא פעיל» בטבלת העובדים קורא לפונקציה הזו מבחוץ — קודם היא לא הייתה זמינה והכפתור לא עבד */
 /* 20.12.2026 (איילת: «תן אפשרות לתמיד להחזיר עובדים שעזבו ולראות את הפרטים שלהם»): לא פעיל/ה — גם «עזב» מהנתונים — חוזר/ת לפעיל בסימון «פעיל» (גובר על הנתונים). */
 function isOffById(eid){var x=V().filter(function(y){return +y.id===+eid;})[0];return !!x&&x.state!=='פעיל';}
-window.toggleInactiveById=function(eid){eid=+eid;var off=isOffById(eid);var m=mk(eid);m.status=off?'פעיל':'לא פעיל';stamp(m,'status');touch(eid);save();render();};
+window.toggleInactiveById=function(eid){eid=+eid;var off=isOffById(eid);var e0=E.filter(function(x){return x.id===eid;})[0];
+  if(!confirm((off?'להחזיר ל«פעיל»?':'לסמן «לא פעיל»?')+'\n\n'+(e0?e0.name:'')))return;   /* 20.12.2026: סימון רק אחרי אישור */
+  var m=mk(eid);m.status=off?'פעיל':'לא פעיל';stamp(m,'status');touch(eid);save();render();};
 window.restoreById=function(eid){eid=+eid;var x=V().filter(function(y){return +y.id===eid;})[0];if(!confirm('להחזיר לעבודה את '+((x&&x.name)||'העובד/ת')+'?'))return;var m=mk(eid);m.status='פעיל';stamp(m,'status');touch(eid);save();render();};
 function nMarks(){return Object.keys(MARKS).filter(function(k){var m=MARKS[k];
   return m&&Object.keys(m).some(function(f){return f!=='u'&&m[f]!==''&&m[f]!==false&&m[f]!=null&&!(Array.isArray(m[f])&&!m[f].length);});}).length;}
@@ -2281,6 +2284,7 @@ function accSec(){ var h=''; accItems().forEach(function(it){ var d=it.data, ope
       '<div class="tla"><button class="tlb done" type="button" data-accdone="'+esc(it.id)+'|'+x.i+'">✓ טופל</button></div></div>'; }).join('')+'</div></section>'; }); return h; }
 document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('button[data-accdone]'); if(!b)return; ev.stopPropagation();
   var q=b.dataset.accdone.split('|'), it=accItems().filter(function(x){return x.id===q[0];})[0]; if(!it)return; var r=it.data.rows[+q[1]]; if(!r)return;
+  if(!confirm('לסמן «טופל»?\n\n'+[r.emp,r.t].filter(Boolean).join(' — ')))return;   /* 20.12.2026: סימון רק אחרי אישור */
   r.done=true; r.done_at=new Date().toISOString().slice(0,10); r.done_by=(PK.me&&PK.me.name)||WHO||'';
   PK.saveItem({id:it.id,rest:it.rest,kind:'acc',eid:null,emp:it.emp||'קונפורטי',deleted:false,data:it.data}).then(function(){ return PK.reload(); }).then(function(){ render(); toast('✓ סומן טופל'); },function(er){ alert('לא נשמר: '+er.message); }); },true);
 function renderTodo(){
@@ -2435,7 +2439,7 @@ function pensTrack(A){
       return '<option value="'+p[0]+'" data-n="'+n+'"'+(PTF===p[0]?' selected':'')+'>'+esc(p[1])+' ('+n+')</option>';}).join('')+
     '</select></label><span class="pasof">'+rows.length+' עובדים · נכון ל־'+pmLabel(NOWM)+'</span></header>';
   if(!rows.length)return h+'<div class="empty">אין עובדים בסינון הזה.</div></section>';
-  h+='<div class="scroll"><table><thead><tr><th>עובד/ת</th><th>פתיחת הפנסיה</th><th>מה חסר לפנסיה <span style="font-weight:400">(לחיצה = התקבל)</span></th><th>קרן קודמת <span style="font-weight:400">(מהטופס בבטר צ׳אנס)</span></th><th></th></tr></thead><tbody>';
+  h+='<div class="scroll"><table><thead><tr><th>עובד/ת</th><th>פתיחת הפנסיה</th><th>מה חסר לפנסיה <span style="font-weight:400">(לחיצה = התקבל)</span></th><th>קרן קודמת'+(noBC()?'':' <span style="font-weight:400">(מהטופס בבטר צ׳אנס)</span>')+'</th><th></th></tr></thead><tbody>';
   rows.forEach(function(e){
     var mt=(e.pform&&e.pform.meta)||{};
     var lateBy=(e.pmonth&&!e.pens_open)?NOWM-pmNum(e):0;
@@ -2798,6 +2802,8 @@ document.getElementById('frnView').addEventListener('click',function(ev){
   var vb=ev.target.closest('[data-frnv]'); if(vb){ FRNV=vb.dataset.frnv; try{ localStorage.setItem('pk_frnv',FRNV); }catch(_){} FRN_SHOWN=true; render(); return; }
   var dx=ev.target.closest('[data-fdepx]'); if(dx){ FRN_DEPX[dx.dataset.fdepx]=!FRN_DEPX[dx.dataset.fdepx]; FRN_SHOWN=true; render(); return; }
   var na=ev.target.closest('[data-fkna]'); if(na){ var pr=na.dataset.fkna.split('|'), r=frnRows(FRN_A||[]).filter(function(x){return x.key===pr[0];})[0]; if(!r)return; var k=pr[1];
+    var _cur=r.it?(((r.it.data||{}).kit_na||{})[k]):(r.eid?(((MARKS[r.eid]||{}).kit_na||{})[k]):false), _kt=(FRN_KIT.filter(function(x){return x.k===k;})[0]||{}).t||'';
+    if(!confirm((_cur?'לבטל את «אין צורך»?':'לסמן «אין צורך»?')+'\n\n'+r.name+(_kt?' — '+_kt:'')))return;   /* 20.12.2026: סימון רק אחרי אישור */
     var done=function(){ FRN_SHOWN=true; render(); toast('✓ נשמר'); };
     if(r.it){ var d=r.it.data=r.it.data||{}; d.kit_na=d.kit_na||{}; if(d.kit_na[k])delete d.kit_na[k]; else d.kit_na[k]=true; PK.saveItem(r.it).then(done,function(e){ alert('לא נשמר: '+(e&&e.message||e)); }); }
     else if(r.eid){ var m=mk(r.eid); m.kit_na=m.kit_na||{}; if(m.kit_na[k])delete m.kit_na[k]; else m.kit_na[k]=true; touch(r.eid); save(); done(); } return; }
@@ -2863,6 +2869,7 @@ document.getElementById('milView').addEventListener('click',function(ev){
 });
 document.getElementById('milView').addEventListener('change',function(ev){
   var t=ev.target; if(!t.dataset.mdone)return; var it=PK.items().filter(function(x){return x.id===t.dataset.mdone;})[0]; if(!it)return;
+  if(!confirm((t.checked?'לסמן «טופל»?':'לבטל את הסימון «טופל»?')+'\n\n'+(it.emp||''))){ t.checked=!t.checked; return; }   /* 20.12.2026: סימון רק אחרי אישור */
   it.data=it.data||{}; it.data.done=t.checked; it.data.done_by=(PK.me&&PK.me.name)||''; it.data.done_at=new Date().toISOString().slice(0,10);
   PK.saveItem(it).then(function(){ toast('✓ נשמר'); render(); },function(e){ alert('לא נשמר: '+e.message); });
 });
@@ -3085,7 +3092,7 @@ function ctrOf(e){
   if(f)return {st:'yes',txt:'הסכם עבודה בתיק העובד'};
   var rc0=PK.rc(e.orig_rest||e.rest); if(!ctrSrc(rc0))return {st:'unk',txt:'עוד לא נבדק'};
   /* איילת 10.11.2026: «רק מנהלים גדולים — החוזה שלהם לא מעודכן בבטר צ'אנס» — מנהל/ת (לפי התפקיד) לא נחשב «בלי חוזה» */
-  if(/מנהל/.test(String(e.role||'')))return {st:'mgr',txt:'מנהל/ת — חוזה אישי (לא בבטר צ׳אנס)'};
+  if(/מנהל/.test(String(e.role||'')))return {st:'mgr',txt:'מנהל/ת — חוזה אישי'+(noBC(e.orig_rest||e.rest)?'':' (לא בבטר צ׳אנס)')};
   if(it&&(it.data||{}).pending){ var dp=it.data; return {st:'no',txt:'נשלח לחתימה'+(dp.date?' ב-'+fmtD(dp.date):'')+' — עוד לא חתם/ה'}; }
   /* חתם/ה על הסכם במסעדה אחרת (למשל בסניף אסא ולא בצ'אקולי) — עדיין «בלי חוזה» כאן, אבל כדאי לדעת */
   var nk=ctrNk(e.name), oth=(window.PK?PK.items():[]).filter(function(x){return x.kind==='contract'&&x.rest!==rc0&&x.id.indexOf('csrc_')!==0&&!x.deleted&&(x.data||{}).has&&ctrNk(x.emp)===nk;})[0];
@@ -3233,7 +3240,7 @@ function deptTermsHtml(){ var rc=window.PK?PK.rc(REST):'', L=DEPT_TERMS[rc]; if(
 function cmpCtrMark(e,r){ if(e.ghost||!cmpCanReady())return ''; var m=MARKS[e.id]||{};
   if(m.contract==='yes'||m.contract==='none')return '<span class="cmps ex">סומן ידנית'+((m.by||{}).contract?' · '+esc(m.by.contract.who||''):'')+'</span><button class="cmpx" type="button" data-cctr="" data-eid="'+e.id+'">↩ ביטול הסימון</button>';
   if(r.c!=='no'&&r.c!=='wait'&&r.c!=='unk')return '';
-  return '<select class="cmpcm" data-cctrsel="1" data-eid="'+e.id+'" aria-label="סימון ידני של החוזה"><option value="">סימון ידני…</option><option value="yes">יש חוזה — מחוץ לבטר צ׳אנס</option><option value="none">לא צריך חוזה</option></select>'; }
+  return '<select class="cmpcm" data-cctrsel="1" data-eid="'+e.id+'" aria-label="סימון ידני של החוזה"><option value="">סימון ידני…</option><option value="yes">'+(noBC()?'יש חוזה חתום':'יש חוזה — מחוץ לבטר צ׳אנס')+'</option><option value="none">לא צריך חוזה</option></select>'; }
 function cmpRows(){
   return ctrPool().concat(ctrGhosts()).map(function(e){ return {e:e,r:cmpOf(e)}; });
 }
@@ -3284,7 +3291,7 @@ function renderCmp(){
         else acts+=isOwn()?'<button class="tlb" type="button" data-tfix="'+esc(t.id)+'" title="'+esc(d.line||'')+'">📤 שלחתי לחשבת</button>':'<span class="cmptag warn" title="'+esc(d.line||'')+'">תיקון תלוש — אצל איילת</span>';
       } else acts+='<span class="cmptag '+(st==='no'?'':'ok')+'" title="'+esc(fx?d.line||'':d.form||'')+'">'+(st==='sent'?'✓ '+w+' נשלח':st==='ok'?'✓ '+w+' אושר':w+': לא לשלוח')+'</span>'; });
     if(e.ghost)acts='<span class="cmptag warn" title="אין לה/לו כרטיס בפנקס — טופס 101 עוד לא נקלט">עוד לא בפנקס</span>';
-    h+='<tr data-cid="'+e.id+'"><td class="cmpn">'+(e.ghost?'<b>'+esc(e.name)+'</b>':'<a href="#" data-copen="'+e.id+'">'+esc(e.name)+'</a>')+
+    h+='<tr data-cid="'+e.id+'"'+(e.ghost?'':' class="cmpo"')+'><td class="cmpn">'+(e.ghost?'<b>'+esc(e.name)+'</b>':'<a href="#" data-copen="'+e.id+'">'+esc(e.name)+'</a>')+
       '<span class="cmps">'+(e.start?'החל '+esc(fmtD(e.start)):'אין תאריך תחילת עבודה')+'</span>'+ /* 20.12.2026 איילת: «בחוזים תרשום תחילת עבודה» */
       (x?'<span class="cmps">'+n2(x.h)+' שעות · ברוטו '+n2(x.g)+'</span>':'')+
       (r.extra?'<span class="cmps ex">★ '+esc(r.extra)+'</span>':'')+(src||r.extra?'<button class="cmpx" type="button" data-cset="extra" data-eid="'+e.id+'">'+(r.extra?'✎ הסדר':'＋ הסדר מיוחד')+'</button>':'')+'</td>'+
@@ -3298,6 +3305,8 @@ function renderCmp(){
   return h+'</tbody></table></div></div>';
 }
 function isOwn(){ return !!(window.PK&&PK.me&&(PK.me.owner||PK.me.name==='איילת')); }
+/* 20.12.2026 (איילת: «בפאסטל אין בטר צ'נס»): פאסטל ואריאלה/טופול לא עובדות עם בטר צ׳אנס — לא כותבים שם את השם */
+function noBC(r){ r=r||REST; return r==='פאסטל'||r==='אריאלה וטופול'; }
 function fixText(L){ var by={}; L.forEach(function(o){ o.r.fix.forEach(function(t){ var d=t.data||{}; if((d.state||'wait')!=='wait')return; (by[d.month||'']=by[d.month||'']||[]).push('• '+o.e.name+' — '+d.line); }); });
   return Object.keys(by).map(function(mo){ return 'תבדקי בבקשה את התלושים'+(mo?' של '+mo:'')+' לפי ההסכמים:\n'+by[mo].join('\n'); }).join('\n\n'); }
 function agreeSave(e,on){ var rc=PK.rc(REST), id='tali_'+rc+'_a_'+e.id, r=cmpOf(e);
@@ -3347,7 +3356,9 @@ document.addEventListener('click',function(ev){ var t=ev.target; if(!t.closest||
       if(v&&!(+v>0)){ alert('צריך מספר'); return; } cmpSet(eid,'crate',v?+v:''); }
     else if(b.dataset.cset==='chv'){ var h=prompt('הבראה לפי החוזה של '+e.name+' — סכום לשעה (למשל 1), או מילים (למשל «לפי חוק»). ריק = לפי חוזה המחלקה:',m.chv!=null?m.chv:''); if(h==null)return; h=h.trim(); cmpSet(eid,'chv',h===''?'':(+h>0?+h:h)); }
     else if(b.dataset.cset==='ctrav'){ var tr=prompt('נסיעות לפי החוזה של '+e.name+' (למשל «4 לשעה», «17.5 ליום», «315 לחודש», «לפי חוק»). ריק = לפי חוזה המחלקה:',m.ctrav||''); if(tr==null)return; cmpSet(eid,'ctrav',tr.trim()); }
-    else { var w=prompt('הסדר מיוחד של '+e.name+' (למשל: ברמן + תוספת ניהול 500 בחודש). ריק = למחוק:',m.cextra||''); if(w==null)return; cmpSet(eid,'cextra',w.trim()); } } },true);
+    else { var w=prompt('הסדר מיוחד של '+e.name+' (למשל: ברמן + תוספת ניהול 500 בחודש). ריק = למחוק:',m.cextra||''); if(w==null)return; cmpSet(eid,'cextra',w.trim()); } return; }
+  /* 20.12.2026 (איילת: «אני רוצה ללחוץ על עובד גם כשאני לוחצת על האיזור הריק בעובד»): לחיצה בכל מקום בשורה פותחת את הכרטיס — חוץ מכפתור / רשימה / קישור */
+  b=t.closest('tr.cmpo'); if(b&&!t.closest('button,select,option,input,textarea,a,label,summary')){ open(+b.dataset.cid); } },true);
 
 /* «אם אני אעמוד על התלוש — ייפתח חלון צף» (איילת 11.11.2026): ריחוף על «👁 תלוש» מציג את התלוש בחלון צף; לחיצה פותחת בלשונית. */
 var SLIPURL={}, slipPvT=0, slipPvHide=0;
@@ -3374,9 +3385,9 @@ function renderCtr(){
       :'⏳ רשימת החוזים של '+esc(REST)+' עוד לא נבדקה — מוצג רק מה שידוע (הסכם בתיק העובד / סימון ידני). מי שלא ידוע לא נכנס ל«לטיפול».')+'</p>';
   h+=ctrSec('crit','לא נמצא חוזה חתום','עובדים פעילים שלא נמצא להם הסכם חתום ברשימה שנקראה (לא בהכרח שאין להם — אולי חתמו על נייר, בסניף אחר או לפני שהתחילו לעבוד עם הרשימה). אם יש חוזה במקום אחר — «✓ יש חוזה»; מי שלא אמור לחתום (בעלים, עובד חוץ) — «לא צריך חוזה» עם סיבה.',G.no,true);
   h+=ctrSec('info','יש תלוש אבל לא החתימו ב'+ATT_FULL+' — עדיין עובדים?','לא נמצא להם חוזה. יש להם תלוש, אבל הם לא החתימו בשיפט בחודש האחרון — אולי עזבו (תלוש אחרון), ואולי עובדים בלי להחתים. מי שעובד — «✓ עובד/ת» (נשמר בכרטיס), ואז הוא נכנס ללטיפול אם אין לו חוזה. מי שעזב — לא צריך לעשות כלום.',G.idle,false);
-  h+=ctrSec('info','עוד לא נבדק','אין עדיין רשימת חוזים מבטר צ׳אנס למסעדה הזו, ולא נמצא הסכם בתיק העובד. אפשר לסמן ידנית.',G.unk,true);
+  h+=ctrSec('info','עוד לא נבדק',(noBC()?'לא נמצא הסכם חתום בתיק העובד.':'אין עדיין רשימת חוזים מבטר צ׳אנס למסעדה הזו, ולא נמצא הסכם בתיק העובד. אפשר לסמן ידנית.'),G.unk,true);
   h+=ctrSec('done','יש חוזה','חוזה חתום ברשימה, הסכם בתיק העובד, או סימון ידני.',G.yes,false);
-  h+=ctrSec('info','מנהלים — חוזה אישי','מנהלים בכירים (בתפקיד מופיע «מנהל»): החוזה האישי שלהם לא מעודכן בבטר צ׳אנס, ולכן הם לא נחשבים «בלי חוזה» (איילת, 10.11.2026).',G.mgr,false);
+  h+=ctrSec('info','מנהלים — חוזה אישי',(noBC()?'מנהלים בכירים (בתפקיד מופיע «מנהל»): חוזה אישי, ולכן הם לא נחשבים «בלי חוזה».':'מנהלים בכירים (בתפקיד מופיע «מנהל»): החוזה האישי שלהם לא מעודכן בבטר צ׳אנס, ולכן הם לא נחשבים «בלי חוזה» (איילת, 10.11.2026).'),G.mgr,false);
   h+=ctrSec('info','לא צריך חוזה','סומן ידנית, עם הסיבה.',G.none,false);
   if(!A.length)h+='<section class="tlsec sev-done"><header><h2>אין עובדים פעילים</h2></header></section>';
   box.innerHTML=h0+'<details class="ctrmore cmpold"><summary>עוד פירוט — רשימות לפי מצב החוזה, ומה מחכה לטלי</summary>'+taliSecs()+h+'</div></details>';
@@ -4062,6 +4073,11 @@ function open(id){
   if(e.ext){
     h+='<div class="callout calm"><span class="cap">סוג העסקה</span><span class="big">'+esc(e.extlbl)+'</span>'+
        '<div style="font-size:12.5px;margin-top:4px">'+(e.invoice?'נותן שירות מול חשבונית':'מועסק דרך חברת כוח אדם')+' — אין פנסיה, אין טופס 101 ואין דרישת מסמכים.</div></div>';
+  } else if(e.foreign){
+    /* 20.12.2026 (איילת: «ולעובד זה אין פנסיה- יש פקדון»): עובד זר — לא «חודש פתיחת פנסיה» ולא «הפנסיה נפתחה»; ההפרשה שלו היא פיקדון בבנק */
+    var _dh=(window.PK&&typeof depHistBox==='function')?depHistBox(e):null;
+    h+='<div class="callout calm"><span class="cap">עובד זר — אין פנסיה</span><span class="big">פיקדון</span>'+
+       '<div style="font-size:12.5px;margin-top:4px">'+(_dh?esc(_dh.hint):'ההפרשה מופקדת בפיקדון בבנק, לא בקרן פנסיה')+'</div></div>';
   } else {
   var cl=e.todo?(e.todo==='לפתוח פנסיה'?'warn':'crit'):(e.pens_open?'calm':'idle');
   h+='<div class="callout '+cl+'"><span class="cap">'+(e.pens_open?'הפנסיה נפתחה':'חודש פתיחת פנסיה')+'</span>'+
@@ -4072,7 +4088,7 @@ function open(id){
        '</div>':'')+
      (function(){ var f=(typeof pfOf==='function')?pfOf(e):null; if(!f||(f.a!=='y'&&f.a!=='n'))return '';
        var diff=!e.pens_open&&((f.a==='y'&&e.pension!=='פעילה')||(f.a==='n'&&e.pension==='פעילה'));
-       return '<div class="pfline" style="font-size:12.5px;margin-top:4px">'+(f.src?esc(f.src):'בטופס בבטר צ׳אנס')+' ('+esc(fmtD(f.d))+'): <b>'+(f.a==='y'?'יש קרן פעילה'+(f.fund?' · '+esc(f.fund):''):'אין קרן פעילה')+'</b>'+
+       return '<div class="pfline" style="font-size:12.5px;margin-top:4px">'+(f.src?esc(f.src):(noBC(e.orig_rest||e.rest)?'לפי העובד/ת':'בטופס בבטר צ׳אנס'))+' ('+esc(fmtD(f.d))+'): <b>'+(f.a==='y'?'יש קרן פעילה'+(f.fund?' · '+esc(f.fund):''):'אין קרן פעילה')+'</b>'+
          (f.a==='y'?(f.files?' · '+f.files+' קבצים צורפו':' · בלי קבצים'):'')+(diff?' <span class="pill p-warn">שונה ממה שרשום — לעדכן «פנסיה קודמת»</span>':'')+'</div>'; })()+'</div>';
   }
   document.getElementById('dpens').innerHTML=h.slice(_h0); h=h.slice(0,_h0);
@@ -4210,7 +4226,7 @@ function open(id){
   function fold(k,t,hint,body){return '<details class="cfold cardsec" data-fk="'+k+'"><summary><h3>'+t+'</h3>'+(hint?'<span class="cfhint">'+hint+'</span>':'')+'</summary>'+body+'</details>';}
   var f101s=(e.f101||[]).length?'<div class="sec"><h3>מקור טופס 101</h3><ul class="list">'+
      e.f101.map(function(f){return '<li><span class="m">'+esc(f.src)+' · '+esc(f.month)+'</span><br>'+esc(f.text)+'</li>';}).join('')+'</ul></div>':'';
-  h+=fold('pens','🏦 פנסיה',esc(e.ext?'אין פנסיה':(e.todo||(e.pens_open?'נפתחה':''))),hm+(e.ext?'':pformBox(e)));
+  h+=fold('pens','🏦 פנסיה',esc(e.ext?'אין פנסיה':(e.foreign?'אין פנסיה — יש פיקדון':(e.todo||(e.pens_open?'נפתחה':'')))),hm+(e.ext?'':pformBox(e)));
   h+=fold('docs','📁 מסמכים',esc((function(){var X=_fl.filter(function(f){return f.dtype!=='תלוש שכר';}), b=X.filter(function(f){return FROM_EMP_RE.test(String(f.dtype||f.name||''));}).length;
     return (X.length-b)+' מסמכים'+(b?' · '+b+' אישורים':'');})()+(e.missing.length?' · חסר: '+e.missing.join(', '):'')),(hd?'<div class="mkpanel">'+hd+'</div>':'')+docsBox(e,true)+f101s);
   (function(){ var dh=depHistBox(e); if(dh)h+=fold('dep','📊 היסטוריית הפרשות',esc(dh.hint),dh.body); })();
@@ -4325,7 +4341,7 @@ function wire(id){
   function neRaw(){ return E.filter(function(x){return x.id===id;})[0]; }
   on('mNeEdit','click',function(){ close(); neOpen(neRaw()); });
   on('mNeDel','click',function(){ neDelete(neRaw()); });
-  on('mReset','click',function(){delete MARKS[id];DIRTY=true;if(typeof PEND!=='undefined')PEND[id]=1;JUSTSAVED=0;save();render();open(id);});
+  on('mReset','click',function(){if(!confirm('לנקות את כל הסימונים הידניים של העובד/ת?'))return;delete MARKS[id];DIRTY=true;if(typeof PEND!=='undefined')PEND[id]=1;JUSTSAVED=0;save();render();open(id);});
   document.querySelectorAll('.docbtn[data-doc]').forEach(function(btn){
     if(btn.disabled)return;
     btn.addEventListener('click',function(){
@@ -4411,6 +4427,7 @@ document.getElementById('docsView').addEventListener('click',function(ev){
   var id=+(a||b).dataset[a?'kitask':'kitsent'], e=eff(E.filter(function(x){return x.id===id;})[0]); if(!e)return;
   if(a){ var txt=kitText(e); function okc(){ toast('📋 ההודעה ל'+esc(e.name)+' הועתקה — אפשר להדביק בוואטסאפ'); }
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(okc,function(){prompt('העתיקי:',txt);}); else prompt('העתיקי:',txt); return; }
+  if(!confirm('לסמן שהבקשה נשלחה?\n\n'+e.name))return;   /* 20.12.2026: סימון רק אחרי אישור */
   var k=kitOf(e), rc=PK.rc(REST);
   PK.saveItem({id:'kitreq_'+rc+'_'+e.id,rest:rc,kind:'kit',eid:e.id,emp:e.name,deleted:false,data:{type:'req',at:new Date().toISOString().slice(0,10),by:(PK.me&&PK.me.name)||WHO||'',missing:k?k.miss:0}})
     .then(function(){ return PK.reload(); }).then(function(){ render(); toast('📨 סומן: נשלח ל'+esc(e.name)); },function(er){ alert('לא נשמר: '+er.message); });
@@ -4418,7 +4435,9 @@ document.getElementById('docsView').addEventListener('click',function(ev){
 /* 12.11.2026 (איילת): «איך מסמנים שיש 101 — גם אם אין לנו עותק» — כפתור בשורה של «חסר טופס 101» */
 document.getElementById('docsView').addEventListener('click',function(ev){
   var b=ev.target.closest('button[data-has101]'); if(!b)return; ev.stopPropagation();
-  var id=+b.dataset.has101, m=mk(id); m.f101='יש'; m.f101_at=new Date().toISOString().slice(0,10); m.f101_by=(window.PK&&PK.me&&PK.me.name)||WHO||'';
+  var id=+b.dataset.has101, e0=E.filter(function(x){return x.id===id;})[0];
+  if(!confirm('לסמן שיש טופס 101 — גם בלי עותק?\n\n'+(e0?e0.name:'')))return;   /* 20.12.2026 (איילת: לחצה בטעות על שני עובדים) — סימון רק אחרי אישור */
+  var m=mk(id); m.f101='יש'; m.f101_at=new Date().toISOString().slice(0,10); m.f101_by=(window.PK&&PK.me&&PK.me.name)||WHO||'';
   touch(id); save(); render(); toast('✓ סומן: יש טופס 101'); },true);
 /* 12.11.2026: חיפוש עובד מכל לשונית — בכל המסעדות שהמשתמש רואה; בחירה פותחת את הכרטיס (ומחליפה מסעדה אם צריך) */
 (function(){ var q=document.getElementById('jumpQ'), box=document.getElementById('jumpRes'); if(!q)return;
@@ -4441,6 +4460,8 @@ document.getElementById('pensView').addEventListener('click',function(ev){
   var t=ev.target.closest('[data-pt]'); if(!t)return; ev.stopPropagation();
   if(t.dataset.pt==='doc'&&!t.disabled){ var id=+t.dataset.emp, d=t.dataset.doc;
     var e2=eff(E.filter(function(x){return x.id===id;})[0]);
+    var _on=(d==='טופס 101')?(e2.s101==='יש'):(e2.dtypes.indexOf(d)>=0||(e2.ds&&e2.ds[d]==='got'));
+    if(!confirm((_on?'לבטל את הסימון «התקבל»?':'לסמן «התקבל»?')+'\n\n'+e2.name+' — '+d))return;   /* 20.12.2026: סימון רק אחרי אישור */
     ptSet(id,function(m){ if(d==='טופס 101'){ m.f101=(e2.s101==='יש')?'':'יש'; }
       else { m.dstate=m.dstate||{}; m.dstate[d]=(e2.dtypes.indexOf(d)>=0||(e2.ds&&e2.ds[d]==='got'))?'':'got'; } });
     toast('✓ עודכן: '+esc(e2.name)+' — '+esc(d)); }
