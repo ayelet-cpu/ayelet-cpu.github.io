@@ -1241,6 +1241,42 @@ details.pfacts{margin:0}
 #dbody .kfacts .slipbtn{font:inherit;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-ink);cursor:pointer}
 #dbody .kfacts .slipbtn:hover{background:var(--accent);color:#fff}
 #dbody .kfacts .sub{font-size:13.5px;font-weight:400;color:var(--sub);margin:0}
+
+/* ===== 20.12.2026 (איילת: «אני רוצה שכל הלשוניות יהיו בצד ימין כמו בשונטל» · «הכל בגוונים בהירים כמו בשונטל» · בחרה אפשרות ב):
+   סרגל בהיר קבוע בצד ימין — שם, מסעדות, חיפוש, לשוניות אחת מתחת לשנייה. פאסטל: שמנת ולילך. רק מראה — בלי שינוי בתוכן. ===== */
+:root[data-rest="pas"]{--accent:#6E5A96;--accent-soft:#EEE9F5;--accent-ink:#4A3F5E;--ga:#e2d6c4;--gb:#a596bf}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"])[data-rest="pas"]{--accent:#B9A8DE;--accent-soft:#2E2742;--accent-ink:#D6CBEF}}
+:root[data-theme="dark"][data-rest="pas"]{--accent:#B9A8DE;--accent-soft:#2E2742;--accent-ink:#D6CBEF}
+:root{--sbw:226px;--sbbg:linear-gradient(180deg,rgba(249,251,252,.97) 0%,rgba(228,234,239,.97) 60%,rgba(215,224,231,.97) 100%);--sbink:#25292c;--sbline:rgba(85,96,109,.14)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sbbg:var(--surface);--sbink:var(--ink);--sbline:var(--line)}}
+:root[data-theme="dark"]{--sbbg:var(--surface);--sbink:var(--ink);--sbline:var(--line)}
+header.top{background:var(--sbbg)!important;box-shadow:-10px 0 34px rgba(85,96,109,.10)!important;border-bottom:1px solid var(--sbline)!important}
+header.top h1{color:var(--sbink)!important}
+header.top .stamp{color:var(--muted)!important}
+header.top .themebtn{background:rgba(255,255,255,.45)!important;border:1px solid rgba(116,136,158,.3)!important;color:var(--sbink)!important}
+.restbar{background:transparent!important;border-color:transparent!important}
+.restbar button{background:rgba(255,255,255,.45)!important;border:1px solid rgba(116,136,158,.28)!important;color:var(--sbink)!important;box-shadow:none!important}
+.restbar button:hover{background:var(--accent-soft)!important}
+.restbar button[aria-pressed="true"],nav.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--ga,#e2d6c4),var(--gb,color-mix(in srgb,var(--accent) 55%,#fff)))!important;color:#1d2024!important;border-color:transparent!important;font-weight:700!important;box-shadow:0 6px 18px rgba(131,149,170,.28),inset 0 1px 0 rgba(255,255,255,.6)!important}
+.tabsbar{background:transparent!important;border-bottom:none!important}
+nav.tabs button{color:var(--sbink)!important}
+nav.tabs button:hover{background:var(--accent-soft)!important}
+@media (min-width:900px){
+  body{padding-right:var(--sbw)}
+  header.top{position:fixed!important;top:0;right:0;bottom:0;width:var(--sbw);overflow-y:auto;border-bottom:none!important;border-left:1px solid var(--sbline)!important;display:flex;flex-direction:column}
+  header.top .topin{padding:16px 12px 8px!important;max-width:none}
+  header.top .brand{flex-direction:column;align-items:flex-start;gap:4px;border-bottom:1px solid var(--sbline);padding-bottom:10px}
+  header.top .themebtn{margin-inline-start:0;margin-top:4px}
+  .restbar{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;width:auto!important;gap:5px;margin-top:10px!important;padding:0!important}
+  .restbar button{padding:4px 10px!important;font-size:13.5px!important;border-radius:999px!important}
+  .tabsbar{padding:0 10px 16px}
+  .tabsbar{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  .tabsbar .jump{width:100%;margin:6px 0 10px!important;padding:0!important;max-width:none}
+  .tabsbar .jumpres{inset-inline-start:0!important;min-width:100%}
+  .tabsbar .jump input{width:100%;box-sizing:border-box}
+  .tabsbar nav.tabs{flex-direction:column;gap:3px!important;padding:0!important;max-width:none;margin:0;overflow:visible}
+  nav.tabs button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:start;border-radius:9px!important;padding:9px 12px!important;white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -1601,7 +1637,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-1';
+var PK_VER='20261220-2';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
