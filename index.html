@@ -1637,7 +1637,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-2';
+var PK_VER='20261220-3';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2005,7 +2005,10 @@ var DONE_HE={f101:'חסר טופס 101',left:'לברר אם עזב',docs:'חסר
 window.__pkMarks={get:function(i){return MARKS[i]?JSON.parse(JSON.stringify(MARKS[i])):null;},put:function(i,o){ if(o)MARKS[i]=o; else delete MARKS[i]; PEND[i]=1; DIRTY=true; save(); render(); }};
 var SHIFT_HE={'':'מחתים/ה בשיפט',none:'לא אמור/ה להחתים בשיפט (תקין)',missing:'חסר/ה בשיפט — טעות לטיפול'};
 /* 26.10.2026: הכפתור «סמן/בטל לא פעיל» בטבלת העובדים קורא לפונקציה הזו מבחוץ — קודם היא לא הייתה זמינה והכפתור לא עבד */
-window.toggleInactiveById=function(eid){eid=+eid;var m=mk(eid);m.status=(m.status==='לא פעיל'?'':'לא פעיל');touch(eid);save();render();};
+/* 20.12.2026 (איילת: «תן אפשרות לתמיד להחזיר עובדים שעזבו ולראות את הפרטים שלהם»): לא פעיל/ה — גם «עזב» מהנתונים — חוזר/ת לפעיל בסימון «פעיל» (גובר על הנתונים). */
+function isOffById(eid){var x=V().filter(function(y){return +y.id===+eid;})[0];return !!x&&x.state!=='פעיל';}
+window.toggleInactiveById=function(eid){eid=+eid;var off=isOffById(eid);var m=mk(eid);m.status=off?'פעיל':'לא פעיל';stamp(m,'status');touch(eid);save();render();};
+window.restoreById=function(eid){eid=+eid;var x=V().filter(function(y){return +y.id===eid;})[0];if(!confirm('להחזיר לעבודה את '+((x&&x.name)||'העובד/ת')+'?'))return;var m=mk(eid);m.status='פעיל';stamp(m,'status');touch(eid);save();render();};
 function nMarks(){return Object.keys(MARKS).filter(function(k){var m=MARKS[k];
   return m&&Object.keys(m).some(function(f){return f!=='u'&&m[f]!==''&&m[f]!==false&&m[f]!=null&&!(Array.isArray(m[f])&&!m[f].length);});}).length;}
 function savebar(){var n=nMarks(),bar=document.getElementById('savebar');
@@ -2988,7 +2991,8 @@ var COLS_OFF=[
  ['months','ותק',function(e){return e.months!=null?'<span class="n">'+e.months+' ח׳</span>':'—';}],
  ['status','מצב',function(e){return e.status==='עזב'?'<span class="pill p-idle">עזב</span>':'<span class="pill p-crit">לא פעיל</span>';}],
  ['left_last','משמרת אחרונה',function(e){return '<span class="n">'+esc(e.left_last||'—')+'</span>';}],
- ['left_detail','פירוט',function(e){return '<span class="sub">'+esc(e.left_detail||e.note||'אין תלוש '+SLIP_HE+' ולא החתים ב'+ATT_HE)+'</span>';}]
+ ['left_detail','פירוט',function(e){return '<span class="sub">'+esc(e.left_detail||e.note||'אין תלוש '+SLIP_HE+' ולא החתים ב'+ATT_HE)+'</span>';}],
+ ['restore','',function(e){return '<button type="button" class="btn" title="פרטי העובד/ת — לחיצה על השורה" onclick="restoreById('+e.id+');event.stopPropagation();" style="white-space:nowrap">↩ להחזיר לעבודה</button>';}]
 ];
 function tableRows(){
   var A=V();
@@ -4022,7 +4026,7 @@ function open(id){
     return '';
   }
   var _shBtn='';
-  var h='<div class="statusline">'+pState(e)+'<button class="pill" id="btnToggleActive" type="button" style="cursor:pointer;border:1px solid #bbb;background:#fff">'+(e.state==='לא פעיל'?'↩ החזר לפעיל':'➖ סמן כלא פעיל')+'</button>'+pFlags(e)+
+  var h='<div class="statusline">'+pState(e)+'<button class="pill" id="btnToggleActive" type="button" style="cursor:pointer;border:1px solid #bbb;background:#fff">'+(e.state==='לא פעיל'?'↩ להחזיר לעבודה':'➖ סמן כלא פעיל')+'</button>'+pFlags(e)+
     /* 18.11.2026 (איילת: «איך מעדכנים שהעובדת הזאת תקינה למרות שיש חוסרים») — «✓ תקין» גם בכרטיס, לא רק ברשימת «לטיפול» */
     (e.todo?'<span class="pill p-warn" title="'+esc(e.why||'')+'">לטיפול: '+esc(e.todo)+'</span><button class="pill" id="btnCardOk" type="button" data-kind="'+esc(e.todo)+'" style="cursor:pointer;border:1px solid var(--ok,#2e7d32);background:#fff;color:var(--ok,#2e7d32);font-weight:700">✓ תקין — לסמן טופל</button>':'')+
     (e.ext?'':'<span class="pill '+(e.s101==='יש'?'p-ok':'p-crit')+'">טופס 101 '+(e.s101==='יש'?'✓':'חסר')+'</span>')+
@@ -4209,7 +4213,7 @@ function open(id){
 function wire(id){
   function el(x){return document.getElementById(x);}
   function on(x,ev,fn){var n=el(x); if(n)n.addEventListener(ev,fn);}
-  function apply(fn){fn(mk(id));touch(id);JUSTSAVED=Date.now();save();render();open(id);} function toggleInactiveById(eid){eid=+eid;var m=mk(eid);m.status=(m.status==='לא פעיל'?'':'לא פעיל');touch(eid);save();render();}
+  function apply(fn){fn(mk(id));touch(id);JUSTSAVED=Date.now();save();render();open(id);} /* 20.12.2026 (איילת: «תן אפשרות לתמיד להחזיר עובדים שעזבו ולראות את הפרטים שלהם»): עובד/ת לא פעיל/ה — גם «עזב» מהנתונים — חוזר/ת לפעיל בסימון «פעיל» (גובר על הנתונים). */
   on('mPens','change',function(){apply(function(m){m.pension=el('mPens').value;});});
   on('mIntern','change',function(){apply(function(m){m.intern=el('mIntern').checked;});});
   on('mGlobal','change',function(){apply(function(m){m.global=el('mGlobal').checked;});});
@@ -4285,7 +4289,7 @@ function wire(id){
     apply(function(m){m.status=v; stamp(m,'status');});});   on('btnCardOk','click',function(){ var kind=this.dataset.kind, dk=kind==='חסר טופס 101'?'f101':(kind==='לברר אם עזב'?'left':(kind==='חסרים מסמכים'?'docs':(kind==='נדחה עד גיל'?'age':'pens')));
     if(!confirm('לסמן «טופל» — '+kind+'?\n\nהעובד/ת יירד/תרד מרשימת «לטיפול». אפשר לבטל ב«סימונים והגדרות».'))return;
     apply(function(m){ m.done=m.done||{}; m.done[dk]=true; stamp(m,'done_'+dk); }); });
-  on('btnToggleActive','click',function(){var cur=(MARKS[id]||{}).status; if(!confirm(cur==='לא פעיל'?'להחזיר לפעיל?':'לסמן כלא פעיל?'))return; apply(function(m){m.status=(m.status==='לא פעיל'?'':'לא פעיל'); stamp(m,'status');});});
+  on('btnToggleActive','click',function(){var off=isOffById(id); if(!confirm(off?'להחזיר לעבודה (פעיל)?':'לסמן כלא פעיל?'))return; apply(function(m){m.status=off?'פעיל':'לא פעיל'; stamp(m,'status');});});
   on('mDept','change',function(){apply(function(m){m.dept=el('mDept').value;});});
   on('mShift','change',function(){var v=el('mShift').value, cur=(MARKS[id]||{}).shift||'', why='';
     if(v==='none'){ why=prompt('למה הוא/היא לא אמור/ה להחתים בשיפט? (למשל: בעלים, עובד חוץ, גלובלי)',(MARKS[id]||{}).shift_why||''); if(why==null||!why.trim()){ el('mShift').value=cur; if(why!=null)alert('צריך לכתוב סיבה קצרה'); return; } }
