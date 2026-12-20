@@ -1638,7 +1638,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-6';
+var PK_VER='20261220-7';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -3276,6 +3276,7 @@ function renderCmp(){
       } else acts+='<span class="cmptag '+(st==='no'?'':'ok')+'" title="'+esc(fx?d.line||'':d.form||'')+'">'+(st==='sent'?'✓ '+w+' נשלח':st==='ok'?'✓ '+w+' אושר':w+': לא לשלוח')+'</span>'; });
     if(e.ghost)acts='<span class="cmptag warn" title="אין לה/לו כרטיס בפנקס — טופס 101 עוד לא נקלט">עוד לא בפנקס</span>';
     h+='<tr data-cid="'+e.id+'"><td class="cmpn">'+(e.ghost?'<b>'+esc(e.name)+'</b>':'<a href="#" data-copen="'+e.id+'">'+esc(e.name)+'</a>')+
+      '<span class="cmps">'+(e.start?'החל '+esc(fmtD(e.start)):'אין תאריך תחילת עבודה')+'</span>'+ /* 20.12.2026 איילת: «בחוזים תרשום תחילת עבודה» */
       (x?'<span class="cmps">'+n2(x.h)+' שעות · ברוטו '+n2(x.g)+'</span>':'')+
       (r.extra?'<span class="cmps ex">★ '+esc(r.extra)+'</span>':'')+'<button class="cmpx" type="button" data-cset="extra" data-eid="'+e.id+'">'+(r.extra?'✎ הסדר':'＋ הסדר מיוחד')+'</button></td>'+
       '<td><select class="cmpdep'+(r.man.d?' man':'')+'" data-cset="dept" data-eid="'+e.id+'"'+(e.ghost?' disabled':'')+'>'+(r.dept?'':'<option value="">— לבחור —</option>')+
