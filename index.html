@@ -1638,7 +1638,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-7';
+var PK_VER='20261220-8';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -3173,7 +3173,7 @@ function cmpOf(e){
   var FM={'מלצרות':'הסכם מלצר/ברמן','מטבח':'הסכם טבח','דלפק':'הסכם עובד דלפק','אירוח':'הסכם מארח/ת','ראנר':'הסכם ראנר','אחמ"ש':'הסכם אחמ"ש',"צ'קר":'הסכם צ׳קר'};
   R.form=FM[dept]?FM[dept]+': '+R.b.t+' · הבראה '+R.h.t+' · נסיעות '+R.t.t:(dept?'חוזה אישי — בלי השוואה':'');
   R.p={t:'לפי החוק',ok:x?!x.np:null,s:x?(x.p?n2(x.p)+' ₪':(x.np?'אין':'עוד לא')):''};
-  var co=ctrOf(e); R.c=co.st==='no'?(/^נשלח/.test(co.txt)?'wait':'no'):co.st;
+  var co=ctrOf(e); R.ctxt=co.txt||''; R.c=co.st==='no'?(/^נשלח/.test(co.txt)?'wait':'no'):co.st;
   if((R.c==='no'||R.c==='unk')&&x&&(x.c==='wait'||x.c==='yes'))R.c=x.c;   /* ההתאמה לבטר צ׳אנס מבדיקת התלושים (לפי שם בתלוש) */
   R.wrong=!!(x&&x.cf&&((dept==='אחמ"ש'&&/מלצר/.test(x.cf))||(dept==='אירוח'&&/מלצר/.test(x.cf))||(dept==='מלצרות'&&/מארח/.test(x.cf))));
   R.bad=[R.b,R.h,R.t,R.p].filter(function(z){return z.ok===false;}).length+(R.c==='no'||R.c==='wait'?1:0)+(R.wrong?1:0)+(R.b.need?1:0)+(R.b.ask?1:0);
@@ -3183,7 +3183,7 @@ function cmpOf(e){
   R.tali=TL.filter(function(t){return (t.data||{}).type!=='agree';}); R.fix=R.tali.filter(function(t){return (t.data||{}).type==='fix';});
   R.needT=!R.agreed&&R.tali.some(W); R.toSend=R.agreed&&R.fix.some(W);
   R.tosign=(window.PK?PK.byEmp(e.id):[]).filter(function(f){return f.dtype==='חוזה לחתימה';})[0]||null;   /* איילת 11.11.2026: «תרשום חוזה לחתימה מצורף» */
-  R.slip=(window.PK?PK.byEmp(e.id):[]).filter(function(f){return f.dtype==='תלוש שכר';}).sort(function(a,b){return String(b.created_at).localeCompare(String(a.created_at));})[0]||null;
+  R.slip=window.PK?slipFile(e.id):null;
   return R;
 }
 function cmpCell(z,k,eid,man){
@@ -3232,14 +3232,15 @@ function cmpRows(){
 }
 function renderCmp(){
   var src=cmpSrc(), A=cmpRows(); if(!CMPF)CMPF=isTali()?'noc':'all';   /* טלי נכנסת ישר ל«בלי חוזה חתום» */
-  var cnt={all:A.length,noc:0,diff:0,ok:0,tali:0,ready:0,nocx:0};
-  A.forEach(function(o){ var r=o.r; if(r.c==='no'||r.c==='wait'||r.wrong||r.needT)cnt.noc++; if(r.c==='no'||r.c==='wait'||r.wrong)cnt.nocx++; if([r.b,r.h,r.t,r.p].some(function(z){return z.ok===false;})||r.b.need||r.b.ask)cnt.diff++; if(!r.bad)cnt.ok++;
+  var cnt={all:A.length,noc:0,diff:0,ok:0,tali:0,ready:0,nocx:0,unk:0}, HASC={yes:1,mgr:1,none:1};
+  A.forEach(function(o){ var r=o.r; if(r.c==='no'||r.c==='wait'||r.wrong||r.needT)cnt.noc++; if(r.c==='no'||r.c==='wait'||r.wrong)cnt.nocx++; if([r.b,r.h,r.t,r.p].some(function(z){return z.ok===false;})||r.b.need||r.b.ask)cnt.diff++; if(src?!r.bad:HASC[r.c])cnt.ok++; if(r.c==='unk')cnt.unk++;
     if(r.needT)cnt.tali++; if(r.toSend)cnt.ready++; });
   var q=CMPQ.trim(), L=A.filter(function(o){ var r=o.r;
-    if(CMPD&&r.dept!==CMPD)return false; if(q&&String(o.e.name).indexOf(q)<0)return false;
+    if(CMPD&&(src?r.dept:String(o.e.dept||''))!==CMPD)return false; if(q&&String(o.e.name).indexOf(q)<0)return false;
     if(CMPF==='noc')return r.c==='no'||r.c==='wait'||r.wrong||r.needT;
     if(CMPF==='diff')return [r.b,r.h,r.t,r.p].some(function(z){return z.ok===false;})||!!r.b.need||!!r.b.ask;
-    if(CMPF==='ok')return !r.bad;
+    if(CMPF==='ok')return src?!r.bad:!!HASC[r.c];
+    if(CMPF==='unk')return r.c==='unk';
     if(CMPF==='ready')return r.toSend;
     if(CMPF==='tali')return r.needT;
     return true; });
@@ -3254,12 +3255,13 @@ function renderCmp(){
   function chipNoc(){ var ta=cnt.noc-cnt.nocx; return '<button type="button" class="cmpchip'+(CMPF==='noc'?' on':'')+'" data-cf="noc">בלי חוזה חתום <b>'+cnt.nocx+'</b>'+(ta?' · לאישור טלי <b>'+ta+'</b>':'')+'</button>'; }
   /* איילת 11.11.2026: «לא טוב פה 2 לשוניות — שהאישור של טלי יהיה בלשונית הראשית של בלי חוזה חתום. טלי לא תבין מה לעשות» */
   var h='<div class="cmp">'+(T&&cnt.noc?'<div class="cmptali"><b>טלי — מה לעשות:</b> בלשונית «בלי חוזה חתום» עוברים על כל עובד: בודקים שהמחלקה, השכר, ההבראה והנסיעות בשורה נכונים (אם לא — לוחצים על הערך ומתקנים), ולוחצים <b>«✓ ההסכם נכון»</b>. אחרי זה קלוד שולח לעובד את החוזה בבטר צ׳אנס.</div>':'')+
-    '<div class="cmpbar">'+chip('all','הכול')+chipNoc()+chip('diff','תלוש לא לפי החוזה')+chip('ready','תיקון תלוש — לשליחה')+chip('ok','תקין')+
+    '<div class="cmpbar">'+chip('all','הכול')+chipNoc()+(src?chip('diff','תלוש לא לפי החוזה')+chip('ready','תיקון תלוש — לשליחה'):'')+chip('ok',src?'תקין':'יש חוזה')+(!src&&cnt.unk?chip('unk','עוד לא נבדק'):'')+
     (isOwn()&&cnt.ready?'<button type="button" class="tlb done" data-fixcopy="1" title="טקסט אחד לחשבת עם כל תיקוני התלוש שההסכם שלהם אושר">📋 בקשת תיקון תלושים ('+cnt.ready+')</button>':'')+
     '<span class="cmpsp"></span><input type="search" class="cmpq" placeholder="חיפוש שם" value="'+esc(CMPQ)+'">'+
-    '<select class="cmpd"><option value="">כל המחלקות</option>'+CMP_DEPTS.map(function(d){return '<option'+(d===CMPD?' selected':'')+'>'+esc(d)+'</option>';}).join('')+'</select></div>'+
+    '<select class="cmpd"><option value="">כל המחלקות</option>'+(src?CMP_DEPTS:A.map(function(o){return String(o.e.dept||'');}).filter(function(d,i,X){return d&&X.indexOf(d)===i;}).sort(function(a,c){return a.localeCompare(c,'he');})).map(function(d){return '<option'+(d===CMPD?' selected':'')+'>'+esc(d)+'</option>';}).join('')+'</select></div>'+
     deptTermsHtml()+'<p class="cmpsrc">'+(src?'התלושים: <b>'+esc((src.data||{}).src||'')+'</b> · ירוק = לפי החוזה · אדום = מה יצא בתלוש · מחלקה ותעריף — לוחצים ומשנים':'⏳ עוד אין השוואה לתלושים במסעדה הזו — מוצג רק מצב החוזה.')+'</p>'+
-    '<div class="cmpwrap"><table class="cmptab"><thead><tr><th data-cs="n">עובד</th><th data-cs="d">מחלקה</th><th data-cs="c">חוזה</th><th>שכר בסיס</th><th>הבראה</th><th>נסיעות</th><th>פנסיה</th><th data-cs="x">מצב</th><th></th></tr></thead><tbody>';
+    '<div class="cmpwrap"><table class="cmptab"><thead><tr><th data-cs="n">עובד</th><th data-cs="d">מחלקה</th><th data-cs="c">חוזה</th>'+(src?'<th>שכר בסיס</th><th>הבראה</th><th>נסיעות</th><th>פנסיה</th><th data-cs="x">מצב</th>':'')+'<th></th></tr></thead><tbody>';
+  /* 20.12.2026 (איילת: «מה צריך לתקן? יש פה המון מידע שגוי»): במסעדה בלי השוואה לתלושים (פאסטל, אריאלה) — לא מציגים את תנאי ההסכם של אסא ו«אין תלוש»; רק מחלקה, חוזה ומה חסר במילים */
   L.forEach(function(o){ var e=o.e, r=o.r, x=r.x, cs=CS[r.c]||['',''];
     var acts='';
     if(r.slip)acts+='<button class="tlb" type="button" data-cslip="'+e.id+'">👁 תלוש</button>';
@@ -3278,13 +3280,14 @@ function renderCmp(){
     h+='<tr data-cid="'+e.id+'"><td class="cmpn">'+(e.ghost?'<b>'+esc(e.name)+'</b>':'<a href="#" data-copen="'+e.id+'">'+esc(e.name)+'</a>')+
       '<span class="cmps">'+(e.start?'החל '+esc(fmtD(e.start)):'אין תאריך תחילת עבודה')+'</span>'+ /* 20.12.2026 איילת: «בחוזים תרשום תחילת עבודה» */
       (x?'<span class="cmps">'+n2(x.h)+' שעות · ברוטו '+n2(x.g)+'</span>':'')+
-      (r.extra?'<span class="cmps ex">★ '+esc(r.extra)+'</span>':'')+'<button class="cmpx" type="button" data-cset="extra" data-eid="'+e.id+'">'+(r.extra?'✎ הסדר':'＋ הסדר מיוחד')+'</button></td>'+
-      '<td><select class="cmpdep'+(r.man.d?' man':'')+'" data-cset="dept" data-eid="'+e.id+'"'+(e.ghost?' disabled':'')+'>'+(r.dept?'':'<option value="">— לבחור —</option>')+
-        CMP_DEPTS.map(function(d){return '<option'+(d===r.dept?' selected':'')+'>'+esc(d)+'</option>';}).join('')+'</select>'+(r.form?'<span class="cmps cmpform">'+esc(r.form)+'</span>':'')+(r.man.d?'<span class="cmps ex">סומן ידנית</span>':'')+'</td>'+
-      '<td><span class="dchip '+cs[1]+'">'+cs[0]+'</span>'+(x&&x.cf?'<span class="cmps">'+esc(x.cf)+'</span>':'')+(r.wrong?'<span class="cmps bad">✗ לא ההסכם של המחלקה</span>':'')+(r.tosign?'<button class="cmpx" type="button" data-cdoc="'+esc(r.tosign.id)+'">📎 חוזה לחתימה מצורף</button>':'')+cmpCtrMark(e,r)+'</td>'+
-      cmpCell(r.b,'b',e.id,r.man.r)+cmpCell(r.h,'h',e.id)+cmpCell(r.t,'t',e.id)+cmpCell(r.p,'p',e.id)+
-      '<td>'+(r.bad?'<span class="dchip no">'+r.bad+' לתקן</span>':'<span class="dchip ok">תקין</span>')+'</td><td class="cmpa">'+acts+'</td></tr>'; });
-  if(!L.length)h+='<tr><td colspan="9" class="cmpempty">אין עובדים בסינון הזה</td></tr>';
+      (r.extra?'<span class="cmps ex">★ '+esc(r.extra)+'</span>':'')+(src||r.extra?'<button class="cmpx" type="button" data-cset="extra" data-eid="'+e.id+'">'+(r.extra?'✎ הסדר':'＋ הסדר מיוחד')+'</button>':'')+'</td>'+
+      (!src?'<td>'+esc(e.dept||'—')+'</td>':'<td><select class="cmpdep'+(r.man.d?' man':'')+'" data-cset="dept" data-eid="'+e.id+'"'+(e.ghost?' disabled':'')+'>'+(r.dept?'':'<option value="">— לבחור —</option>')+
+        CMP_DEPTS.map(function(d){return '<option'+(d===r.dept?' selected':'')+'>'+esc(d)+'</option>';}).join('')+'</select>'+(src&&r.form?'<span class="cmps cmpform">'+esc(r.form)+'</span>':'')+(r.man.d?'<span class="cmps ex">סומן ידנית</span>':'')+'</td>')+
+      '<td><span class="dchip '+cs[1]+'">'+(!src&&r.c==='no'?'✗ אין אצלנו עותק חתום':cs[0])+'</span>'+(x&&x.cf?'<span class="cmps">'+esc(x.cf)+'</span>':'')+(!src&&r.ctxt&&r.c!=='no'&&r.c!=='unk'?'<span class="cmps">'+esc(r.ctxt)+'</span>':'')+(r.wrong?'<span class="cmps bad">✗ לא ההסכם של המחלקה</span>':'')+(r.tosign?'<button class="cmpx" type="button" data-cdoc="'+esc(r.tosign.id)+'">📎 חוזה לחתימה מצורף</button>':'')+cmpCtrMark(e,r)+'</td>'+
+      (src?cmpCell(r.b,'b',e.id,r.man.r)+cmpCell(r.h,'h',e.id)+cmpCell(r.t,'t',e.id)+cmpCell(r.p,'p',e.id)+
+      '<td>'+(r.bad?'<span class="dchip no">'+r.bad+' לתקן</span>':'<span class="dchip ok">תקין</span>')+'</td>'
+      :'')+'<td class="cmpa">'+acts+'</td></tr>'; });
+  if(!L.length)h+='<tr><td colspan="'+(src?9:4)+'" class="cmpempty">אין עובדים בסינון הזה</td></tr>';
   return h+'</tbody></table></div></div>';
 }
 function isOwn(){ return !!(window.PK&&PK.me&&(PK.me.owner||PK.me.name==='איילת')); }
@@ -3327,7 +3330,7 @@ document.addEventListener('click',function(ev){ var t=ev.target; if(!t.closest||
     if(v2&&!confirm(e2.name+': '+(v2==='ok'?'התעריף בתלוש גבוה מההסכם — זו העלאה תקינה?':'לסמן שצריך חוזה מעודכן?')))return; cmpSet(e2.id,'craise',v2); return; }
   b=t.closest('[data-ctpl]'); if(b){ PK.open({path:PK.rc(REST)+'/templates/'+b.dataset.ctpl+'.pdf',name:'הסכם ריק — '+b.dataset.tn+'.pdf',mime:'application/pdf'}); return; }
   b=t.closest('[data-cdoc]'); if(b){ var fd=(PK.files()||[]).filter(function(f){return String(f.id)===b.dataset.cdoc;})[0]; if(fd)PK.open(fd); return; }
-  b=t.closest('[data-cslip]'); if(b){ var f=(PK.byEmp(+b.dataset.cslip)||[]).filter(function(f){return f.dtype==='תלוש שכר';}).sort(function(a,c){return String(c.created_at).localeCompare(String(a.created_at));})[0]; if(f)PK.open(f); return; }
+  b=t.closest('[data-cslip]'); if(b){ var f=slipFile(+b.dataset.cslip); if(f)PK.open(f); return; }
   b=t.closest('[data-tid2]'); if(b){ ev.stopPropagation(); var x=PK.items().filter(function(y){return y.id===b.dataset.tid2;})[0]; if(!x)return; var d=x.data||{};
     if(!isTali()){ alert('רק טלי יכולה לאשר'); return; }
     if(!confirm('לאשר?\n\n'+x.emp+' — '+(d.type==='fix'?'תיקון לתלוש: '+d.line:(d.form||'')+(d.rate!=null&&!d.fixed?' · '+d.rate:''))+'\n\nאחרי האישור קלוד ישלח.'))return;
@@ -3341,7 +3344,8 @@ document.addEventListener('click',function(ev){ var t=ev.target; if(!t.closest||
 
 /* «אם אני אעמוד על התלוש — ייפתח חלון צף» (איילת 11.11.2026): ריחוף על «👁 תלוש» מציג את התלוש בחלון צף; לחיצה פותחת בלשונית. */
 var SLIPURL={}, slipPvT=0, slipPvHide=0;
-function slipFile(eid){ return (PK.byEmp(eid)||[]).filter(function(f){return f.dtype==='תלוש שכר';}).sort(function(a,c){return String(c.created_at).localeCompare(String(a.created_at));})[0]||null; }
+function slipMk(f){ var q=String((f.meta||{}).month||f.source||'').match(/(\d{1,2})[.\/](\d{4})/); return (q?q[2]+'-'+('0'+q[1]).slice(-2):String(f.created_at||'').slice(0,7))+'|'+String(f.created_at||''); }
+function slipFile(eid){ return (PK.byEmp(eid)||[]).filter(function(f){return f.dtype==='תלוש שכר';}).sort(function(a,c){return slipMk(c).localeCompare(slipMk(a));})[0]||null; }   /* 20.12.2026: שני חודשים בכרטיס — האחרון = לפי חודש התלוש */
 function slipPv(){ var d=document.getElementById('slipPv'); if(!d){ d=document.createElement('div'); d.id='slipPv'; d.className='slippv'; d.innerHTML='<div class="slippvh"><b></b><button type="button" aria-label="סגירה">✕</button></div><iframe title="תלוש"></iframe>';
     document.body.appendChild(d); d.querySelector('button').onclick=function(){ d.hidden=true; };
     d.addEventListener('mouseenter',function(){ clearTimeout(slipPvHide); }); d.addEventListener('mouseleave',function(){ slipPvHide=setTimeout(function(){ d.hidden=true; },300); }); } return d; }
