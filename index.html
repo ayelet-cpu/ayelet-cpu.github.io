@@ -1640,7 +1640,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-12';
+var PK_VER='20261220-13';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -4054,8 +4054,8 @@ function open(id){
   var e=eff(raw), m=MARKS[id]||{};
   /* 20.12.2026 (איילת: «בכל המסעדות אני לעולם לא אמלא כלום מפה… אל תתן לי למלא לבד», «כשפותחים אותו הוא סתם עמוס במידע מבולבל ומיותר»):
      אצל איילת הכרטיס בלי שדות למילוי — פנסיה בריבוע שבכותרת (כולל «בגיל פנסיה» או לא), מסמכים = רשימה + העלאה, «מחתים/ה בשיפט» בשורת המצב למעלה,
-     בלי «היסטוריית הפרשות» ובלי «סימונים והגדרות». אצל שאר המשתמשים (טלי, מנהלים) הכרטיס כמו שהיה. */
-  var OWN=isOwn();
+     בלי «היסטוריית הפרשות» ובלי «סימונים והגדרות». 20.12.2026 ערב (איילת: «כן, גם להם») — אותו כרטיס נקי גם לטלי ולמנהלים. */
+  var OWN=true;
   document.getElementById('dname').textContent=e.name;
   document.getElementById('dsub').innerHTML='<b class="dsw">'+esc([e.role&&e.role!==e.dept?e.role:'',e.dept].filter(Boolean).join(' · '))+
     (e.start?' · התחיל/ה '+esc(fmtD(e.start))+(e.months!=null?' · ותק '+e.months+' ח׳':''):' · <span style="color:var(--crit)">חסר תאריך התחלה</span>')+'</b>'+
@@ -4346,7 +4346,7 @@ function wire(id){
   on('btnToggleActive','click',function(){var off=isOffById(id); if(!confirm(off?'להחזיר לעבודה (פעיל)?':'לסמן כלא פעיל?'))return; apply(function(m){m.status=off?'פעיל':'לא פעיל'; stamp(m,'status');});});
   on('mDept','change',function(){apply(function(m){m.dept=el('mDept').value;});});
   on('mShift','change',function(){var v=el('mShift').value, cur=(MARKS[id]||{}).shift||'', why='';
-    if(v==='none'&&isOwn()){ if(!confirm('לסמן: לא מחתים/ה בשיפט?')){ el('mShift').value=cur; return; } why=(MARKS[id]||{}).shift_why||'לא מחתים/ה בשיפט'; }   /* 20.12.2026: אצל איילת בלי שאלת «למה» */
+    if(v==='none'){ if(!confirm('לסמן: לא מחתים/ה בשיפט?')){ el('mShift').value=cur; return; } why=(MARKS[id]||{}).shift_why||'לא מחתים/ה בשיפט'; }   /* 20.12.2026: אצל איילת בלי שאלת «למה» */
     else if(v==='none'){ why=prompt('למה הוא/היא לא אמור/ה להחתים בשיפט? (למשל: בעלים, עובד חוץ, גלובלי)',(MARKS[id]||{}).shift_why||''); if(why==null||!why.trim()){ el('mShift').value=cur; if(why!=null)alert('צריך לכתוב סיבה קצרה'); return; } }
     else if(!confirm('לסמן: '+SHIFT_HE[v]+'?')){ el('mShift').value=cur; return; }
     apply(function(m){m.shift=v; m.shift_why=v==='none'?why.trim():''; stamp(m,'shift');});});
