@@ -1640,7 +1640,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-13';
+var PK_VER='20261220-14';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2281,7 +2281,7 @@ function accAuto(r){ var nm=String(r.emp||'').replace(/\s+/g,' ').trim(); if(!nm
   if(/קוביות/.test(t)&&has('טופס קוביות'))return 'טופס קוביות בפנקס';
   return ''; }
 function accSec(){ var h=''; accItems().forEach(function(it){ var d=it.data, open=d.rows.map(function(r,i){return {r:r,i:i};}).filter(function(x){return !x.r.done&&!accAuto(x.r);}); if(!open.length)return;
-  h+='<section class="tlsec sev-crit"><header><span class="tlcnt">'+open.length+'</span><h2>'+(/^daily_/.test(it.id)?'':'קונפורטי ביקשו — ')+esc(d.title||'')+'</h2><span class="pnote">'+(/^daily_/.test(it.id)?'עודכן ':'מייל ')+esc(fmtD(d.date||''))+(d.rows.length>open.length?' · '+(d.rows.length-open.length)+' כבר טופלו':'')+'</span></header><div class="tlrows">'+
+  h+='<section class="tlsec sev-crit"><header><span class="tlcnt">'+open.length+'</span><h2>'+(/^(daily|verify)_/.test(it.id)?'':'קונפורטי ביקשו — ')+esc(d.title||'')+'</h2><span class="pnote">'+(/^(daily|verify)_/.test(it.id)?'עודכן ':'מייל ')+esc(fmtD(d.date||''))+(d.rows.length>open.length?' · '+(d.rows.length-open.length)+' כבר טופלו':'')+'</span></header><div class="tlrows">'+
     open.map(function(x){ return '<div class="tlrow"><div class="tln"><b>'+esc(x.r.emp||'')+'</b></div><div class="tlf"><b>'+esc(x.r.t||'')+'</b>'+(x.r.have?'<span class="dnote">'+esc(x.r.have)+'</span>':'')+'</div>'+
       '<div class="tla"><button class="tlb done" type="button" data-accdone="'+esc(it.id)+'|'+x.i+'">✓ טופל</button></div></div>'; }).join('')+'</div></section>'; }); return h; }
 document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('button[data-accdone]'); if(!b)return; ev.stopPropagation();
