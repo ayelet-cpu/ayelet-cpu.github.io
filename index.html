@@ -1638,7 +1638,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-9';
+var PK_VER='20261220-10';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2174,7 +2174,7 @@ function eff(e){
 function V(){return E.filter(function(e){return e.rest===REST;}).map(eff);}
 /* ---------- מסמכים בענן ---------- */
 function cloudFiles(id){return window.PK?PK.byEmp(id):[];}
-var CLOUD_DT=[[/101/,'טופס 101'],[/קוביות/,'טופס קוביות'],[/ניהול חשבון/,'אישור ניהול חשבון'],[/תיאום מס/,'תיאום מס'],[/תושבות/,'אישור תושבות'],
+var CLOUD_DT=[[/(^|[^0-9])101([^0-9]|$)/,'טופס 101'],[/קוביות/,'טופס קוביות'],[/ניהול חשבון/,'אישור ניהול חשבון'],[/תיאום מס/,'תיאום מס'],[/תושבות/,'אישור תושבות'],
   [/מילואים/,'אישור מילואים'],[/מחלה/,'אישור מחלה'],[/תעודת שחרור/,'תעודת שחרור'],[/תעודת עולה/,'תעודת עולה'],[/תיאום ביטוח/,'תיאום ביטוח']];
 function cloudDtype(x){ /* רק מסמכים שאין ספק לגבי הסוג שלהם. אישור קרן פעילה — לא אוטומטי (צריך אימות) */
   if(x.kind==='pension_form')return '';
@@ -2622,7 +2622,7 @@ function frnDocKinds(f){ var s=String(f.dtype||'')+' '+String(f.name||''), out=[
   if(/פוליס|ביטוח רפואי|ביטוח בריאות|ביטוח עובד זר/.test(s))return ['ins'];
   if(/היתר מומחה|היתר אישי/.test(String(f.dtype||'')))return ['permit'];   /* 26.11.2026 — היתר אישי של מומחה בכרטיס העובד */
   if(/ניהול חשבון|בעלות חשבון|אישור חשבון|חשבון בנק|bank account/i.test(s))return ['bank'];
-  if(/101/.test(s))out.push('f101');
+  if(/(^|[^0-9])101([^0-9]|$)/.test(s))out.push('f101');   /* 20.12.2026: «אשרה B1 (N10112757)» נספרה כטופס 101 בגלל המספר */
   if(/הסכם עבודה|חוזה \/ הסכם|חוזה עבודה/.test(s))out.push('contract');
   if(/אשר|ויזה|visa|רישיון שהייה|רישיון ישיבה|רישיון עבודה/i.test(s))out.push('visa');
   /* 20.12.2026: קובץ אחד שסוגו «ויזה ודרכון» (שני המסמכים יחד) נספר גם כדרכון — הוצג «חסר» למרות שהדרכון בפנים */
