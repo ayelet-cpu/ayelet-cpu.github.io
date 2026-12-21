@@ -1640,7 +1640,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261221-15';
+var PK_VER='20261221-16';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2976,7 +2976,7 @@ var COLS_OPT=[
  ['tz','ת״ז',function(e){return '<span class="n">'+esc(e.tz||'—')+'</span>';}],
  ['emp_no','מס׳ עובד',function(e){return '<span class="n">'+esc(e.emp_no||'—')+'</span>';}],
  ['role','תפקיד',function(e){return esc(rpShort(e.role)||'—');}],
- ['birth','תאריך לידה',function(e){return '<span class="n">'+esc(e.birth||'—')+'</span>'+(e.age_defer?'<div class="sub">עד גיל '+e.age_thr+'</div>':'');}],
+ ['birth','תאריך לידה',function(e){return '<span class="n">'+esc(e.birth||'—')+'</span>'+(e.birth_unv?'<div class="sub">לא מאומת</div>':'')+(e.age_defer?'<div class="sub">עד גיל '+e.age_thr+'</div>':'');}],
  ['gender','מין',function(e){return e.gender==='F'?'נקבה':(e.gender==='M'?'זכר':'<span class="sub">—</span>');}],
  ['addr','כתובת',function(e){return e.addr?esc(e.addr):'<span class="sub">—</span>';}],
  ['phone','טלפון',function(e){return e.phone?'<span class="n">'+esc(e.phone)+'</span>':'<span class="sub">—</span>';}],
@@ -4122,7 +4122,7 @@ function open(id){
   if(e.addr)P('כתובת',esc(e.addr));
   if(e.phone)P('טלפון',esc(e.phone));
   if(e.email)P('מייל',esc(e.email));
-  if(e.birth){ var _bd=isoD(e.birth), _ag=_bd?Math.floor((Date.now()-new Date(_bd+'T00:00:00'))/31557600000):null; P('תאריך לידה',esc(fmtD(_bd)||e.birth)+(_ag!=null&&_ag>=0&&_ag<100?' · גיל '+_ag:'')); }
+  if(e.birth){ var _bd=isoD(e.birth), _ag=_bd?Math.floor((Date.now()-new Date(_bd+'T00:00:00'))/31557600000):null; P('תאריך לידה',esc(fmtD(_bd)||e.birth)+(_ag!=null&&_ag>=0&&_ag<100?' · גיל '+_ag:'')+(e.birth_unv?' · <b>לא מאומת</b>':'')); }   /* 21.12.2026 איילת: «מה שלא מאומת — לסמן «לא מאומת» בכרטיס» (נקרא בעין מסריקה, אין מקור שני) */
   if(e.b101){ var _b=e.b101, _w=[];
     _w.push(_b.extra===1?'<b>יש הכנסה נוספת</b>'+(_b.taxreq?' · ביקש/ה תיאום מס':' — לבדוק תיאום מס'):_b.extra===0?'אין':'—');
     if(_b.second)_w.push('אצלנו: משרה נוספת');
