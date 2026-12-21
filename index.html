@@ -1640,7 +1640,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261220-14';
+var PK_VER='20261221-15';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -4254,6 +4254,17 @@ function open(id){
     return (X.length-b)+' מסמכים'+(b?' · '+b+' אישורים':'');})()+(e.missing.length?' · חסר: '+e.missing.join(', '):'')),OWN?docsBox(e,true):((hd?'<div class="mkpanel">'+hd+'</div>':'')+docsBox(e,true)+f101s));
   if(!OWN)(function(){ var dh=depHistBox(e); if(dh)h+=fold('dep','📊 היסטוריית הפרשות',esc(dh.hint),dh.body); })();
   h+='<div class="cardsec">'+notesByMonth(e)+'</div>';
+  /* 21.12.2026 (איילת: «כרטיס טלי והמנהלים: להחזיר את שלוש הפעולות שירדו — שינוי מחלקה, סוג העסקה, בקשת מסמכים») — רק למי שאינו איילת; כל שינוי עם שאלת אישור */
+  if(!isOwn()&&!e.ext)h+='<div class="cardsec mgract"><div class="mkpanel">'+
+      '<div class="fieldrow wide"><label for="mDept">מחלקה</label><select id="mDept">'+mkOpts(m.dept||'',e.dept,e.dept,DEPTS.map(function(v){return [v,v];}))+'</select></div>'+
+      '<div class="fieldrow wide"><label>סוג העסקה</label><div class="docgrid" style="flex:1 1 100%">'+
+        '<label><input type="checkbox" id="mIntern"'+(e.intern?' checked':'')+'>מתמחה</label>'+
+        '<label><input type="checkbox" id="mGlobal"'+(e.global?' checked':'')+'>גלובלי — לא מחתים</label>'+
+        '<label><input type="checkbox" id="mInvoice"'+(e.invoice?' checked':'')+'>בחשבונית</label>'+
+        '<label><input type="checkbox" id="mAgency"'+(e.agency?' checked':'')+'>חברת כוח אדם</label>'+
+      '</div></div>'+
+      (e.missing.length?'<div class="mkfoot"><button class="btn" id="mAsk" type="button">בקשת מסמכים</button></div>':'')+
+    '</div></div>';
   if(OWN){ if(mkOver||m.note)h+='<div class="cardsec ownmk">'+mkOver+(m.note?'<p class="hint" style="margin:6px 2px 0">הערה: '+esc(m.note)+'</p>':'')+'</div>'; }
   else h+=fold('set','⚙️ סימונים והגדרות',esc([m.note?'יש הערה':'',m.shift?SHIFT_HE[m.shift]:''].filter(Boolean).join(' · ')),hs);
   if(CARDF_ID!==id){CARDF={};CARDF_ID=id;}
@@ -4269,10 +4280,12 @@ function wire(id){
   function on(x,ev,fn){var n=el(x); if(n)n.addEventListener(ev,fn);}
   function apply(fn){fn(mk(id));touch(id);JUSTSAVED=Date.now();save();render();open(id);} /* 20.12.2026 (איילת: «תן אפשרות לתמיד להחזיר עובדים שעזבו ולראות את הפרטים שלהם»): עובד/ת לא פעיל/ה — גם «עזב» מהנתונים — חוזר/ת לפעיל בסימון «פעיל» (גובר על הנתונים). */
   on('mPens','change',function(){apply(function(m){m.pension=el('mPens').value;});});
-  on('mIntern','change',function(){apply(function(m){m.intern=el('mIntern').checked;});});
-  on('mGlobal','change',function(){apply(function(m){m.global=el('mGlobal').checked;});});
-  on('mInvoice','change',function(){apply(function(m){m.invoice=el('mInvoice').checked;if(m.invoice)m.agency=false;});});
-  on('mAgency','change',function(){apply(function(m){m.agency=el('mAgency').checked;if(m.agency)m.invoice=false;});});
+  function _nm(){ var r=E.filter(function(x){return x.id===id;})[0]; return r?r.name:''; }
+  function okBox(x,t){ var c=el(x).checked; if(confirm((c?'לסמן':'להסיר')+' «'+t+'» — '+_nm()+'?'))return true; el(x).checked=!c; return false; }   /* 21.12.2026: כל סימון בלחיצה — עם אישור */
+  on('mIntern','change',function(){ if(!okBox('mIntern','מתמחה'))return; apply(function(m){m.intern=el('mIntern').checked;});});
+  on('mGlobal','change',function(){ if(!okBox('mGlobal','גלובלי — לא מחתים'))return; apply(function(m){m.global=el('mGlobal').checked;});});
+  on('mInvoice','change',function(){ if(!okBox('mInvoice','בחשבונית'))return; apply(function(m){m.invoice=el('mInvoice').checked;if(m.invoice)m.agency=false;});});
+  on('mAgency','change',function(){ if(!okBox('mAgency','חברת כוח אדם'))return; apply(function(m){m.agency=el('mAgency').checked;if(m.agency)m.invoice=false;});});
   on('mOpened','change',function(){apply(function(m){m.opened=el('mOpened').checked;
     if(m.opened&&!m.opened_month){var d=new Date();m.opened_month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}});});
   on('mOpenedD','change',function(){apply(function(m){m.opened_date=el('mOpenedD').value; if(m.opened_date){m.opened=true;m.opened_month=m.opened_date.slice(0,7);}});});
@@ -4344,7 +4357,9 @@ function wire(id){
     if(!confirm('לסמן «טופל» — '+kind+'?\n\nהעובד/ת יירד/תרד מרשימת «לטיפול». אפשר לבטל ב«סימונים והגדרות».'))return;
     apply(function(m){ m.done=m.done||{}; m.done[dk]=true; stamp(m,'done_'+dk); }); });
   on('btnToggleActive','click',function(){var off=isOffById(id); if(!confirm(off?'להחזיר לעבודה (פעיל)?':'לסמן כלא פעיל?'))return; apply(function(m){m.status=off?'פעיל':'לא פעיל'; stamp(m,'status');});});
-  on('mDept','change',function(){apply(function(m){m.dept=el('mDept').value;});});
+  on('mDept','change',function(){ var v=el('mDept').value, cur=(MARKS[id]||{}).dept||'';
+    if(!confirm((v?'לשנות את המחלקה ל«'+v+'»':'להחזיר את המחלקה ל«לפי הנתונים»')+' — '+_nm()+'?')){ el('mDept').value=cur; return; }
+    apply(function(m){m.dept=v;});});
   on('mShift','change',function(){var v=el('mShift').value, cur=(MARKS[id]||{}).shift||'', why='';
     if(v==='none'){ if(!confirm('לסמן: לא מחתים/ה בשיפט?')){ el('mShift').value=cur; return; } why=(MARKS[id]||{}).shift_why||'לא מחתים/ה בשיפט'; }   /* 20.12.2026: אצל איילת בלי שאלת «למה» */
     else if(v==='none'){ why=prompt('למה הוא/היא לא אמור/ה להחתים בשיפט? (למשל: בעלים, עובד חוץ, גלובלי)',(MARKS[id]||{}).shift_why||''); if(why==null||!why.trim()){ el('mShift').value=cur; if(why!=null)alert('צריך לכתוב סיבה קצרה'); return; } }
