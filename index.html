@@ -1347,7 +1347,7 @@ nav.tabs button:hover{background:var(--accent-soft)!important}
 
   <div id="tableView" hidden>
     <div class="bar">
-      <input type="search" id="q" placeholder="חיפוש לפי שם, ת״ז או תפקיד…" aria-label="חיפוש">
+      <input type="search" id="q" placeholder="חיפוש לפי שם, ת״ז או תפקיד…" aria-label="חיפוש" name="pk-list-find" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')">
       <details class="colpick" id="colPick"><summary>עמודות <span id="colPickN"></span></summary>
         <div class="colpickin">
           <div class="colpickhd">בחרי אילו עמודות להציג<button type="button" class="rplink" id="colReset">ברירת מחדל</button></div>
@@ -1640,7 +1640,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261221-17';
+var PK_VER='20261221-18';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -3287,7 +3287,7 @@ function renderCmp(){
   var h='<div class="cmp">'+(T&&cnt.noc?'<div class="cmptali"><b>טלי — מה לעשות:</b> בלשונית «בלי חוזה חתום» עוברים על כל עובד: בודקים שהמחלקה, השכר, ההבראה והנסיעות בשורה נכונים (אם לא — לוחצים על הערך ומתקנים), ולוחצים <b>«✓ ההסכם נכון»</b>. אחרי זה קלוד שולח לעובד את החוזה בבטר צ׳אנס.</div>':'')+
     '<div class="cmpbar">'+chip('all','הכול')+chipNoc()+(src?chip('diff','תלוש לא לפי החוזה')+chip('ready','תיקון תלוש — לשליחה'):'')+chip('ok',src?'תקין':'יש חוזה')+(!src&&cnt.unk?chip('unk','עוד לא נבדק'):'')+
     (isOwn()&&cnt.ready?'<button type="button" class="tlb done" data-fixcopy="1" title="טקסט אחד לחשבת עם כל תיקוני התלוש שההסכם שלהם אושר">📋 בקשת תיקון תלושים ('+cnt.ready+')</button>':'')+
-    '<span class="cmpsp"></span><input type="search" class="cmpq" placeholder="חיפוש שם" value="'+esc(CMPQ)+'">'+
+    '<span class="cmpsp"></span><input type="search" class="cmpq" placeholder="חיפוש שם" value="'+esc(CMPQ)+'" name="pk-cmp-find" autocomplete="off" readonly onfocus="this.removeAttribute(\'readonly\')">'+
     '<select class="cmpd"><option value="">כל המחלקות</option>'+(src?CMP_DEPTS:A.map(function(o){return String(o.e.dept||'');}).filter(function(d,i,X){return d&&X.indexOf(d)===i;}).sort(function(a,c){return a.localeCompare(c,'he');})).map(function(d){return '<option'+(d===CMPD?' selected':'')+'>'+esc(d)+'</option>';}).join('')+'</select></div>'+
     deptTermsHtml()+'<p class="cmpsrc">'+(src?'התלושים: <b>'+esc((src.data||{}).src||'')+'</b> · ירוק = לפי החוזה · אדום = מה יצא בתלוש · מחלקה ותעריף — לוחצים ומשנים':'⏳ עוד אין השוואה לתלושים במסעדה הזו — מוצג רק מצב החוזה.')+'</p>'+
     '<div class="cmpwrap"><table class="cmptab"><thead><tr><th data-cs="n">עובד</th><th data-cs="d">מחלקה</th><th data-cs="c">חוזה</th>'+(src?'<th>שכר בסיס</th><th>הבראה</th><th>נסיעות</th><th>פנסיה</th><th data-cs="x">מצב</th>':'')+'<th></th></tr></thead><tbody>';
@@ -5254,7 +5254,7 @@ function renderNotes(){
     '<select id="nTopicF" aria-label="נושא"><option value="">כל הנושאים</option>'+nTopics(rest).map(function(t){return '<option value="'+esc(t)+'"'+(t===NTOPIC?' selected':'')+'>'+esc(t)+'</option>';}).join('')+'</select>'+
     '<select id="nToF" aria-label="מופנית ל"><option value="">מופנית ל: כולם</option>'+NTO.map(function(t){return '<option value="'+esc(t)+'"'+(t===NTOF?' selected':'')+'>מופנית ל'+esc(t)+'</option>';}).join('')+'<option value="__priv"'+(NTOF==='__priv'?' selected':'')+'>🔒 רק שלי (פרטיות)</option></select>'+
     '<label class="nchk"><input type="checkbox" id="nAllM"'+(NALLM?' checked':'')+'> מכל החודשים</label>'+
-    '<input type="search" id="nQ" placeholder="חיפוש בהערות…" value="'+esc(NQ)+'" aria-label="חיפוש">'+
+    '<input type="search" id="nQ" placeholder="חיפוש בהערות…" value="'+esc(NQ)+'" aria-label="חיפוש" name="pk-note-find" autocomplete="off" readonly onfocus="this.removeAttribute(\'readonly\')">'+
     '<button class="btn primary" id="nAdd" type="button">➕ הערה חדשה</button>'+
     (nCorrRest(rest)?'<button class="btn" id="nCorr" type="button" aria-pressed="'+(NCORR?'true':'false')+'" title="רק תיקוני השכר, מכל החודשים — להעתקה ולהדפסה">🔧 תיקוני שכר'+(function(){var c=nCorrList(rest,false).length;return c?' ('+c+' פתוחים)':'';})()+'</button>':'')+
     '<button class="btn" id="nSend" type="button" aria-pressed="'+(NSHOW?'true':'false')+'">📤 לשליחה לחשבת שכר</button>'+
