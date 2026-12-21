@@ -1640,7 +1640,7 @@ button.ps.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 
 <script>
 /* 14.11.2026 (איילת: «לא עלה»): הדפדפן שומר את הדף עד 10 דקות. בכל פתיחה בודקים אם יש גרסה חדשה יותר בשרת — ואם כן, טוענים אותה מיד. */
-var PK_VER='20261221-16';
+var PK_VER='20261221-17';
 (function(){ try{ fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var PK_VER='([^']+)'/); if(m&&m[1]!==PK_VER&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]+location.hash); } }).catch(function(){}); }catch(_){} })();
 (function(){
@@ -2294,18 +2294,29 @@ function renderTodo(){
   var ac=accSec(); if(ac){ any=true; h+=ac; }
   /* 12.11.2026: פנסיה ומסמכים — רק כמה מחכים, ולחיצה עוברת ללשונית (בלי רשימה כפולה). הפעולות (בקשת מסמכים / הערה לחשבת / טופל) — בשורה של העובד שם */
   function cn(k){ return A.filter(function(e){return e.todo===k;}).length; }
-  function gb(view,attr,cls,n,label){ return n?'<button type="button" class="ps '+cls+'" data-goview="'+view+'" '+attr+' title="לפתוח את הרשימה"><b>'+n+'</b>'+esc(label)+'</button>':''; }
+  function gb(view,attr,cls,n,label,rows){ if(!n)return '';
+    if(rows){ var id=attr.replace(/\W+/g,''); TLX_ROWS[id]={rows:rows,label:label,view:view,attr:attr};   /* איילת 21.12: «בלשונית לטיפול — רשימה אמיתית», לא כל הרשימה הארוכה */
+      return '<button type="button" class="ps '+cls+(TLX===id?' on':'')+'" data-tlx="'+id+'" aria-expanded="'+(TLX===id)+'" title="להציג כאן את העובדים"><b>'+n+'</b>'+esc(label)+'</button>'; }
+    return '<button type="button" class="ps '+cls+'" data-goview="'+view+'" '+attr+' title="לפתוח את הרשימה"><b>'+n+'</b>'+esc(label)+'</button>'; }
+  function tlxList(strip){ var x=TLX&&TLX_ROWS[TLX]; if(!x||strip.indexOf('data-tlx="'+TLX+'"')<0)return '';
+    return '<div class="tlrows tlx">'+x.rows.map(function(r){ var e=r.e;
+      return '<div class="tlrow"'+(e?' data-id="'+e.id+'" tabindex="0"':'')+'><div class="tln"><b>'+esc(r.name||(e&&e.name)||'')+'</b><em>'+esc((e&&e.dept)||'')+(e&&e.start?' · התחיל/ה '+esc(fmtD(e.start)):'')+'</em></div><div class="tlf"><b>'+esc(r.why||'')+'</b></div><div class="tla"></div></div>'; }).join('')+
+      '<button type="button" class="psall" data-goview="'+x.view+'" '+x.attr+'>לרשימה המלאה בלשונית ←</button></div>'; }
+  function lst(k,why){ return A.filter(function(e){return e.todo===k;}).sort(function(x,y){return String(x.start||'9999').localeCompare(String(y.start||'9999'));}).map(function(e){ return {e:e,why:typeof why==='function'?why(e):why}; }); }
   var MD=A.filter(function(e){return e.todo==='חסרים מסמכים';}), mdO=MD.filter(function(e){return (e.missing||[]).some(function(t){return t!=='טופס 101'&&PENS_DOCS.indexOf(t)<0;});}).length;
-  var sp=gb('pens','data-ptf="late"','crit',cn('פנסיה באיחור'),'פנסיה באיחור')+gb('pens','data-ptf="now"','warn',cn('לפתוח פנסיה'),'לפתוח פנסיה החודש')+
-         gb('pens','data-ptf="next"','warn',cn('פנסיה בחודש הבא'),'פנסיה בחודש הבא')+gb('pens','data-ptf="all"','idle',MD.filter(function(e){return (e.missing||[]).some(function(t){return PENS_DOCS.indexOf(t)>=0;});}).length,'חסרים מסמכי פנסיה');
+  var _pw=function(e){ return e.pmonth_he?'חודש פנסיה: '+e.pmonth_he:(e.why||''); };
+  var sp=gb('pens','data-ptf="late"','crit',cn('פנסיה באיחור'),'פנסיה באיחור',lst('פנסיה באיחור',_pw))+gb('pens','data-ptf="now"','warn',cn('לפתוח פנסיה'),'לפתוח פנסיה החודש',lst('לפתוח פנסיה',_pw))+
+         gb('pens','data-ptf="next"','warn',cn('פנסיה בחודש הבא'),'פנסיה בחודש הבא',lst('פנסיה בחודש הבא',_pw))+gb('pens','data-ptf="all"','idle',MD.filter(function(e){return (e.missing||[]).some(function(t){return PENS_DOCS.indexOf(t)>=0;});}).length,'חסרים מסמכי פנסיה');
   var fm=frnMissCount();
-  var sd=gb('docs','data-psfk="no101"','crit',cn('חסר טופס 101'),'חסר טופס 101')+gb('frn','data-frnv="docs"','crit',fm,'עובדים זרים — חסר 101 / אשרה / דרכון')+(kitData()?gb('docs','data-psfk="kit"','warn',kitRows().length,'קיט עובד — חסרים טפסים'):'')+gb('docs','data-psfk="other"','idle',mdO,'חסרים מסמכים אחרים');
-  if(sp){ any=true; h+='<section class="tlsec tlsum sev-warn"><header><h2>פנסיה</h2><span class="pnote">לחיצה פותחת את הרשימה בלשונית «פנסיה»</span></header><div class="pstrip">'+sp+'</div></section>'; }
+  var FRNL=frnMissRows().map(function(x){ return {e:x.r.e,name:x.r.name,why:'חסר: '+x.miss.join(', ')}; });
+  var OTHL=MD.filter(function(e){return (e.missing||[]).some(function(t){return t!=='טופס 101'&&PENS_DOCS.indexOf(t)<0;});}).map(function(e){ return {e:e,why:'חסר: '+e.missing.filter(function(t){return t!=='טופס 101'&&PENS_DOCS.indexOf(t)<0;}).join(', ')}; });
+  var sd=gb('docs','data-psfk="no101"','crit',cn('חסר טופס 101'),'חסר טופס 101',lst('חסר טופס 101',function(e){return e.why||'חסר טופס 101';}))+gb('frn','data-frnv="docs"','crit',fm,'עובדים זרים — חסר 101 / אשרה / דרכון',FRNL)+(kitData()?gb('docs','data-psfk="kit"','warn',kitRows().length,'קיט עובד — חסרים טפסים'):'')+gb('docs','data-psfk="other"','idle',mdO,'חסרים מסמכים אחרים',OTHL);
+  if(sp){ any=true; h+='<section class="tlsec tlsum sev-warn"><header><h2>פנסיה</h2><span class="pnote">לחיצה מציגה את העובדים כאן</span></header><div class="pstrip">'+sp+'</div>'+tlxList(sp)+'</section>'; }
   (function(){ if(!depLines().length)return; var DA=depAlertsAll(), c=function(t){return DA.filter(function(a){return a.t===t;}).length;};
     var sx=gb('frn','data-depal="late"','crit',c('late'),'תשלום שלא בוצע')+gb('frn','data-depal="soon"','warn',c('soon'),'מתקרב למועד')+gb('frn','data-depal="partial"','warn',c('partial'),'תשלום חלקי')+
       gb('frn','data-depal="diff"','warn',c('diff'),'הפרש בתשלום')+gb('frn','data-depal="gap"','warn',c('gap'),'חודש ללא הפרשה')+gb('frn','data-depal="data"','idle',c('data'),'פרטים חסרים לחישוב')+gb('frn','data-depal="rate"','idle',c('rate'),'שינוי בשיעור');
     if(sx){ any=true; h+='<section class="tlsec tlsum sev-warn"><header><h2>מעקב הפרשות — עובדים זרים</h2><span class="pnote">לחיצה פותחת את ההתראה בלשונית «עובדים זרים»</span></header><div class="pstrip">'+sx+'</div></section>'; } })();
-  if(sd){ any=true; h+='<section class="tlsec tlsum sev-warn"><header><h2>טופס 101 ומסמכים</h2><span class="pnote">לחיצה פותחת את הרשימה בלשונית «טופס 101 ומסמכים»</span></header><div class="pstrip">'+sd+'</div></section>'; }
+  if(sd){ any=true; h+='<section class="tlsec tlsum sev-warn"><header><h2>טופס 101 ומסמכים</h2><span class="pnote">לחיצה מציגה את העובדים כאן</span></header><div class="pstrip">'+sd+'</div>'+tlxList(sd)+'</section>'; }
   var TABBED={'חסר טופס 101':1,'פנסיה באיחור':1,'לפתוח פנסיה':1,'פנסיה בחודש הבא':1,'חסרים מסמכים':1};
   ACTS.forEach(function(a){
     if(TABBED[a.k])return;
@@ -2480,6 +2491,7 @@ function pensTrack(A){
 }
 /* 26.10.2026: לחיצה על מספר בפס העליון מציגה רק את הקבוצה הזו (לחיצה נוספת / «הצג הכול» — הכול) */
 var PSF={pens:'',docs:''};
+var TLX='', TLX_ROWS={};   /* כפתור פתוח בלשונית «לטיפול» */
 function psBtn(strip,k,cls,n,label){
   return '<button type="button" class="ps '+cls+(PSF[strip]===k?' on':'')+'" data-psf="'+strip+'" data-k="'+k+'" aria-pressed="'+(PSF[strip]===k)+'" title="להציג רק את «'+esc(label)+'»"><b>'+n+'</b>'+esc(label)+'</button>';
 }
@@ -2687,8 +2699,10 @@ function frnKitCell(r,R,k){ if(!r.it&&!r.eid)return '<td class="kc sub">—</td>
 function frnDepTgl(r){ if(!r.dz)return ''; var n=DEPX().lines.filter(function(l){return l.zar_id===r.dz;}).length; if(!n)return '';
   return '<br><button type="button" class="tlb" data-fdepx="'+esc(r.key)+'" aria-expanded="'+!!FRN_DEPX[r.key]+'">'+n+' חודשים '+(FRN_DEPX[r.key]?'▴':'▾')+'</button>'; }
 /* 30.11.2026: כמה עובדים זרים בלי 101 או אשרה (מה שקונפורטי דורשים לשכר) — ל«לטיפול» */
-function frnMissCount(){ if(!window.PK)return 0; var n=0; frnRows(V().filter(frnOn)).forEach(function(r){ if(!r.it&&!r.eid)return; var R=frnDocs(r);
-  if(['f101','visa','pass'].some(function(k){ return !R[k].cur&&!frnNa(r,k); }))n++;   /* 30.11 איילת: «דרכונים — לא יצא להם אחרת משכורת» */ }); return n; }
+function frnMissRows(){ if(!window.PK)return []; var out=[], T={f101:'101',visa:'אשרה',pass:'דרכון'}; frnRows(V().filter(frnOn)).forEach(function(r){ if(!r.it&&!r.eid)return; var R=frnDocs(r);
+  var m=['f101','visa','pass'].filter(function(k){ return !R[k].cur&&!frnNa(r,k); }); if(m.length)out.push({r:r,miss:m.map(function(k){return T[k];})}); });   /* 30.11 איילת: «דרכונים — לא יצא להם אחרת משכורת» */
+  return out; }
+function frnMissCount(){ return frnMissRows().length; }
 function frnKitTable(A){ var RS=frnRows(A), wd=FRNV!=='docs', NC=(wd?8:7)+FRN_KIT.length;
   var h='<div class="frn-kitbar"><h3 class="frn-h">'+(wd?'העובדים — מסמכים ופיקדונות':'קיט מסמכים — העובדים')+'</h3><button type="button" class="btn" id="frnKitBtn">📁 כל המסמכים לביקורת — פתיחה / הדפסה / הורדה</button></div>'+
     '<div class="dep-tw"><table class="dep-t frn-kt"><thead><tr><th>עובד</th><th>סוג</th><th>תאריך לידה</th><th>תחילת עבודה</th><th>תוקף אשרה</th>'+(wd?'<th>פיקדון</th>':'')+FRN_KIT.map(function(x){return '<th class="kc">'+esc(x.t)+'</th>';}).join('')+'<th>הערה</th><th></th></tr></thead><tbody>';
@@ -3407,6 +3421,7 @@ document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.targ
   else { if(!confirm('לבטל את הסימון הידני של החוזה אצל '+e.name+'?'))return; m=mk(id); delete m.contract; delete m.contract_why; if(m.by)delete m.by.contract; }
   touch(id); save(); render(); toast('✓ נשמר — '+esc(e.name)); },true);
 
+document.addEventListener('click',function(ev){ var x=ev.target.closest&&ev.target.closest('button[data-tlx]'); if(!x)return; ev.stopPropagation(); TLX=(TLX===x.dataset.tlx?'':x.dataset.tlx); render(); },true);
 document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('button[data-goview]'); if(!b)return; ev.stopPropagation(); if(b.dataset.ptf)PTF=b.dataset.ptf; if(b.dataset.psfk)PSF.docs=b.dataset.psfk; if(b.dataset.cmpf)CMPF=b.dataset.cmpf; if(b.dataset.depal)DEPAL=b.dataset.depal; if(b.dataset.frnv){ FRNV=b.dataset.frnv; try{localStorage.setItem('pk_frnv',FRNV);}catch(_e){} } var t=document.querySelector('[data-tab="'+b.dataset.goview+'"]'); if(t)t.click(); },true);
 /* ---------- «לאישור טלי» (איילת 11.11.2026: «אל תשלח כרגע כלום לאף אחד — רק טלי יכולה לאשר לך בפנקס עובדים») ----------
    קלוד מכין (pinkas_items kind='tali'): הסכם לשליחה בבטר צ'אנס (data.type='contract') או תיקון לתלוש (type='fix', data.line).
